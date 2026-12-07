@@ -93,6 +93,16 @@
   .summary h3 { margin: 0 0 6px; font-size: 14px; }
   .summary ul { margin: 0; padding-left: 18px; }
   .warnrow td { background: var(--warn-soft); }
+  .warning { margin: 14px 0 8px; padding: 16px 18px; border-radius: 10px; background: var(--warn-soft);
+             border: 1px solid #ecd9a8; border-left: 5px solid var(--warn); }
+  .warning h2 { margin: 0 0 6px; font-size: 17px; color: #6f4c0b; }
+  .warning p { margin: 6px 0; }
+  .warning table { margin: 8px 0 6px; max-width: 520px; background: rgba(255,255,255,.55); border-radius: 6px; }
+  .warning th, .warning td { padding: 6px 10px; border-bottom: 1px solid #ecd9a8; }
+  .warning td.claim { color: var(--muted); text-decoration: line-through; }
+  .warning td.real { font-weight: 700; color: var(--bad); }
+  .reminder { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft);
+              font-size: 13px; color: #6f4c0b; }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
   @media (max-width: 640px) { th, td { padding: 6px; } .cell .d { display: none; } }
 </style>
@@ -113,6 +123,25 @@
       <li>Come back here to set its context length.</li>
     </ol>
   </div>
+
+  <section class="warning" aria-labelledby="warn-title">
+    <h2 id="warn-title">&#9888; Don't just set num_ctx to 128K</h2>
+    <p><strong>A model's advertised context length is not what it can really use.</strong>
+       NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
+       tests whether models still answer correctly as the input gets longer. Almost every model tested
+       dropped below the pass mark before its advertised length:</p>
+    <table aria-label="Advertised versus effective context length (RULER)">
+      <thead><tr><th>Model</th><th>Advertised</th><th>Really works up to</th></tr></thead>
+      <tbody>
+        <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
+        <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
+      </tbody>
+    </table>
+    <p class="small">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
+       Set num_ctx just big enough for your task (step 3), and keep the real input as short as you can.
+       Source: <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a> ·
+       <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">results table</a>.</p>
+  </section>
 
   <!-- 1. This Mac -->
   <section class="card" id="mac-card">
@@ -146,6 +175,9 @@
       <span class="l-no">Does not fit on this Mac</span>
       <span class="l-be">Longer than the model supports (memory shown for reference)</span>
     </div>
+    <div class="reminder"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
+      means the memory is there; most models answer worse long before their advertised length
+      (see the warning at the top).</div>
     <ul class="notes" id="plan-notes"></ul>
 
     <h3 style="margin:22px 0 4px;font-size:16px">Your task: get a num_ctx</h3>

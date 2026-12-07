@@ -7,6 +7,13 @@ without warning) or far too large (wasted memory, slow answers, and part of the 
 the CPU). ctx_tool reads your Mac and your downloaded model, and shows you what each context length
 really costs, so you can pick one that is big enough for your task and no bigger.
 
+> **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
+> use. In NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER), almost every model tested
+> dropped below the pass mark before its advertised length: **InternLM2.5 7B** is advertised at
+> 1M tokens but really works up to **4K**, and **Llama 3.1 8B** is advertised at 128K but works up to
+> **32K** ([paper](https://arxiv.org/abs/2404.06654)). A huge setting also costs memory and makes
+> every answer slower. Set num_ctx just big enough for your task.
+
 ctx_tool does **not** choose a model for you. To find models that fit your hardware, use
 [llmfit](https://github.com/AlexsJones/llmfit), download one with Ollama, then come back here.
 
@@ -75,7 +82,8 @@ python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
 
 - Memory figures are estimates. Real use can differ by roughly 10%, more for unusual architectures.
 - The speed test uses random filler text: it measures speed and memory, **not answer quality**.
-  A model can fit 128K tokens in memory and still answer poorly at that length.
+  A model can fit 128K tokens in memory and still answer poorly at that length (see the RULER
+  warning at the top).
 - For models with a sliding window whose files do not say which layers use it, every layer is
   counted as full attention, which overestimates memory.
 - For MLX models only the f16 KV cache is shown.
