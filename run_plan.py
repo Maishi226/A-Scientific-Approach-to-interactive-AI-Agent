@@ -1,0 +1,264 @@
+"""Plan an Ollama context window on a Mac.
+
+Model information is read from the model Ollama has already downloaded on this Mac
+(ollama_local.py: no internet needed, works for hf.co/... models too). If the model is not
+downloaded, it is read from the Ollama registry instead, so planning works before downloading.
+The runner is read first (gguf -> llamacpp, safetensors -> mlx), then the parameters
+that belong to that runner:
+
+  llamacpp: predict the context window (num_ctx) from the memory budget.
+  mlx:      use the default 8K window for now (memory is not predicted yet).
+
+Usage:
+    python3 run_plan.py llama3.2:3b              # Find the largest estimated context
+    python3 run_plan.py llama3.2:3b --need 6000  # Plan for 6,000 input and output tokens combined
+    python3 run_plan.py qwen3.5:9b               # MLX model: default 8K window
+
+Requirements:
+    hw_fit_mac.py, ctx_planner.py, ollama_registry.py and ollama_local.py in the same directory
+    as this script. Ollama itself does not need to be running. Internet is only needed for
+    models that are not downloaded yet (hf.co/... models must be downloaded first).
+"""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+from ctx_planner import KV_TYPES, ModelSpec, describe_layout, layout_from_config, layout_from_gguf, plan_ctx
+from hw_fit_mac import detect
+import ollama_registry
+from ollama_registry import RegistryError, fetch_model_info
+from ollama_local import get_model_info
+
+
+GIB = 1024 ** 3
+MLX_DEFAULT_WINDOW = 8192   # MLX: fixed default for now (memory is not predicted)
+
+
+def first_int(value) -> int:
+    """Use the largest head count when the model reports a value per layer."""
+    return int(max(value)) if isinstance(value, list) else int(value)
+
+
+def build_spec(info: dict, size_bytes: int) -> ModelSpec:
+    arch = info["general.architecture"]
+
+    def get(key, default=None):
+        return info.get(f"{arch}.{key}", default)
+
+    n_layers = int(get("block_count"))
+    n_heads = first_int(get("attention.head_count"))
+    n_kv_heads = first_int(get("attention.head_count_kv", n_heads))
+    embedding_length = int(get("embedding_length"))
+    head_dim = int(get("attention.key_length", embedding_length // n_heads))
+
+    try:                                       # per-layer layout (sliding window, linear layers)
+        layout = layout_from_gguf(info)
+    except (KeyError, TypeError, ValueError):
+        layout = None                          # fall back to: every layer is full attention
+    return ModelSpec(
+        weights_gb=size_bytes / GIB,
+        n_layers=n_layers,
+        n_kv_heads=n_kv_heads,
+        head_dim=head_dim,
+        native_ctx=int(get("context_length")),
+        layout=layout,
+    )
+
+
+def mlx_spec(folder: Path) -> ModelSpec:
+    config = json.loads((folder / "config.json").read_text())
+    index = folder / "model.safetensors.index.json"
+    if index.exists():
+        names = set(json.loads(index.read_text())["weight_map"].values())
+    else:
+        names = {"model.safetensors"}
+    size = sum((folder / name).stat().st_size for name in names)
+    return config_spec(config, size)
+
+
+def config_spec(config, size):
+    config = config.get("text_config", config)
+    heads = int(config["num_attention_heads"])
+    spec = ModelSpec(size / GIB, int(config["num_hidden_layers"]),
+                     int(config.get("num_key_value_heads", heads)),
+                     max(int(config.get("head_dim") or int(config["hidden_size"]) // heads),
+                         int(config.get("global_head_dim") or 0)),
+                     int(config["max_position_embeddings"]))
+    if min(size, heads, spec.n_layers, spec.n_kv_heads, spec.head_dim, spec.native_ctx) <= 0:
+        raise ValueError("Invalid model dimensions or empty weights")
+    try:
+        spec.layout = layout_from_config(config)
+    except (KeyError, TypeError, ValueError):
+        spec.layout = None
+    return spec
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Estimate local Ollama or MLX model memory."
+    )
+    parser.add_argument(
+        "model",
+        nargs="?",
+        help="Ollama model name (read from the Ollama registry) or local MLX model directory",
+    )
+    parser.add_argument(
+        "--need",
+        type=int,
+        help="Total tokens needed for the input and expected output combined",
+    )
+    parser.add_argument(
+        "--overhead",
+        type=float,
+        default=0.5,
+        help="Memory reserved for runtime overhead in GiB (default: 0.5)",
+    )
+    parser.add_argument("--runner", choices=("cpp", "llamacpp", "mlx"), help="Optional expected planning branch")
+    parser.add_argument("--debug", action="store_true", help="Print what the Ollama registry returned")
+    parser.add_argument("--prompt-tokens", type=int)
+    parser.add_argument("--output-tokens", type=int)
+    args = parser.parse_args()
+    ollama_registry.DEBUG = args.debug
+    if not math.isfinite(args.overhead) or args.overhead < 0:
+        parser.error("Expected nonnegative finite overhead")
+    try:
+        run(args)
+    except (ValueError, KeyError, TypeError, OSError, ZeroDivisionError, RegistryError) as error:
+        parser.exit(1, f"Planning failed: {error}\n")
+
+
+def run(args):
+    if args.model and Path(args.model).expanduser().is_dir():
+        calculate(args, mlx_spec(Path(args.model).expanduser()), "mlx", "local MLX directory")
+        return
+
+    if not args.model:
+        print("Usage: python3 run_plan.py <model-name> [--need TOKENS]")
+        print("  The model is read from this Mac if downloaded, otherwise from the Ollama registry.")
+        print("  Example: python3 run_plan.py llama3.2:3b --need 6000")
+        return
+
+    prefer = {"cpp": "llamacpp"}.get(args.runner, args.runner)   # --runner chooses the variant when a tag has several
+    info, source = get_model_info(args.model, prefer=prefer)     # 1. runner first, 2. then the parameters of that runner
+    if source == "this Mac":
+        print(f"Read {args.model} from this Mac (downloaded files; no internet needed).")
+        print(f"Variants downloaded: {', '.join(info.variants)} -> using {info.runner} ({info.chosen_because})")
+    else:
+        print(f"{args.model} is not downloaded on this Mac; read it from the Ollama registry.")
+        print(f"Variants available on the registry: {', '.join(info.variants)} -> using {info.runner} ({info.chosen_because})")
+    if info.runner == "mlx":
+        spec = ModelSpec(info.weights_bytes / GIB, 1, 1, 1, info.native_ctx or MLX_DEFAULT_WINDOW)
+    else:
+        spec = build_spec(info.meta, info.weights_bytes)
+    label = "gguf" if info.runner == "llamacpp" else "safetensors"
+    calculate(args, spec, info.runner, label, info)
+
+
+def calculate_mlx(args, spec, label, hw, info):
+    """MLX: the window is fixed at the 8K default for now; memory is not predicted."""
+    window = min(MLX_DEFAULT_WINDOW, spec.native_ctx)
+    print(f"Chip: {hw.chip} | Unified memory: {hw.ram_total_gb:.0f} GiB | "
+          f"GPU memory budget: {hw.gpu_limit_gb:.1f} GiB")
+    print(f"Model: {args.model} | Weights: {spec.weights_gb:.1f} GiB | "
+          f"Native context: {spec.native_ctx:,} tokens")
+    print(f"Runner: {label} | Planning branch: mlx")
+    print("-" * 60)
+    needed = args.need
+    if args.prompt_tokens is not None:
+        needed = args.prompt_tokens + (args.output_tokens or 0)
+    if spec.weights_gb + args.overhead > hw.gpu_limit_gb:
+        raise ValueError(f"The weights ({spec.weights_gb:.1f} GiB) plus overhead do not fit in the "
+                         f"GPU memory budget ({hw.gpu_limit_gb:.1f} GiB)")
+    print(f"Weights fit: {spec.weights_gb:.1f} GiB + {args.overhead:g} GiB overhead "
+          f"<= {hw.gpu_limit_gb:.1f} GiB budget")
+    print(f"Recommended num_ctx: {window} (MLX default, no prediction yet)")
+    if info and info.notes:
+        print(f"Architecture notes: {info.notes}")
+    print("MLX KV cache grows with the tokens actually processed; it is not predicted yet.")
+    if needed is not None and needed > window:
+        print(f"Note: the task needs {needed:,} tokens, which is more than the {window:,}-token window.")
+    print("\nHow to apply the setting:")
+    print(f"  1. Interactive session: run `ollama run {args.model}`, then enter:")
+    print(f"       /set parameter num_ctx {window}")
+    print("  2. Modelfile: add the following lines, then run `ollama create`:")
+    print(f"       FROM {args.model}")
+    print(f"       PARAMETER num_ctx {window}")
+    print("  3. API: include this field in the request body:")
+    print(f'       "options": {{"num_ctx": {window}}}')
+
+
+def calculate(args, spec, runner, label, info=None):
+    if args.runner and {"cpp": "llamacpp"}.get(args.runner, args.runner) != runner:
+        raise ValueError("Requested runner conflicts with model metadata")
+    if args.output_tokens is not None and args.prompt_tokens is None:
+        raise ValueError("--output-tokens requires --prompt-tokens")
+    if args.need is not None and args.need <= 0:
+        raise ValueError("--need must be positive")
+    hw = detect()
+    if runner == "mlx":
+        calculate_mlx(args, spec, label, hw, info)
+        return
+    maximum = plan_ctx(hw.gpu_limit_gb, args.overhead, spec, runner, headroom=1.0)
+    options = dict(prompt_tokens=args.prompt_tokens, output_tokens=args.output_tokens or 0)
+    recommended = plan_ctx(hw.gpu_limit_gb, args.overhead, spec, runner, args.need, **options)
+    needed = args.need
+    if args.prompt_tokens is not None:
+        needed = args.prompt_tokens + (args.output_tokens or 0)
+
+    print(f"Chip: {hw.chip} | Unified memory: {hw.ram_total_gb:.0f} GiB | "
+          f"GPU memory budget: {hw.gpu_limit_gb:.1f} GiB")
+    print(f"Model: {args.model} | Estimated weights: {spec.weights_gb:.1f} GiB | "
+          f"{spec.n_layers} layers, {spec.n_kv_heads} KV heads, head dimension {spec.head_dim} | "
+          f"Native context: {spec.native_ctx:,} tokens")
+    print(f"Runner: {label} | Planning branch: {runner}")
+    if info and info.notes:
+        print(f"Architecture notes: {info.notes}")
+    if spec.layout is not None:
+        for line in describe_layout(spec.layout, dict(KV_TYPES)["f16"]):
+            print(f"KV layout: {line}")
+    print("-" * 60)
+    fits_task = needed is not None and recommended.fits and recommended.ctx >= needed
+    if needed is not None:
+        print(f"Task needs: {needed:,} tokens")
+    if runner == "mlx":
+        print("Context setting: keep the runner default.")
+    elif fits_task:
+        size = recommended.ctx
+        print(f"Recommended num_ctx: {size}")
+    print(f"Estimated context capacity: {recommended.max_ctx_by_memory:,} tokens "
+          f"({recommended.kv_type}, 10% KV budget margin)")
+    print(f"Estimated maximum: {maximum.max_ctx_by_memory:,} tokens "
+          f"({maximum.kv_type}, no KV budget margin)")
+    print(f"Estimated KV cache: {recommended.kv_gb_at_ctx:.2f} GiB ({recommended.kv_type}) | "
+          f"Estimated total memory: {recommended.total_gb:.1f} GiB")
+    print(recommended.note)
+    if runner == "mlx":
+        print("KV grows with processed tokens; mixed attention is estimated as full history.")
+    if not recommended.fits:
+        raise ValueError("Insufficient capacity within the planning budget")
+    if runner == "mlx":
+        if needed is None:
+            print("For a request memory estimate, supply --need INPUT_PLUS_OUTPUT.")
+        return
+    if needed is None:
+        print("For a task-specific recommendation, supply --need INPUT_PLUS_OUTPUT.")
+        return
+    if not fits_task:
+        raise ValueError(f"No recommended context fits {needed:,} tokens within the planning budget")
+
+    print("\nHow to apply the setting:")
+    print(f"  1. Interactive session: run `ollama run {args.model}`, then enter:")
+    print(f"       /set parameter num_ctx {size}")
+    print("  2. Modelfile: add the following lines, then run `ollama create`:")
+    print(f"       FROM {args.model}")
+    print(f"       PARAMETER num_ctx {size}")
+    print("  3. API: include this field in the request body:")
+    print(f'       "options": {{"num_ctx": {size}}}')
+    if runner == "llamacpp" and recommended.kv_type != "f16":
+        print(f"Requires OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE={recommended.kv_type}")
+
+
+if __name__ == "__main__":
+    main()

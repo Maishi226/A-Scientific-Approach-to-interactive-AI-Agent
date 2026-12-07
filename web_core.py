@@ -1,0 +1,336 @@
+"""Logic behind the ctx_tool website. No web framework in here: app.py only exposes these
+functions over HTTP, so everything can be tested without a server.
+
+Everything is reused from the existing ctx_tool modules:
+  hw_fit_mac.py      chip, memory, GPU memory limit (68% / 75% or iogpu.wired_limit_mb)
+  ollama_local.py    model details from the files Ollama downloaded (registry as fallback)
+  ctx_planner.py     per-layer KV cache formula (full / sliding-window / fixed-state layers)
+  bench_ctx.py       the speed test (requests, calibration, GPU share)
+  probe_manifests.py the list of downloaded models
+"""
+import math
+import random
+import statistics
+import threading
+from typing import Optional
+
+import bench_ctx
+import probe_manifests
+from ctx_planner import GB, KV_TYPES, describe_layout, kv_bytes, layout_from_config, layout_from_gguf, \
+    max_tokens, round_down, round_up
+from hw_fit_mac import detect
+from ollama_local import get_model_info
+from ollama_registry import RegistryError
+
+TABLE_LENGTHS = [4096, 8192, 16384, 32768, 65536, 131072]   # memory table: 4K to 128K
+DEFAULT_LEVELS = [4096, 8192, 16384]                         # speed test default
+HEADROOM = 0.9                                               # 10% of the KV budget kept spare
+LLMFIT_URL = "https://github.com/AlexsJones/llmfit"
+
+_bench_lock = threading.Lock()
+
+
+class UserError(Exception):
+    """A problem the user can fix; shown on the page as is."""
+
+
+def _clean(value):
+    """Make a result safe for JSON: NaN / infinity become None."""
+    if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
+        return None
+    if isinstance(value, dict):
+        return {k: _clean(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_clean(v) for v in value]
+    return value
+
+
+def fmt_k(tokens: int) -> str:
+    return bench_ctx.fmt_k(int(tokens))
+
+
+# ---------------- this Mac ----------------
+def _hardware():
+    try:
+        return detect()
+    except SystemExit as error:                                # detect() exits off macOS
+        raise UserError(str(error) or "This tool needs a Mac with Apple Silicon.")
+
+
+def _gpu_source(hw) -> str:
+    if hw.gpu_limit_is_custom:
+        return "your iogpu.wired_limit_mb setting"
+    return f"{68 if hw.ram_total_gb <= 36 else 75}% of {hw.ram_total_gb:.0f} GB unified memory"
+
+
+def system_info() -> dict:
+    hw = _hardware()
+    return _clean({
+        "chip": hw.chip,
+        "memory_gb": round(hw.ram_total_gb, 1),
+        "available_gb": round(hw.ram_available_gb, 1),
+        "gpu_limit_gb": round(hw.gpu_limit_gb, 1),
+        "gpu_limit_source": _gpu_source(hw),
+        "bandwidth_gbs": hw.bandwidth_gbs,
+        "llmfit_url": LLMFIT_URL,
+    })
+
+
+# ---------------- downloaded models ----------------
+def list_models() -> dict:
+    """Models Ollama has downloaded on this Mac (read from its model folder; Ollama need not run)."""
+    try:
+        names = sorted({name for name, _ in probe_manifests.list_manifests()})
+    except SystemExit:
+        names = []
+    return {"models": names, "folder": str(probe_manifests.ROOT), "llmfit_url": LLMFIT_URL}
+
+
+# ---------------- memory plan ----------------
+def _layout(info):
+    if info.runner == "mlx":
+        if not info.config:
+            raise UserError("This MLX model has no config.json, so its memory cannot be estimated.")
+        layout = layout_from_config(info.config)
+    else:
+        if not info.meta:
+            raise UserError("Could not read this model's GGUF header.")
+        layout = layout_from_gguf(info.meta)
+    if not layout.native:
+        layout.native = info.native_ctx or 0
+    return layout
+
+
+def _apply_steps(model: str, num_ctx: int, kv: str, runner: str) -> list:
+    steps = [
+        {"title": "In an interactive session",
+         "code": f"ollama run {model}\n/set parameter num_ctx {num_ctx}"},
+        {"title": "In a Modelfile (then run ollama create)",
+         "code": f"FROM {model}\nPARAMETER num_ctx {num_ctx}"},
+        {"title": "In an API request body",
+         "code": f'"options": {{"num_ctx": {num_ctx}}}'},
+    ]
+    if kv != "f16" and runner == "llamacpp":
+        steps.insert(0, {"title": f"First, restart Ollama with a {kv} KV cache",
+                         "code": f"OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE={kv} ollama serve"})
+    return steps
+
+
+def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
+    """Memory for 4K..128K with each KV cache type, and a num_ctx recommendation if `need` is given."""
+    if not model:
+        raise UserError("Choose a model first.")
+    if need is not None and need <= 0:
+        raise UserError("The task size must be a positive number of tokens.")
+    if overhead < 0 or not math.isfinite(overhead):
+        raise UserError("Runtime overhead must be zero or more.")
+    hw = _hardware()
+    try:
+        info, source = get_model_info(model)
+    except (RegistryError, ValueError, OSError, KeyError) as error:
+        raise UserError(f"Could not read {model}: {error}")
+    try:
+        layout = _layout(info)
+    except (KeyError, TypeError, ValueError) as error:
+        raise UserError(f"Could not read the layer layout of {model}: {error}")
+
+    weights_gb = info.weights_bytes / GB
+    kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
+    # Ollama's KV cache types (q8_0 / q4_0) apply to the llama.cpp engine. For MLX models we
+    # only show f16, since we have not confirmed that those settings apply there.
+    kv_names = [name for name, _ in KV_TYPES] if info.runner == "llamacpp" else ["f16"]
+    bpe = dict(KV_TYPES)
+    capacity = {k: round_down(max_tokens(layout, kv_budget, bpe[k])) if kv_budget > 0 else 0 for k in kv_names}
+
+    table = []
+    for tokens in TABLE_LENGTHS:
+        cells = {}
+        for k in kv_names:
+            kv_gb = kv_bytes(layout, tokens, bpe[k]) / GB
+            cells[k] = {"kv_gb": round(kv_gb, 2), "total_gb": round(weights_gb + overhead + kv_gb, 2),
+                        "fits": kv_budget > 0 and tokens <= capacity[k]}
+        table.append({"tokens": tokens, "label": fmt_k(tokens),
+                      "beyond_native": bool(layout.native and tokens > layout.native), "cells": cells})
+
+    notes = []
+    if kv_budget <= 0:
+        notes.append("The model itself does not fit in the GPU memory budget, so no context length fits. "
+                     "Pick a smaller or more compressed model (llmfit can help).")
+    if layout.native and layout.native < TABLE_LENGTHS[-1]:
+        notes.append(f"This model supports up to {layout.native:,} tokens. Longer rows are shown for memory "
+                     "only; the model cannot use that much input.")
+    if info.runner == "mlx":
+        notes.append("MLX model: its KV cache grows with the input actually sent, and only the f16 cache "
+                     "is shown here.")
+    else:
+        notes.append("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when "
+                     "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
+                     "answer quality on long inputs.")
+    if info.projector_bytes:
+        notes.append(f"The vision part of this model ({info.projector_bytes / GB:.1f} GB) is not included.")
+
+    recommendation = None
+    if need is not None:
+        num_ctx = round_up(need)
+        if layout.native and num_ctx > layout.native:
+            recommendation = {"need": need, "fits": False,
+                              "message": f"The task needs about {fmt_k(num_ctx)} tokens, but this model "
+                                         f"supports at most {layout.native:,}. Shorten the input "
+                                         "(split it, summarise it, or retrieve only the relevant parts)."}
+        else:
+            kv = next((k for k in kv_names if capacity[k] >= num_ctx), None)
+            if kv is None:
+                recommendation = {"need": need, "fits": False,
+                                  "message": f"The task needs about {fmt_k(num_ctx)} tokens, more than this Mac "
+                                             f"can hold for this model (at most {max(capacity.values()):,} "
+                                             "tokens). Shorten the input or use a smaller model."}
+            else:
+                kv_gb = kv_bytes(layout, num_ctx, bpe[kv]) / GB
+                recommendation = {
+                    "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": kv,
+                    "kv_gb": round(kv_gb, 2), "total_gb": round(weights_gb + overhead + kv_gb, 2),
+                    "message": (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens, and no bigger, "
+                                "so no memory is wasted." if kv == "f16" else
+                                f"Set num_ctx to {num_ctx:,} with a {kv} KV cache: with the default f16 "
+                                "cache it would not fit."),
+                    "steps": _apply_steps(model, num_ctx, kv, info.runner),
+                }
+
+    return _clean({
+        "model": model, "source": source, "runner": info.runner,
+        "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
+        "native_ctx": layout.native,
+        "layout": {"lines": describe_layout(layout, bpe["f16"], "f16"),
+                   "full_layers": layout.n_full, "window_layers": layout.n_swa,
+                   "fixed_layers": layout.n_fixed, "window": layout.window,
+                   "kib_per_token": {k: round(bpe[k] * layout.full / 1024, 1) for k in kv_names}},
+        "gpu": {"limit_gb": round(hw.gpu_limit_gb, 1), "source": _gpu_source(hw),
+                "kv_budget_gb": round(max(0.0, kv_budget / GB), 2)},
+        "kv_types": kv_names, "capacity": capacity, "table": table,
+        "notes": notes, "recommendation": recommendation,
+    })
+
+
+# ---------------- speed test ----------------
+def _secs(x: float) -> str:
+    return f"{x:.1f}s" if x < 10 else f"{x:.0f}s"
+
+
+def _summary(rows: list) -> list:
+    """Plain-language findings, same as the WHAT THIS MEANS block of bench_ctx.py."""
+    lines = []
+    first, last = rows[0], rows[-1]
+    if len(rows) > 1 and first["tokens"] > 0 and first["ttft"] and first["ttft"] > 0:
+        lines.append(f"Input {last['tokens'] / first['tokens']:.1f}x longer ({fmt_k(first['tokens'])} -> "
+                     f"{fmt_k(last['tokens'])}) made the wait {last['ttft'] / first['ttft']:.1f}x longer "
+                     f"({_secs(first['ttft'])} -> {_secs(last['ttft'])}).")
+        if first["decode"] and last["decode"]:
+            drop = 100 * (1 - last["decode"] / first["decode"])
+            if drop >= 5:
+                lines.append(f"Writing speed fell {drop:.0f}% ({first['decode']:.1f} -> {last['decode']:.1f} tok/s) "
+                             "as the input grew.")
+            else:
+                lines.append(f"Writing speed stayed about the same ({first['decode']:.1f} -> "
+                             f"{last['decode']:.1f} tok/s).")
+    if last["ttft"] is not None:
+        lines.append(f"At {fmt_k(last['tokens'])} input you wait about {_secs(last['ttft'])} before the first word appears.")
+    partial = [r for r in rows if r["gpu"] is not None and r["gpu"] < 99.5]
+    if partial:
+        lines.append(f"Warning: from {fmt_k(partial[0]['tokens'])} only {partial[0]['gpu']:.0f}% of the model is on "
+                     "the GPU; the rest runs on the CPU and is much slower.")
+    elif all(r["gpu"] is not None for r in rows):
+        lines.append("The model stayed fully on the GPU at every length.")
+    lines.append("Keep the input as short as the task allows: every extra token costs waiting time.")
+    return lines
+
+
+def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
+                 output_tokens: int = 128, overhead: float = 0.5, seed: Optional[int] = None):
+    """Run the speed test and yield progress events (dicts) for the page to show live."""
+    levels = sorted(set(levels or DEFAULT_LEVELS))
+    if kv_cache not in dict(KV_TYPES):
+        yield {"type": "error", "message": f"Unknown KV cache type {kv_cache}."}
+        return
+    if not 1 <= runs <= 5 or not 16 <= output_tokens <= 1024 or any(lv < 256 or lv > 1_048_576 for lv in levels):
+        yield {"type": "error", "message": "Runs must be 1-5, output 16-1024 tokens, lengths 256 to 1M tokens."}
+        return
+    if not _bench_lock.acquire(blocking=False):
+        yield {"type": "error", "message": "A speed test is already running. Wait for it to finish."}
+        return
+    try:
+        yield {"type": "status", "message": "Checking Ollama..."}
+        try:
+            bench_ctx.check_server(model)
+        except SystemExit as error:
+            yield {"type": "error", "message": str(error)}
+            return
+        try:
+            hw = _hardware()
+        except UserError as error:
+            yield {"type": "error", "message": str(error)}
+            return
+
+        caps, layout, weights_gb, shown = bench_ctx.memory_capacity(model, overhead, hw, None)
+        capacity = caps.get(kv_cache)
+        native = layout.native if layout else None
+        margin = output_tokens + 512
+        limit = min(x for x in (capacity, native) if x) if (capacity or native) else None
+        skipped = [lv for lv in levels if limit and round_up(lv + margin) > limit]
+        testing = [lv for lv in levels if lv not in skipped]
+
+        suggestion = None
+        if skipped and capacity is not None:
+            names = [n for n, _ in KV_TYPES]
+            need = round_up(max(skipped) + margin)
+            fits = next((n for n in names[names.index(kv_cache) + 1:] if caps[n] >= need), None)
+            if fits:
+                suggestion = {"kv_type": fits, "capacity": caps[fits],
+                              "command": f"OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE={fits} ollama serve"}
+        yield _clean({
+            "type": "fit", "kv_cache": kv_cache, "capacity": capacity, "limit": limit,
+            "layout": describe_layout(layout, dict(KV_TYPES)[kv_cache], kv_cache) if layout else [],
+            "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
+            "weights_gb": round(weights_gb, 2) if weights_gb else None,
+            "testing": [fmt_k(x) for x in testing],
+            "skipped": [{"label": fmt_k(lv), "needs": fmt_k(round_up(lv + margin))} for lv in skipped],
+            "suggestion": suggestion,
+        })
+        if not testing:
+            yield {"type": "error", "message": f"No length fits the estimated limit of {limit:,} tokens."}
+            return
+
+        num_ctx = round_up(max(testing) + margin)
+        rng = random.Random(seed)
+        yield {"type": "status", "message": f"Loading {model} and calibrating (num_ctx {num_ctx:,})..."}
+        try:
+            a, b = bench_ctx.calibrate(model, num_ctx, rng, None)
+        except Exception as error:                                # Ollama errors come as many types
+            yield {"type": "error", "message": f"Ollama could not run {model}: {error}"}
+            return
+
+        rows = []
+        for level in testing:
+            results = []
+            for i in range(runs):
+                yield {"type": "progress", "level": fmt_k(level), "run": i + 1, "runs": runs,
+                       "done": len(rows), "total": len(testing)}
+                try:
+                    results.append(bench_ctx.generate(model, bench_ctx.make_prompt(bench_ctx.words_for(level, a, b), rng),
+                                                      num_ctx, output_tokens, None))
+                except Exception as error:
+                    yield {"type": "error", "message": f"The {fmt_k(level)} run failed: {error}"}
+                    return
+            gpu, size_gib, _ = bench_ctx.gpu_share(model)
+            med = lambda key: statistics.median(r[key] for r in results)
+            row = _clean({"tokens": int(med("prompt_tokens")), "label": fmt_k(int(med("prompt_tokens"))),
+                          "ttft": med("ttft"), "prefill": med("prefill"), "decode": med("decode"),
+                          "gpu": gpu, "memory_gb": size_gib})
+            rows.append(row)
+            base = rows[0]["ttft"]
+            row["times"] = round(row["ttft"] / base, 1) if base and row["ttft"] is not None else None
+            yield {"type": "row", "row": row}
+
+        yield _clean({"type": "done", "model": model, "chip": hw.chip, "memory_gb": round(hw.ram_total_gb),
+                      "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows)})
+    finally:
+        _bench_lock.release()

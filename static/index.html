@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ctx_tool · Context length for your local model</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #e4e2db;
+    --accent: #2f5d50; --accent-soft: #e6efeb; --ok: #2e7d4f; --ok-soft: #e3f2e8;
+    --bad: #b3412e; --bad-soft: #f8e5e1; --warn: #9a6b12; --warn-soft: #fbf1dc; --grey-soft: #efeeea;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 16px; }
+  .callout { margin: 20px 0 8px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft);
+             border: 1px solid #cfe0d9; }
+  .callout ol { margin: 6px 0 0; padding-left: 20px; }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+          margin-top: 18px; }
+  .card h2 { font-size: 18px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .step { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent);
+          color: #fff; font-size: 13px; align-items: center; justify-content: center; flex: none; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .fact { background: var(--grey-soft); border-radius: 8px; padding: 10px 12px; }
+  .fact .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .fact .v { font-size: 18px; font-weight: 600; }
+  .fact .s { font-size: 12px; color: var(--muted); }
+  select, input[type=number], button { font: inherit; }
+  select, input[type=number] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+                               background: #fff; min-width: 0; }
+  select#model { width: 100%; max-width: 520px; }
+  button { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent);
+           color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .error { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--bad-soft); color: var(--bad); }
+  .hidden { display: none !important; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cell { border-radius: 6px; padding: 6px 8px; }
+  .cell.fit { background: var(--ok-soft); }
+  .cell.nofit { background: var(--bad-soft); }
+  .cell.beyond { background: var(--grey-soft); color: var(--muted); }
+  .cell .t { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cell .d { font-size: 12px; color: var(--muted); }
+  .bar { height: 4px; background: rgba(0,0,0,.08); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--ok); }
+  .cell.nofit .bar > i { background: var(--bad); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                         margin-right: 5px; vertical-align: -1px; }
+  .legend .l-fit::before { background: var(--ok-soft); border: 1px solid #b8dcc5; }
+  .legend .l-no::before { background: var(--bad-soft); border: 1px solid #ecc2b9; }
+  .legend .l-be::before { background: var(--grey-soft); border: 1px solid var(--line); }
+  ul.notes { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+  .layout { margin: 0 0 6px; padding-left: 18px; }
+  .rec { margin-top: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); }
+  .rec.ok { background: var(--ok-soft); border-color: #b8dcc5; }
+  .rec.no { background: var(--warn-soft); border-color: #ecd9a8; }
+  .rec .big { font-size: 22px; font-weight: 700; }
+  pre { background: #22221f; color: #f3f2ec; padding: 10px 12px; border-radius: 8px; overflow-x: auto;
+        font: 13px/1.5 var(--mono); margin: 4px 0 12px; }
+  code { font-family: var(--mono); font-size: 13px; background: var(--grey-soft); padding: 1px 5px; border-radius: 4px; }
+  .steps h4 { margin: 10px 0 2px; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--accent); margin-top: 10px; }
+  .opts { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; align-items: flex-end; }
+  .opts label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips label { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 5px 9px;
+                 border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .panel { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--grey-soft); font-size: 14px; }
+  .panel h3 { margin: 0 0 6px; font-size: 14px; }
+  .panel ul { margin: 4px 0; padding-left: 18px; }
+  .progress { margin-top: 14px; }
+  .progress .track { height: 8px; background: var(--grey-soft); border-radius: 4px; overflow: hidden; }
+  .progress .track > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .progress .msg { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .ttftbar { height: 8px; background: var(--accent); border-radius: 4px; margin-top: 4px; min-width: 2px; }
+  .summary { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); }
+  .summary h3 { margin: 0 0 6px; font-size: 14px; }
+  .summary ul { margin: 0; padding-left: 18px; }
+  .warnrow td { background: var(--warn-soft); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { th, td { padding: 6px; } .cell .d { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ctx_tool</h1>
+    <p>Set the right context length for a local model you have already downloaded, on this Mac.</p>
+  </header>
+
+  <div class="callout">
+    <strong>Don't have a model yet?</strong> This tool does not pick models for you.
+    <ol>
+      <li>Use <a id="llmfit-link" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>
+          to find models that fit your hardware.</li>
+      <li>Download one with Ollama, for example <code>ollama pull llama3.2:3b</code>.</li>
+      <li>Come back here to set its context length.</li>
+    </ol>
+  </div>
+
+  <!-- 1. This Mac -->
+  <section class="card" id="mac-card">
+    <h2><span class="step">1</span>Your Mac</h2>
+    <p class="sub">Read from this computer. The GPU can use only part of the unified memory.</p>
+    <div class="facts" id="mac-facts"><div class="muted">Reading your hardware...</div></div>
+    <div class="error hidden" id="mac-error"></div>
+  </section>
+
+  <!-- 2. Model -->
+  <section class="card">
+    <h2><span class="step">2</span>Choose a downloaded model</h2>
+    <p class="sub">Models Ollama has downloaded on this Mac. Ollama does not need to be running for this step.</p>
+    <div class="row">
+      <select id="model" aria-label="Downloaded model"><option value="">Loading models...</option></select>
+      <button class="secondary" id="reload-models" type="button">Refresh list</button>
+    </div>
+    <div class="error hidden" id="model-error"></div>
+  </section>
+
+  <!-- 3. Memory -->
+  <section class="card hidden" id="plan-card">
+    <h2><span class="step">3</span>Memory by context length</h2>
+    <p class="sub" id="plan-sub"></p>
+    <ul class="layout small" id="plan-layout"></ul>
+    <div style="overflow-x:auto">
+      <table id="plan-table" aria-label="Memory needed by context length"></table>
+    </div>
+    <div class="legend">
+      <span class="l-fit">Fits in GPU memory</span>
+      <span class="l-no">Does not fit on this Mac</span>
+      <span class="l-be">Longer than the model supports (memory shown for reference)</span>
+    </div>
+    <ul class="notes" id="plan-notes"></ul>
+
+    <h3 style="margin:22px 0 4px;font-size:16px">Your task: get a num_ctx</h3>
+    <p class="sub small">How many tokens does one request need (your input plus the longest answer you expect)?
+       The best setting is just big enough for that, and no bigger.</p>
+    <div class="row">
+      <input type="number" id="need" min="1" step="1" placeholder="e.g. 6000" aria-label="Tokens needed">
+      <button id="recommend" type="button">Recommend num_ctx</button>
+    </div>
+    <div id="rec"></div>
+    <div class="error hidden" id="plan-error"></div>
+  </section>
+
+  <!-- 4. Speed -->
+  <section class="card hidden" id="bench-card">
+    <h2><span class="step">4</span>Speed test</h2>
+    <p class="sub">Sends real requests to Ollama at several input lengths and measures how long you wait and how
+       fast the model reads and writes. Ollama must be running. The input is random filler text, so this
+       measures speed only, not answer quality.</p>
+    <div class="opts">
+      <div>
+        <label>Input lengths</label>
+        <div class="chips" id="levels"></div>
+      </div>
+      <div>
+        <label for="kv">KV cache Ollama runs with</label>
+        <select id="kv">
+          <option value="f16">f16 (Ollama's default)</option>
+          <option value="q8_0">q8_0</option>
+          <option value="q4_0">q4_0</option>
+        </select>
+      </div>
+      <div>
+        <label for="runs">Runs per length</label>
+        <select id="runs"><option>1</option><option>2</option><option>3</option></select>
+      </div>
+      <div><button id="start" type="button">Start speed test</button></div>
+    </div>
+    <p class="small muted" id="kv-hint">Only change the KV cache if you started Ollama with
+       <code>OLLAMA_KV_CACHE_TYPE</code>.</p>
+    <div id="fit"></div>
+    <div class="progress hidden" id="progress"><div class="track"><i></i></div><div class="msg"></div></div>
+    <div id="results"></div>
+    <div class="error hidden" id="bench-error"></div>
+  </section>
+
+  <footer>
+    Everything runs on this Mac: this page talks only to the small ctx_tool server and to your local Ollama.
+    Memory figures are estimates (weights + KV cache + runtime overhead, 10% kept spare). Answer quality at long
+    inputs is not measured yet.
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LEVEL_CHOICES = [2048, 4096, 8192, 16384, 32768, 65536];
+const DEFAULT_LEVELS = [4096, 8192, 16384];
+let currentPlan = null;
+let benchController = null;
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) =>
+    ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+}
+function kLabel(tokens) {
+  const k = tokens / 1024;
+  return (Number.isInteger(k) ? k : k.toFixed(1)) + "K";
+}
+function gb(x) { return x == null ? "?" : (x >= 10 ? x.toFixed(1) : x.toFixed(2)) + " GB"; }
+function showError(id, message) {
+  const el = $(id);
+  el.textContent = message || "";
+  el.classList.toggle("hidden", !message);
+}
+async function getJSON(url) {
+  const res = await fetch(url);
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* not JSON */ }
+  if (!res.ok) throw new Error((data && data.detail) || `Request failed (${res.status})`);
+  return data;
+}
+
+// ---------- 1. Mac ----------
+async function loadMac() {
+  try {
+    const s = await getJSON("/api/system");
+    $("mac-facts").innerHTML = `
+      <div class="fact"><div class="k">Chip</div><div class="v">${esc(s.chip)}</div></div>
+      <div class="fact"><div class="k">Unified memory</div><div class="v">${esc(s.memory_gb)} GB</div>
+        <div class="s">${esc(s.available_gb)} GB free right now</div></div>
+      <div class="fact"><div class="k">GPU can use</div><div class="v">${esc(s.gpu_limit_gb)} GB</div>
+        <div class="s">${esc(s.gpu_limit_source)}</div></div>
+      <div class="fact"><div class="k">Memory bandwidth</div>
+        <div class="v">${s.bandwidth_gbs ? esc(s.bandwidth_gbs) + " GB/s" : "unknown"}</div>
+        <div class="s">sets how fast the model writes</div></div>`;
+    if (s.llmfit_url) $("llmfit-link").href = s.llmfit_url;
+  } catch (e) {
+    $("mac-facts").innerHTML = "";
+    showError("mac-error", e.message);
+  }
+}
+
+// ---------- 2. Models ----------
+async function loadModels() {
+  showError("model-error", "");
+  const select = $("model");
+  select.innerHTML = '<option value="">Loading models...</option>';
+  try {
+    const data = await getJSON("/api/models");
+    if (!data.models.length) {
+      select.innerHTML = '<option value="">No downloaded models found</option>';
+      showError("model-error", `No models found in ${data.folder}. Find one with llmfit, download it with ` +
+                `"ollama pull <name>", then press Refresh list.`);
+      return;
+    }
+    select.innerHTML = '<option value="">Choose a model...</option>' +
+      data.models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+    const last = localStorageGet("ctx_tool_model");
+    if (last && data.models.includes(last)) { select.value = last; loadPlan(); }
+  } catch (e) {
+    select.innerHTML = '<option value="">Could not list models</option>';
+    showError("model-error", e.message);
+  }
+}
+function localStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+
+// ---------- 3. Memory plan ----------
+async function loadPlan(need) {
+  const model = $("model").value;
+  showError("plan-error", "");
+  if (!model) { $("plan-card").classList.add("hidden"); $("bench-card").classList.add("hidden"); return; }
+  localStorageSet("ctx_tool_model", model);
+  $("plan-card").classList.remove("hidden");
+  $("bench-card").classList.remove("hidden");
+  if (need === undefined) { $("rec").innerHTML = ""; $("plan-sub").textContent = "Estimating..."; }
+  const url = `/api/plan?model=${encodeURIComponent(model)}` + (need ? `&need=${need}` : "");
+  try {
+    const p = await getJSON(url);
+    if ($("model").value !== model) return;          // user switched model meanwhile
+    currentPlan = p;
+    renderPlan(p);
+    if (need) renderRecommendation(p.recommendation);
+  } catch (e) {
+    showError("plan-error", e.message);
+  }
+}
+
+function renderPlan(p) {
+  const src = p.source === "this Mac" ? "read from the downloaded files" : "read from the Ollama registry";
+  $("plan-sub").innerHTML =
+    `<strong>${esc(p.model)}</strong> · ${esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")} · ` +
+    `model ${gb(p.weights_gb)} + runtime ${gb(p.overhead_gb)} · supports up to ` +
+    `${p.native_ctx ? p.native_ctx.toLocaleString() : "?"} tokens · ${src}. ` +
+    `The GPU can use ${gb(p.gpu.limit_gb)} (${esc(p.gpu.source)}).`;
+  $("plan-layout").innerHTML = p.layout.lines.map((l) => `<li>${esc(l)}</li>`).join("");
+
+  const kvLabel = {f16: "f16 (default)", q8_0: "q8_0", q4_0: "q4_0"};
+  let html = "<thead><tr><th>Context</th>" +
+    p.kv_types.map((k) => `<th>${kvLabel[k]}</th>`).join("") + "</tr></thead><tbody>";
+  for (const row of p.table) {
+    html += `<tr><td><strong>${esc(row.label)}</strong><div class="small muted">${row.tokens.toLocaleString()} tokens</div></td>`;
+    for (const k of p.kv_types) {
+      const c = row.cells[k];
+      const cls = row.beyond_native ? "beyond" : (c.fits ? "fit" : "nofit");
+      const pct = Math.min(100, 100 * c.total_gb / p.gpu.limit_gb);
+      html += `<td><div class="cell ${cls}"><div class="t">${gb(c.total_gb)}</div>` +
+              `<div class="d">KV cache ${gb(c.kv_gb)}</div><div class="bar"><i style="width:${pct.toFixed(0)}%"></i></div></div></td>`;
+    }
+    html += "</tr>";
+  }
+  html += `<tr><td><strong>Most that fits</strong></td>` +
+    p.kv_types.map((k) => `<td class="small"><strong>${p.capacity[k] ? p.capacity[k].toLocaleString() + " tokens" : "none"}</strong></td>`).join("") +
+    "</tr></tbody>";
+  $("plan-table").innerHTML = html;
+  $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+
+  // speed-test KV options follow the model's engine
+  const kvSel = $("kv");
+  for (const opt of kvSel.options) opt.disabled = !p.kv_types.includes(opt.value);
+  if (!p.kv_types.includes(kvSel.value)) kvSel.value = "f16";
+}
+
+function renderRecommendation(r) {
+  if (!r) { $("rec").innerHTML = ""; return; }
+  if (!r.fits) {
+    $("rec").innerHTML = `<div class="rec no"><strong>No setting fits.</strong> ${esc(r.message)}</div>`;
+    return;
+  }
+  const steps = r.steps.map((s) => `<h4>${esc(s.title)}</h4><pre>${esc(s.code)}</pre>`).join("");
+  $("rec").innerHTML = `<div class="rec ok">
+      <div class="small muted">Recommended</div>
+      <div class="big">num_ctx = ${r.num_ctx.toLocaleString()}</div>
+      <p style="margin:4px 0 0">${esc(r.message)} Memory: about ${gb(r.total_gb)} in total
+         (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).</p>
+      <details><summary>How to set it</summary><div class="steps">${steps}</div></details>
+    </div>`;
+}
+
+// ---------- 4. Speed test ----------
+function setupLevels() {
+  $("levels").innerHTML = LEVEL_CHOICES.map((t) =>
+    `<label><input type="checkbox" value="${t}" ${DEFAULT_LEVELS.includes(t) ? "checked" : ""}> ${kLabel(t)}</label>`).join("");
+}
+
+function setProgress(fraction, message) {
+  $("progress").classList.remove("hidden");
+  $("progress").querySelector("i").style.width = `${Math.round(100 * fraction)}%`;
+  $("progress").querySelector(".msg").textContent = message;
+}
+
+function renderFit(f) {
+  const items = [
+    `GPU can use ${gb(f.gpu_limit_gb)} (${esc(f.gpu_source)}); the model takes ${gb(f.weights_gb)}.`,
+    ...f.layout.map(esc),
+    f.capacity != null
+      ? `With the ${esc(f.kv_cache)} KV cache about <strong>${f.capacity.toLocaleString()} tokens</strong> fit on this Mac.`
+      : "The memory limit could not be estimated, so every length is tested.",
+    `Testing: ${f.testing.map(esc).join(", ") || "nothing"}.`,
+  ];
+  for (const s of f.skipped) {
+    items.push(`Skipping ${esc(s.label)}: it needs about ${esc(s.needs)} tokens (input + room for the answer), more ` +
+               `than fits. A longer input would push part of the model onto the CPU, and the test would measure ` +
+               `that slowdown instead of normal speed.`);
+  }
+  let extra = "";
+  if (f.suggestion) {
+    extra = `<p style="margin:8px 0 2px">To test those lengths too, run Ollama with a ${esc(f.suggestion.kv_type)}
+      KV cache (about ${f.suggestion.capacity.toLocaleString()} tokens fit; it may lower answer quality on long inputs),
+      then choose ${esc(f.suggestion.kv_type)} above:</p><pre>${esc(f.suggestion.command)}</pre>`;
+  }
+  $("fit").innerHTML = `<div class="panel"><h3>How much input fits</h3><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>${extra}</div>`;
+}
+
+function renderResults(rows, done) {
+  if (!rows.length) { $("results").innerHTML = ""; return; }
+  const maxT = Math.max(...rows.map((r) => r.ttft || 0)) || 1;
+  let html = `<table aria-label="Speed test results"><thead><tr>
+      <th>Input</th><th>Wait for first token (TTFT)</th><th class="num">Reading speed</th>
+      <th class="num">Writing speed</th><th class="num">On GPU</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    const warn = r.gpu != null && r.gpu < 99.5;
+    html += `<tr class="${warn ? "warnrow" : ""}"><td><strong>${esc(r.label)}</strong></td>
+      <td><strong>${r.ttft != null ? r.ttft.toFixed(1) + "s" : "?"}</strong>
+          <span class="muted small">${r.times != null ? "(" + r.times.toFixed(1) + "x)" : ""}</span>
+          <div class="ttftbar" style="width:${(100 * (r.ttft || 0) / maxT).toFixed(0)}%"></div></td>
+      <td class="num">${r.prefill != null ? Math.round(r.prefill).toLocaleString() + " tok/s" : "?"}</td>
+      <td class="num">${r.decode != null ? r.decode.toFixed(1) + " tok/s" : "?"}</td>
+      <td class="num">${r.gpu != null ? Math.round(r.gpu) + "%" : "?"}</td></tr>`;
+  }
+  html += `</tbody></table><p class="small muted">x = wait compared with the shortest input. Reading speed is how
+           fast the model takes in your input; writing speed is how fast the answer appears.</p>`;
+  if (done) {
+    html += `<div class="summary"><h3>What this means</h3><ul>${done.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
+      <p class="small muted">num_ctx was fixed at ${done.num_ctx.toLocaleString()} for every row (largest input + room
+      for the answer), so the model loaded once and only the input length changed.
+      ${done.runs === 1 ? "1 run per length; numbers can vary between runs. Choose 3 runs for steadier numbers."
+                        : `Median of ${done.runs} runs per length.`}</p>`;
+  }
+  $("results").innerHTML = html;
+}
+
+async function startBench() {
+  const model = $("model").value;
+  if (!model) return;
+  const levels = [...$("levels").querySelectorAll("input:checked")].map((i) => i.value);
+  if (!levels.length) { showError("bench-error", "Choose at least one input length."); return; }
+  showError("bench-error", "");
+  $("fit").innerHTML = ""; $("results").innerHTML = "";
+  $("start").disabled = true; $("model").disabled = true;
+  setProgress(0, "Starting...");
+  const rows = [];
+  let finished = false;
+  benchController = new AbortController();
+  const url = `/api/bench?model=${encodeURIComponent(model)}&levels=${levels.join(",")}` +
+              `&runs=${$("runs").value}&kv_cache=${$("kv").value}`;
+  try {
+    const res = await fetch(url, {signal: benchController.signal});
+    if (!res.ok) {
+      let detail = `Request failed (${res.status})`;
+      try { detail = (await res.json()).detail || detail; } catch (e) { /* ignore */ }
+      throw new Error(detail);
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, {stream: true});
+      let nl;
+      while ((nl = buffer.indexOf("\n")) >= 0) {
+        const line = buffer.slice(0, nl).trim();
+        buffer = buffer.slice(nl + 1);
+        if (!line) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === "status") setProgress(0.02, ev.message);
+        else if (ev.type === "fit") renderFit(ev);
+        else if (ev.type === "progress") {
+          setProgress((ev.done + (ev.run - 1) / ev.runs) / ev.total,
+            `Testing ${ev.level} input (run ${ev.run} of ${ev.runs})... long inputs can take a minute or more.`);
+        } else if (ev.type === "row") { rows.push(ev.row); renderResults(rows); }
+        else if (ev.type === "done") { finished = true; setProgress(1, "Done."); renderResults(ev.rows, ev); }
+        else if (ev.type === "error") { showError("bench-error", ev.message); }
+      }
+    }
+    if (!finished && $("bench-error").classList.contains("hidden")) {
+      showError("bench-error", "The speed test stopped before it finished.");
+    }
+  } catch (e) {
+    showError("bench-error", e.name === "AbortError" ? "Speed test cancelled." : e.message);
+  } finally {
+    $("start").disabled = false; $("model").disabled = false;
+    if (!finished) $("progress").classList.add("hidden");
+  }
+}
+
+// ---------- wiring ----------
+$("model").addEventListener("change", () => {
+  $("fit").innerHTML = ""; $("results").innerHTML = ""; $("progress").classList.add("hidden");
+  showError("bench-error", "");
+  loadPlan();
+});
+$("reload-models").addEventListener("click", loadModels);
+$("recommend").addEventListener("click", () => {
+  const need = parseInt($("need").value, 10);
+  if (!need || need <= 0) { showError("plan-error", "Enter how many tokens one request needs, e.g. 6000."); return; }
+  loadPlan(need);
+});
+$("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recommend").click(); });
+$("start").addEventListener("click", startBench);
+
+setupLevels();
+loadMac();
+loadModels();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+"""Estimate GPU memory available for model weights on Apple Silicon Macs."""
+import argparse
+import platform
+import re
+import subprocess
+from dataclasses import dataclass
+from typing import Optional
+
+GB = 1024 ** 3
+
+# Provisional (runtime overhead, KV cache reserve) in GB.
+RUNNER_RESERVES = {
+    "llamacpp": (0.5, 2.0),
+    "mlx": (0.5, 2.0),
+}
+
+BANDWIDTH = [
+    ("M4 Max", 546), ("M4 Pro", 273), ("M4", 120),
+    ("M3 Ultra", 819), ("M3 Max", 400), ("M3 Pro", 150), ("M3", 100),
+    ("M2 Ultra", 800), ("M2 Max", 400), ("M2 Pro", 200), ("M2", 100),
+    ("M1 Ultra", 800), ("M1 Max", 400), ("M1 Pro", 200), ("M1", 68),
+]
+
+@dataclass
+class MacHardware:
+    chip: str
+    ram_total_gb: float
+    ram_available_gb: float
+    gpu_limit_gb: float
+    gpu_limit_is_custom: bool
+    bandwidth_gbs: Optional[float]
+
+
+def sh(cmd: list[str]) -> Optional[str]:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        return None
+
+
+def available_ram_gb(total_gb: float) -> float:
+    try:
+        import psutil
+        return psutil.virtual_memory().available / GB
+    except ImportError:
+        pass
+    out = sh(["vm_stat"]) or ""
+    page = int((re.search(r"page size of (\d+)", out) or [0, 16384])[1])
+    pages = 0
+    for key in ("Pages free", "Pages inactive", "Pages speculative"):
+        m = re.search(rf"{key}:\s+(\d+)", out)
+        pages += int(m.group(1)) if m else 0
+    return pages * page / GB if pages else total_gb * 0.5
+
+
+def detect(bandwidth_override: Optional[float] = None) -> MacHardware:
+    if platform.system() != "Darwin":
+        raise SystemExit("This script requires macOS.")
+    if platform.machine() != "arm64":
+        print("Apple Silicon was not detected. GPU estimates may not apply.")
+
+    chip = sh(["sysctl", "-n", "machdep.cpu.brand_string"]) or "Unknown"
+    total = int(sh(["sysctl", "-n", "hw.memsize"]) or 0) / GB
+
+    wired_mb = int(sh(["sysctl", "-n", "iogpu.wired_limit_mb"]) or 0)
+    if wired_mb > 0:
+        gpu_limit, custom = wired_mb / 1024, True
+    else:
+        gpu_limit, custom = total * (0.68 if total <= 36 else 0.75), False
+
+    bw = bandwidth_override
+    if bw is None:
+        bw = next((float(v) for k, v in BANDWIDTH if re.search(rf"\b{k}\b", chip)), None)
+
+    return MacHardware(chip, total, available_ram_gb(total), gpu_limit, custom, bw)
+
+
+def report(hw: MacHardware, overhead_gb: float, kv_reserve_gb: float, runner: str = "llamacpp") -> None:
+    usable = hw.gpu_limit_gb
+    budget = usable - overhead_gb - kv_reserve_gb
+
+    source = "custom limit" if hw.gpu_limit_is_custom else "estimated from total memory"
+    print(f"Chip: {hw.chip}")
+    print(f"Unified memory: {hw.ram_total_gb:.0f} GB (currently available: {hw.ram_available_gb:.1f} GB)")
+    print(f"GPU memory limit: {usable:.1f} GB ({source})")
+    bandwidth = f"{hw.bandwidth_gbs:g} GB/s" if hw.bandwidth_gbs is not None else "unknown"
+    print(f"Memory bandwidth: {bandwidth}")
+    print(f"Weight budget ({runner}): {max(0, budget):.1f} GB "
+          f"(runtime overhead: {overhead_gb:g} GB, KV cache reserve: {kv_reserve_gb:g} GB)")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runner", choices=RUNNER_RESERVES, default="llamacpp", help="Select the runner (default: llamacpp)")
+    ap.add_argument("--overhead", type=float, help="Runtime overhead in GB")
+    ap.add_argument("--kv-reserve", type=float, help="Memory reserved for the KV cache in GB")
+    ap.add_argument("--bandwidth", type=float, default=None, help="Override memory bandwidth in GB/s")
+    a = ap.parse_args()
+    overhead, kv_reserve = RUNNER_RESERVES[a.runner]
+    report(detect(a.bandwidth),
+           overhead if a.overhead is None else a.overhead,
+           kv_reserve if a.kv_reserve is None else a.kv_reserve,
+           a.runner)
