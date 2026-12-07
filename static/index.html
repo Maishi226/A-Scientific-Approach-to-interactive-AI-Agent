@@ -103,6 +103,17 @@
   .warning td.real { font-weight: 700; color: var(--bad); }
   .reminder { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft);
               font-size: 13px; color: #6f4c0b; }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+  .preset { text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+            padding: 12px 14px; cursor: pointer; font: inherit;
+            display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
+  .preset:hover, .preset:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+  .preset .range { font-weight: 700; color: var(--accent); font-size: 14px; }
+  .preset .name { font-weight: 600; margin: 2px 0 4px; }
+  .preset .desc { font-size: 13px; color: var(--muted); }
+  .preset .use { display: inline-block; margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
+  .preset.caution { border-color: #ecd9a8; }
+  .preset.caution .use { color: var(--warn); }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
   @media (max-width: 640px) { th, td { padding: 6px; } .cell .d { display: none; } }
 </style>
@@ -181,8 +192,41 @@
     <ul class="notes" id="plan-notes"></ul>
 
     <h3 style="margin:22px 0 4px;font-size:16px">Your task: get a num_ctx</h3>
-    <p class="sub small">How many tokens does one request need (your input plus the longest answer you expect)?
-       The best setting is just big enough for that, and no bigger.</p>
+    <p class="sub small">num_ctx must hold everything in one request: your input, any earlier messages, documents
+       or code you paste in, plus the longest answer you expect. The best setting is just big enough for that,
+       and no bigger. Not sure? Pick the task closest to yours:</p>
+    <div class="presets" id="presets">
+      <button type="button" class="preset" data-need="4096">
+        <div class="range">2K – 4K tokens</div>
+        <div class="name">Everyday chat / simple Q&amp;A</div>
+        <div class="desc">Casual conversation, translating short texts, single-turn instructions.
+          A 2,048 to 4,096 window is plenty.</div>
+        <span class="use">Use 4,096 &rarr;</span>
+      </button>
+      <button type="button" class="preset" data-need="16384">
+        <div class="range">8K – 16K tokens</div>
+        <div class="name">Coding help / single-file refactoring</div>
+        <div class="desc">Writing or debugging one code file, or working with a medium-length document.
+          Set the window to 8,192 or 16,384.</div>
+        <span class="use">Use 16,384 &rarr;</span>
+      </button>
+      <button type="button" class="preset" data-need="32768">
+        <div class="range">32K – 64K tokens</div>
+        <div class="name">Long-document summaries / local RAG</div>
+        <div class="desc">Feeding in a whole paper or financial report at once, or answering questions over
+          several retrieved passages. 32K is a safe starting point.</div>
+        <span class="use">Use 32,768 &rarr;</span>
+      </button>
+      <button type="button" class="preset caution" data-need="131072">
+        <div class="range">128K tokens and up</div>
+        <div class="name">Large codebases / long-form fiction</div>
+        <div class="desc">Only for understanding code across many files or keeping a very long text coherent.
+          Read the warning at the top first: most models answer worse long before 128K.</div>
+        <span class="use">Use 131,072 &rarr;</span>
+      </button>
+    </div>
+    <p class="small muted" style="margin:0 0 8px">Or enter your own number. Rough guide: 1,000 tokens is about
+       750 English words; code and other languages usually take more tokens per word.</p>
     <div class="row">
       <input type="number" id="need" min="1" step="1" placeholder="e.g. 6000" aria-label="Tokens needed">
       <button id="recommend" type="button">Recommend num_ctx</button>
@@ -507,6 +551,13 @@ $("recommend").addEventListener("click", () => {
   if (!need || need <= 0) { showError("plan-error", "Enter how many tokens one request needs, e.g. 6000."); return; }
   loadPlan(need);
 });
+for (const btn of document.querySelectorAll(".preset")) {
+  btn.addEventListener("click", () => {
+    $("need").value = btn.dataset.need;
+    showError("plan-error", "");
+    loadPlan(parseInt(btn.dataset.need, 10));
+  });
+}
 $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recommend").click(); });
 $("start").addEventListener("click", startBench);
 
