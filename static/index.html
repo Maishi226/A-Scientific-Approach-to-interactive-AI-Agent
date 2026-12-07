@@ -101,6 +101,9 @@
   .warning th, .warning td { padding: 6px 10px; border-bottom: 1px solid #ecd9a8; }
   .warning td.claim { color: var(--muted); text-decoration: line-through; }
   .warning td.real { font-weight: 700; color: var(--bad); }
+  .engine { margin: 4px 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft);
+            border: 1px solid #cfe0d9; font-size: 14px; }
+  .engine strong.big { display: block; font-size: 15px; margin-bottom: 2px; }
   .reminder { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft);
               font-size: 13px; color: #6f4c0b; }
   .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 14px; }
@@ -177,13 +180,14 @@
   <section class="card hidden" id="plan-card">
     <h2><span class="step">3</span>Memory by context length</h2>
     <p class="sub" id="plan-sub"></p>
+    <div class="engine" id="plan-engine"></div>
     <ul class="layout small" id="plan-layout"></ul>
     <div style="overflow-x:auto">
       <table id="plan-table" aria-label="Memory needed by context length"></table>
     </div>
     <div class="legend">
-      <span class="l-fit">Fits in GPU memory</span>
-      <span class="l-no">Does not fit on this Mac</span>
+      <span class="l-fit" id="legend-fit">Fits in GPU memory</span>
+      <span class="l-no" id="legend-no">Does not fit on this Mac</span>
       <span class="l-be">Longer than the model supports (memory shown for reference)</span>
     </div>
     <div class="reminder"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
@@ -379,8 +383,22 @@ function renderPlan(p) {
     `The GPU can use ${gb(p.gpu.limit_gb)} (${esc(p.gpu.source)}).`;
   $("plan-layout").innerHTML = p.layout.lines.map((l) => `<li>${esc(l)}</li>`).join("");
 
-  const kvLabel = {f16: "f16 (default)", q8_0: "q8_0", q4_0: "q4_0"};
-  let html = "<thead><tr><th>Context</th>" +
+  const mlx = p.runner === "mlx";
+  $("plan-engine").innerHTML = mlx
+    ? `<strong class="big">MLX: memory follows the tokens in the conversation</strong>
+       MLX does not reserve memory up front. The KV cache grows as the conversation grows (your input plus
+       the answer so far), whatever num_ctx is set to. Each row below is how much memory the model uses
+       once a conversation actually holds that many tokens.`
+    : `<strong class="big">llama.cpp (GGUF): memory follows the num_ctx you set</strong>
+       llama.cpp reserves the whole window when the model loads. Set num_ctx to 32K and it takes the 32K row's
+       memory whether your input is 0 tokens or 10,000. So set num_ctx just big enough for your task.`;
+  $("legend-fit").textContent = mlx ? "Enough memory for a conversation this long" : "Fits in GPU memory";
+  $("legend-no").textContent = mlx ? "Memory runs out before the conversation gets this long"
+                                   : "Does not fit on this Mac";
+
+  const kvLabel = mlx ? {f16: "16-bit (default)"} : {f16: "f16 (default)", q8_0: "q8_0", q4_0: "q4_0"};
+  const firstCol = mlx ? "Tokens in the conversation" : "num_ctx (window you set)";
+  let html = `<thead><tr><th>${firstCol}</th>` +
     p.kv_types.map((k) => `<th>${kvLabel[k]}</th>`).join("") + "</tr></thead><tbody>";
   for (const row of p.table) {
     html += `<tr><td><strong>${esc(row.label)}</strong><div class="small muted">${row.tokens.toLocaleString()} tokens</div></td>`;
@@ -393,7 +411,7 @@ function renderPlan(p) {
     }
     html += "</tr>";
   }
-  html += `<tr><td><strong>Most that fits</strong></td>` +
+  html += `<tr><td><strong>${mlx ? "Longest conversation that fits" : "Largest num_ctx that fits"}</strong></td>` +
     p.kv_types.map((k) => `<td class="small"><strong>${p.capacity[k] ? p.capacity[k].toLocaleString() + " tokens" : "none"}</strong></td>`).join("") +
     "</tr></tbody>";
   $("plan-table").innerHTML = html;

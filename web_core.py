@@ -160,8 +160,9 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         notes.append(f"This model supports up to {layout.native:,} tokens. Longer rows are shown for memory "
                      "only; the model cannot use that much input.")
     if info.runner == "mlx":
-        notes.append("MLX model: its KV cache grows with the input actually sent, and only the f16 cache "
-                     "is shown here.")
+        notes.append("Only the default 16-bit KV cache is shown: Ollama's OLLAMA_KV_CACHE_TYPE setting "
+                     "(q8_0 / q4_0) is a llama.cpp feature, and we have not confirmed that it applies to "
+                     "Ollama's MLX engine.")
     else:
         notes.append("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when "
                      "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
@@ -186,13 +187,21 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
                                              "tokens). Shorten the input or use a smaller model."}
             else:
                 kv_gb = kv_bytes(layout, num_ctx, bpe[kv]) / GB
+                if info.runner == "mlx":
+                    message = (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens. With MLX, memory is not "
+                               f"reserved up front: it grows only as the conversation grows, and reaches the "
+                               f"memory shown here when a request actually holds {num_ctx:,} tokens.")
+                elif kv == "f16":
+                    message = (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens, and no bigger. llama.cpp "
+                               "reserves the whole window when the model loads, so every extra token of num_ctx "
+                               "costs memory even if you never use it.")
+                else:
+                    message = (f"Set num_ctx to {num_ctx:,} with a {kv} KV cache: with the default f16 cache it "
+                               "would not fit.")
                 recommendation = {
                     "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": kv,
                     "kv_gb": round(kv_gb, 2), "total_gb": round(weights_gb + overhead + kv_gb, 2),
-                    "message": (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens, and no bigger, "
-                                "so no memory is wasted." if kv == "f16" else
-                                f"Set num_ctx to {num_ctx:,} with a {kv} KV cache: with the default f16 "
-                                "cache it would not fit."),
+                    "message": message,
                     "steps": _apply_steps(model, num_ctx, kv, info.runner),
                 }
 
@@ -200,7 +209,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         "model": model, "source": source, "runner": info.runner,
         "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
-        "layout": {"lines": describe_layout(layout, bpe["f16"], "f16"),
+        "layout": {"lines": describe_layout(layout, bpe["f16"], "16-bit" if info.runner == "mlx" else "f16"),
                    "full_layers": layout.n_full, "window_layers": layout.n_swa,
                    "fixed_layers": layout.n_fixed, "window": layout.window,
                    "kib_per_token": {k: round(bpe[k] * layout.full / 1024, 1) for k in kv_names}},
