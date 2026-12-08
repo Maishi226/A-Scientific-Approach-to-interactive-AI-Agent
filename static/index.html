@@ -104,6 +104,19 @@
   .engine { margin: 4px 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft);
             border: 1px solid #cfe0d9; font-size: 14px; }
   .engine strong.big { display: block; font-size: 15px; margin-bottom: 2px; }
+  .offload { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--bad-soft);
+             border: 1px solid #ecc2b9; font-size: 14px; }
+  .offload table { margin: 8px 0 4px; background: rgba(255,255,255,.6); border-radius: 6px; }
+  .offload th, .offload td { padding: 5px 9px; border-bottom: 1px solid #ecc2b9; }
+  .offload td.bad { color: var(--bad); font-weight: 700; }
+  .advice { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--ok-soft); border: 1px solid #b8dcc5; }
+  .advice.none { background: var(--warn-soft); border-color: #ecd9a8; }
+  .advice h3 { margin: 0 0 6px; font-size: 14px; }
+  .advice .big { font-size: 20px; font-weight: 700; margin: 2px 0 6px; }
+  .advice ul { margin: 0; padding-left: 18px; }
+  td.yes { color: var(--ok); font-weight: 700; }
+  td.no { color: var(--bad); font-weight: 700; }
+  input#wait { width: 110px; }
   .reminder { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft);
               font-size: 13px; color: #6f4c0b; }
   .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 14px; }
@@ -190,6 +203,7 @@
       <span class="l-no" id="legend-no">Does not fit on this Mac</span>
       <span class="l-be">Longer than the model supports (memory shown for reference)</span>
     </div>
+    <div class="offload hidden" id="offload-warning"></div>
     <div class="reminder"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
       means the memory is there; most models answer worse long before their advertised length
       (see the warning at the top).</div>
@@ -262,10 +276,18 @@
         <label for="runs">Runs per length</label>
         <select id="runs"><option>1</option><option>2</option><option>3</option></select>
       </div>
+      <div>
+        <label for="wait">Longest wait you accept (optional)</label>
+        <input type="number" id="wait" min="1" step="1" placeholder="seconds, e.g. 30"
+               aria-describedby="wait-hint">
+      </div>
       <div><button id="start" type="button">Start speed test</button></div>
     </div>
     <p class="small muted" id="kv-hint">Only change the KV cache if you started Ollama with
        <code>OLLAMA_KV_CACHE_TYPE</code>.</p>
+    <p class="small muted" id="wait-hint">Optional: how many seconds you are willing to wait for the first word.
+       The test runs the same either way; if you fill it in, you also get the longest input and the num_ctx
+       that stay within that wait.</p>
     <div id="fit"></div>
     <div class="progress hidden" id="progress"><div class="track"><i></i></div><div class="msg"></div></div>
     <div id="results"></div>
@@ -416,11 +438,40 @@ function renderPlan(p) {
     "</tr></tbody>";
   $("plan-table").innerHTML = html;
   $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  renderOffloadWarning(p);
 
   // speed-test KV options follow the model's engine
   const kvSel = $("kv");
   for (const opt of kvSel.options) opt.disabled = !p.kv_types.includes(opt.value);
   if (!p.kv_types.includes(kvSel.value)) kvSel.value = "f16";
+}
+
+function renderOffloadWarning(p) {
+  const anyRed = p.table.some((row) => !row.beyond_native &&
+                                       p.kv_types.some((k) => !row.cells[k].fits));
+  const box = $("offload-warning");
+  box.classList.toggle("hidden", !anyRed);
+  if (!anyRed) return;
+  if (p.runner === "mlx") {
+    box.innerHTML = `<strong>Red means memory runs out before the conversation gets that long.</strong>
+      MLX does not stop you up front: the conversation keeps growing until the Mac runs short of memory,
+      then macOS starts swapping to disk and everything, not only the model, slows down sharply.
+      Keep conversations shorter than the longest green row.`;
+    return;
+  }
+  box.innerHTML = `<strong>Red means part of the model is moved to the CPU, and it can get dozens of times slower.</strong>
+    It still runs, so this is easy to miss. Measured on an M4 Mac with 16 GB, deepseek-r1:14b, the
+    <em>same</em> 3,000-token input, changing only num_ctx:
+    <table aria-label="deepseek-r1:14b slowdown when num_ctx does not fit">
+      <thead><tr><th>num_ctx</th><th>Where it runs</th><th>Wait for first token</th><th>Writing speed</th></tr></thead>
+      <tbody>
+        <tr><td>4K</td><td>100% GPU</td><td>44 s</td><td>7.9 tok/s</td></tr>
+        <tr><td>16K</td><td class="bad">9% CPU</td><td>84 s</td><td>4.8 tok/s</td></tr>
+        <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 s</td><td class="bad">0.3 tok/s</td></tr>
+      </tbody>
+    </table>
+    Writing speed fell from 7.9 to 0.3 tokens per second, about 25 times slower, only because num_ctx was set
+    too large. Stay in the green cells.`;
 }
 
 function renderRecommendation(r) {
@@ -445,10 +496,25 @@ function setupLevels() {
     `<label><input type="checkbox" value="${t}" ${DEFAULT_LEVELS.includes(t) ? "checked" : ""}> ${kLabel(t)}</label>`).join("");
 }
 
-function setProgress(fraction, message) {
+let timer = null;
+let timerStart = 0;
+let timerText = "";
+function clock(ms) {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function setProgress(fraction, message, timed) {
   $("progress").classList.remove("hidden");
   $("progress").querySelector("i").style.width = `${Math.round(100 * fraction)}%`;
-  $("progress").querySelector(".msg").textContent = message;
+  const msg = $("progress").querySelector(".msg");
+  stopTimer();
+  if (!timed) { msg.textContent = message; return; }
+  timerStart = Date.now();
+  timerText = message;
+  const tick = () => { msg.textContent = `${timerText} ${clock(Date.now() - timerStart)}`; };
+  tick();
+  timer = setInterval(tick, 1000);
 }
 
 function renderFit(f) {
@@ -476,10 +542,12 @@ function renderFit(f) {
 
 function renderResults(rows, done) {
   if (!rows.length) { $("results").innerHTML = ""; return; }
+  const advice = done && done.wait_advice;
   const maxT = Math.max(...rows.map((r) => r.ttft || 0)) || 1;
   let html = `<table aria-label="Speed test results"><thead><tr>
       <th>Input</th><th>Wait for first token (TTFT)</th><th class="num">Reading speed</th>
-      <th class="num">Writing speed</th><th class="num">On GPU</th></tr></thead><tbody>`;
+      <th class="num">Writing speed</th><th class="num">On GPU</th>
+      ${advice ? `<th class="num">Within ${esc(advice.budget)}s?</th>` : ""}</tr></thead><tbody>`;
   for (const r of rows) {
     const warn = r.gpu != null && r.gpu < 99.5;
     html += `<tr class="${warn ? "warnrow" : ""}"><td><strong>${esc(r.label)}</strong></td>
@@ -488,10 +556,17 @@ function renderResults(rows, done) {
           <div class="ttftbar" style="width:${(100 * (r.ttft || 0) / maxT).toFixed(0)}%"></div></td>
       <td class="num">${r.prefill != null ? Math.round(r.prefill).toLocaleString() + " tok/s" : "?"}</td>
       <td class="num">${r.decode != null ? r.decode.toFixed(1) + " tok/s" : "?"}</td>
-      <td class="num">${r.gpu != null ? Math.round(r.gpu) + "%" : "?"}</td></tr>`;
+      <td class="num">${r.gpu != null ? Math.round(r.gpu) + "%" : "?"}</td>
+      ${advice ? (advice.within[r.label] ? '<td class="num yes">&#10003; yes</td>' : '<td class="num no">&#10007; no</td>') : ""}</tr>`;
   }
   html += `</tbody></table><p class="small muted">x = wait compared with the shortest input. Reading speed is how
            fast the model takes in your input; writing speed is how fast the answer appears.</p>`;
+  if (advice) {
+    const ok = Object.values(advice.within).some(Boolean);
+    html += `<div class="advice ${ok ? "" : "none"}"><h3>For your ${esc(advice.budget)}-second limit</h3>
+      <div class="big">num_ctx = ${advice.num_ctx.toLocaleString()}</div>
+      <ul>${advice.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
+  }
   if (done) {
     html += `<div class="summary"><h3>What this means</h3><ul>${done.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
       <p class="small muted">num_ctx was fixed at ${done.num_ctx.toLocaleString()} for every row (largest input + room
@@ -507,6 +582,11 @@ async function startBench() {
   if (!model) return;
   const levels = [...$("levels").querySelectorAll("input:checked")].map((i) => i.value);
   if (!levels.length) { showError("bench-error", "Choose at least one input length."); return; }
+  const wait = parseFloat($("wait").value);
+  if ($("wait").value.trim() && !(wait > 0)) {
+    showError("bench-error", "The longest wait must be a positive number of seconds, or leave it empty.");
+    return;
+  }
   showError("bench-error", "");
   $("fit").innerHTML = ""; $("results").innerHTML = "";
   $("start").disabled = true; $("model").disabled = true;
@@ -515,7 +595,7 @@ async function startBench() {
   let finished = false;
   benchController = new AbortController();
   const url = `/api/bench?model=${encodeURIComponent(model)}&levels=${levels.join(",")}` +
-              `&runs=${$("runs").value}&kv_cache=${$("kv").value}`;
+              `&runs=${$("runs").value}&kv_cache=${$("kv").value}` + (wait > 0 ? `&max_wait=${wait}` : "");
   try {
     const res = await fetch(url, {signal: benchController.signal});
     if (!res.ok) {
@@ -536,11 +616,11 @@ async function startBench() {
         buffer = buffer.slice(nl + 1);
         if (!line) continue;
         const ev = JSON.parse(line);
-        if (ev.type === "status") setProgress(0.02, ev.message);
+        if (ev.type === "status") setProgress(0.02, ev.message, true);
         else if (ev.type === "fit") renderFit(ev);
         else if (ev.type === "progress") {
           setProgress((ev.done + (ev.run - 1) / ev.runs) / ev.total,
-            `Testing ${ev.level} input (run ${ev.run} of ${ev.runs})... long inputs can take a minute or more.`);
+            `Testing ${ev.level} input (run ${ev.run} of ${ev.runs}). Long inputs can take minutes. Waiting:`, true);
         } else if (ev.type === "row") { rows.push(ev.row); renderResults(rows); }
         else if (ev.type === "done") { finished = true; setProgress(1, "Done."); renderResults(ev.rows, ev); }
         else if (ev.type === "error") { showError("bench-error", ev.message); }
@@ -552,6 +632,7 @@ async function startBench() {
   } catch (e) {
     showError("bench-error", e.name === "AbortError" ? "Speed test cancelled." : e.message);
   } finally {
+    stopTimer();
     $("start").disabled = false; $("model").disabled = false;
     if (!finished) $("progress").classList.add("hidden");
   }

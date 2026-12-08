@@ -67,8 +67,8 @@ def api_plan(model: str, need: Optional[int] = None, overhead: float = 0.5):
 
 @app.get("/api/bench")
 def api_bench(model: str, levels: str = "4096,8192,16384", runs: int = 1, kv_cache: str = "f16",
-              output_tokens: int = 128):
-    events = web_core.bench_events(model, _parse_levels(levels), runs, kv_cache, output_tokens)
+              output_tokens: int = 128, max_wait: Optional[float] = None):
+    events = web_core.bench_events(model, _parse_levels(levels), runs, kv_cache, output_tokens, max_wait=max_wait)
     lines = (json.dumps(event) + "\n" for event in events)
     return StreamingResponse(lines, media_type="application/x-ndjson")
 

@@ -253,12 +253,67 @@ def _summary(rows: list) -> list:
     return lines
 
 
+ANSWER_ROOM = 1024     # tokens kept for the answer when suggesting num_ctx from a wait limit
+
+
+def wait_advice(rows: list, budget: Optional[float], limit: Optional[int]) -> Optional[dict]:
+    """Advice for a user who said how long they accept to wait for the first token.
+
+    Uses only the measured rows: inside the tested range it interpolates linearly between the
+    two lengths around the limit; below the shortest length it scales that row down (a rough,
+    labelled estimate); above the longest it does not extrapolate.
+    """
+    if not budget or budget <= 0:
+        return None
+    pts = [(r["tokens"], r["ttft"], r["label"]) for r in rows if r.get("ttft") is not None and r["tokens"] > 0]
+    if not pts:
+        return None
+    over = next((i for i, (_, s, _) in enumerate(pts) if s > budget), None)
+    lines = []
+    if over is None:
+        t, s, label = pts[-1]
+        kind, max_input = "all", t
+        lines.append(f"Every tested length starts answering within {budget:g}s; the longest, {label}, "
+                     f"took {s:.1f}s. Test longer lengths to see how far you can go.")
+    elif over == 0:
+        t, s, label = pts[0]
+        kind, max_input = "below", int(t * budget / s)
+        lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s. To wait at most {budget:g}s, "
+                     f"keep the input under roughly {max_input:,} tokens (a rough estimate, below the tested range).")
+    else:
+        (t0, s0, l0), (t1, s1, l1) = pts[over - 1], pts[over]
+        max_input = int(t0 + (budget - s0) * (t1 - t0) / (s1 - s0)) if s1 > s0 else t0
+        kind = "between"
+        lines.append(f"Inputs up to about {max(256, max_input // 256 * 256):,} tokens should start answering within "
+                     f"{budget:g}s (estimated between the {l0} result, {s0:.1f}s, and the {l1} result, {s1:.1f}s).")
+    max_input = max(256, max_input // 256 * 256)
+    num_ctx = round_up(max_input + ANSWER_ROOM)
+    capped = bool(limit and num_ctx >= limit)
+    if capped:
+        num_ctx = round_down(limit)
+        lines.append(f"Suggested num_ctx: {num_ctx:,}, the most this Mac's memory holds for this model "
+                     f"(including room for an answer of about {ANSWER_ROOM:,} tokens).")
+    else:
+        lines.append(f"Suggested num_ctx: {'at least ' if kind == 'all' else ''}{num_ctx:,} (that input plus room for "
+                     f"an answer of about {ANSWER_ROOM:,} tokens).")
+    if kind != "all":
+        lines.append("If your task needs a longer input than this, shorten it (summarise, split it, or retrieve only "
+                     "the relevant parts) or accept a longer wait.")
+    return _clean({"budget": budget, "kind": kind, "max_input": max_input, "num_ctx": num_ctx, "capped": capped,
+                   "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
+                   "lines": lines})
+
+
 def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
-                 output_tokens: int = 128, overhead: float = 0.5, seed: Optional[int] = None):
+                 output_tokens: int = 128, overhead: float = 0.5, seed: Optional[int] = None,
+                 max_wait: Optional[float] = None):
     """Run the speed test and yield progress events (dicts) for the page to show live."""
     levels = sorted(set(levels or DEFAULT_LEVELS))
     if kv_cache not in dict(KV_TYPES):
         yield {"type": "error", "message": f"Unknown KV cache type {kv_cache}."}
+        return
+    if max_wait is not None and (not math.isfinite(max_wait) or max_wait <= 0):
+        yield {"type": "error", "message": "The longest acceptable wait must be a positive number of seconds."}
         return
     if not 1 <= runs <= 5 or not 16 <= output_tokens <= 1024 or any(lv < 256 or lv > 1_048_576 for lv in levels):
         yield {"type": "error", "message": "Runs must be 1-5, output 16-1024 tokens, lengths 256 to 1M tokens."}
@@ -340,6 +395,7 @@ def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
             yield {"type": "row", "row": row}
 
         yield _clean({"type": "done", "model": model, "chip": hw.chip, "memory_gb": round(hw.ram_total_gb),
-                      "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows)})
+                      "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows),
+                      "wait_advice": wait_advice(rows, max_wait, limit)})
     finally:
         _bench_lock.release()
