@@ -7,6 +7,8 @@ Everything is reused from the existing ctx_tool modules:
   ctx_planner.py     per-layer KV cache formula (full / sliding-window / fixed-state layers)
   bench_ctx.py       the speed test (requests, calibration, GPU share)
   probe_manifests.py the list of downloaded models
+  catalog.py         our curated model list (data/models.json)
+  llmfit_bridge.py   llmfit's ranking of models for this computer
 """
 import math
 import random
@@ -15,6 +17,8 @@ import threading
 from typing import Optional
 
 import bench_ctx
+import catalog
+import llmfit_bridge
 import probe_manifests
 from ctx_planner import GB, KV_TYPES, describe_layout, kv_bytes, layout_from_config, layout_from_gguf, \
     max_tokens, round_down, round_up
@@ -77,13 +81,82 @@ def system_info() -> dict:
 
 
 # ---------------- downloaded models ----------------
-def list_models() -> dict:
-    """Models Ollama has downloaded on this Mac (read from its model folder; Ollama need not run)."""
+def _downloaded() -> list:
     try:
-        names = sorted({name for name, _ in probe_manifests.list_manifests()})
-    except SystemExit:
-        names = []
-    return {"models": names, "folder": str(probe_manifests.ROOT), "llmfit_url": LLMFIT_URL}
+        return sorted({name for name, _ in probe_manifests.list_manifests()})
+    except SystemExit:                                         # no Ollama model folder
+        return []
+
+
+def list_models() -> dict:
+    """Models Ollama has downloaded on this Mac (read from its model folder; Ollama need not run).
+
+    `models` stays a plain list of names (as before); `details` adds the llmfit name of each
+    model that is in our curated list.
+    """
+    names = _downloaded()
+    details = []
+    for name in names:
+        entry = catalog.by_ollama(name)
+        details.append({"name": name, "llmfit_name": entry["name"] if entry else None,
+                        "in_catalog": entry is not None})
+    return {"models": names, "details": details, "folder": str(probe_manifests.ROOT), "llmfit_url": LLMFIT_URL}
+
+
+# ---------------- recommended models (llmfit + our list) ----------------
+MIN_USEFUL_CTX = 4096          # a model must hold at least this many tokens fully on the GPU to be recommended
+
+
+def recommend(overhead: float = 0.5) -> dict:
+    """Models from our curated list that fit this Mac's GPU, ranked by llmfit.
+
+    Fit is decided by our own algorithm: exact download size (weights, from the Ollama registry)
+    + runtime overhead + our KV estimate must stay within 68% / 75% of memory (or the
+    iogpu.wired_limit_mb setting), for at least MIN_USEFUL_CTX tokens with the default f16 cache.
+    llmfit only supplies the ranking (score, estimated speed, use case).
+    """
+    hw = _hardware()
+    downloaded = {catalog.normalize(n) for n in _downloaded()}
+    rank = llmfit_bridge.ranking()
+    ranked = rank.get("ranked", {})
+    bpe = dict(KV_TYPES)["f16"]
+
+    fits, too_big = [], 0
+    for m in catalog.models():
+        c = m.get("ctx") or {}
+        layout = catalog.layout_of(m)
+        weights_gb = c.get("weights_gib")
+        if layout is None or weights_gb is None:
+            continue
+        native = c.get("native_context") or layout.native or None
+        kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
+        max_ctx = round_down(max_tokens(layout, kv_budget, bpe, native)) if kv_budget > 0 else 0
+        if max_ctx < MIN_USEFUL_CTX:
+            too_big += 1
+            continue
+        r = ranked.get(m["name"], {})
+        fits.append({
+            "name": m["name"], "family": m.get("family"), "provider": m.get("provider"),
+            "parameter_count": m.get("parameter_count"), "ollama_name": m["ollama_name"],
+            "runner": c.get("runner") or "llamacpp",
+            "based_on": c.get("based_on"),
+            "download_gb": m.get("download_gb"), "native_ctx": native, "max_ctx": max_ctx,
+            "max_ctx_is_low_estimate": "overestimates" in (layout.note or ""),
+            "use_case": r.get("use_case") or m.get("use_case"),
+            "llmfit_score": r.get("score"), "llmfit_tps": r.get("estimated_tps"),
+            "downloaded": catalog.normalize(m["ollama_name"]) in downloaded,
+            "pull": f"ollama pull {m['ollama_name']}",
+        })
+    fits.sort(key=lambda x: (x["llmfit_score"] is None, -(x["llmfit_score"] or 0), -(x["download_gb"] or 0)))
+    return _clean({
+        "models": fits, "too_big": too_big, "catalog_size": len(catalog.models()),
+        "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
+        "min_ctx": MIN_USEFUL_CTX,
+        "llmfit": {"ok": rank.get("ok", False), "installed": rank.get("installed", False),
+                   "error": rank.get("error"), "version": rank.get("version"),
+                   "install": llmfit_bridge.INSTALL_HINT, "url": LLMFIT_URL},
+        "catalog_version": catalog.load().get("version"),
+    })
 
 
 # ---------------- memory plan ----------------
@@ -205,8 +278,10 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
                     "steps": _apply_steps(model, num_ctx, kv, info.runner),
                 }
 
+    entry = catalog.by_ollama(model)
     return _clean({
         "model": model, "source": source, "runner": info.runner,
+        "llmfit_name": entry["name"] if entry else None,
         "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
         "layout": {"lines": describe_layout(layout, bpe["f16"], "16-bit" if info.runner == "mlx" else "f16"),

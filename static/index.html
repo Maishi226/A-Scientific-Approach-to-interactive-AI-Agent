@@ -34,6 +34,15 @@
   .fact .v { font-size: 18px; font-weight: 600; }
   .fact .s { font-size: 12px; color: var(--muted); }
   select, input[type=number], button { font: inherit; }
+  input[type=search] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+                       background: #fff; width: 100%; max-width: 360px; }
+  .fl td { vertical-align: middle; }
+  .fl .mname { font-weight: 600; }
+  .fl .copy { padding: 4px 10px; font-size: 13px; margin-left: 6px; }
+  .fl code { white-space: nowrap; }
+  .tag-ok { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok);
+            font-size: 12px; font-weight: 700; }
+  .notice { margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); font-size: 14px; }
   select, input[type=number] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
                                background: #fff; min-width: 0; }
   select#model { width: 100%; max-width: 520px; }
@@ -95,7 +104,7 @@
   .warnrow td { background: var(--warn-soft); }
   .warning { margin: 14px 0 8px; padding: 16px 18px; border-radius: 10px; background: var(--warn-soft);
              border: 1px solid #ecd9a8; border-left: 5px solid var(--warn); }
-  .warning h2 { margin: 0 0 6px; font-size: 17px; color: #6f4c0b; }
+  .warning h2, .warning h3 { margin: 0 0 6px; font-size: 17px; color: #6f4c0b; }
   .warning p { margin: 6px 0; }
   .warning table { margin: 8px 0 6px; max-width: 520px; background: rgba(255,255,255,.55); border-radius: 6px; }
   .warning th, .warning td { padding: 6px 10px; border-bottom: 1px solid #ecd9a8; }
@@ -130,6 +139,16 @@
   .preset .use { display: inline-block; margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
   .preset.caution { border-color: #ecd9a8; }
   .preset.caution .use { color: var(--warn); }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 4px; flex-wrap: wrap; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+         border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .tab .n { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.active .n { color: #dfe9e5; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .pager a { text-decoration: none; }
+  a.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+  a.btn.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
   @media (max-width: 640px) { th, td { padding: 6px; } .cell .d { display: none; } }
 </style>
@@ -138,37 +157,27 @@
 <main>
   <header>
     <h1>ctx_tool</h1>
-    <p>Set the right context length for a local model you have already downloaded, on this Mac.</p>
+    <p>Find a local model that fits this Mac, then set the right context length for it.</p>
   </header>
 
+  <nav class="tabs" aria-label="Pages">
+    <a class="tab" id="tab-find" href="#find"><span class="n">Page 1</span>Find a model</a>
+    <a class="tab" id="tab-tune" href="#tune"><span class="n">Page 2</span>Set the context length</a>
+  </nav>
+
+  <div id="page-find">
+
   <div class="callout">
-    <strong>Don't have a model yet?</strong> This tool does not pick models for you.
+    <strong>How it works</strong>
     <ol>
-      <li>Use <a id="llmfit-link" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>
-          to find models that fit your hardware.</li>
-      <li>Download one with Ollama, for example <code>ollama pull llama3.2:3b</code>.</li>
-      <li>Come back here to set its context length.</li>
+      <li><strong>This page</strong> lists models that fit this Mac, ranked by
+          <a id="llmfit-link" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>.
+          You decide which one to download with Ollama.</li>
+      <li><strong>Page 2</strong> reads the models already downloaded on this Mac, shows how much memory each context
+          length needs and how fast the model really is.</li>
     </ol>
   </div>
 
-  <section class="warning" aria-labelledby="warn-title">
-    <h2 id="warn-title">&#9888; Don't just set num_ctx to 128K</h2>
-    <p><strong>A model's advertised context length is not what it can really use.</strong>
-       NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
-       tests whether models still answer correctly as the input gets longer. Almost every model tested
-       dropped below the pass mark before its advertised length:</p>
-    <table aria-label="Advertised versus effective context length (RULER)">
-      <thead><tr><th>Model</th><th>Advertised</th><th>Really works up to</th></tr></thead>
-      <tbody>
-        <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
-        <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
-      </tbody>
-    </table>
-    <p class="small">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
-       Set num_ctx just big enough for your task (step 3), and keep the real input as short as you can.
-       Source: <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a> ·
-       <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">results table</a>.</p>
-  </section>
 
   <!-- 1. This Mac -->
   <section class="card" id="mac-card">
@@ -178,9 +187,37 @@
     <div class="error hidden" id="mac-error"></div>
   </section>
 
-  <!-- 2. Model -->
-  <section class="card">
-    <h2><span class="step">2</span>Choose a downloaded model</h2>
+  <!-- 2. Models that fit -->
+  <section class="card" id="fl-card">
+    <h2><span class="step">2</span>Models that fit this Mac</h2>
+    <p class="sub">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
+       that Ollama can download. llmfit ranks them; whether a model fits is checked with this tool's own GPU memory
+       limit, which is stricter than llmfit's. You choose what to download.</p>
+    <div id="fl-status" class="small muted">Checking which models fit...</div>
+    <div class="row" style="margin-top:8px">
+      <input type="search" id="fl-filter" placeholder="Filter, e.g. qwen, coding, 8b" aria-label="Filter models">
+    </div>
+    <div style="overflow-x:auto"><table class="fl" id="fl-table" aria-label="Models that fit this Mac"></table></div>
+    <div class="row" style="margin-top:8px"><button class="secondary hidden" id="fl-more" type="button">Show all</button></div>
+    <p class="small muted" id="fl-foot"></p>
+    <div class="error hidden" id="fl-error"></div>
+  </section>
+
+    <div class="pager">
+      <span></span>
+      <a class="btn" href="#tune">Next: set the context length &rarr;</a>
+    </div>
+  </div>
+
+  <div id="page-tune" class="hidden">
+  <div class="pager" style="margin-top:6px">
+    <a class="btn secondary" href="#find">&larr; Back to models</a>
+    <span></span>
+  </div>
+
+  <!-- 3. Model -->
+  <section class="card" id="model-card">
+    <h2><span class="step">3</span>Choose a downloaded model</h2>
     <p class="sub">Models Ollama has downloaded on this Mac. Ollama does not need to be running for this step.</p>
     <div class="row">
       <select id="model" aria-label="Downloaded model"><option value="">Loading models...</option></select>
@@ -191,7 +228,7 @@
 
   <!-- 3. Memory -->
   <section class="card hidden" id="plan-card">
-    <h2><span class="step">3</span>Memory by context length</h2>
+    <h2><span class="step">4</span>Memory by context length</h2>
     <p class="sub" id="plan-sub"></p>
     <div class="engine" id="plan-engine"></div>
     <ul class="layout small" id="plan-layout"></ul>
@@ -206,8 +243,27 @@
     <div class="offload hidden" id="offload-warning"></div>
     <div class="reminder"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
       means the memory is there; most models answer worse long before their advertised length
-      (see the warning at the top).</div>
+      (see the warning below).</div>
     <ul class="notes" id="plan-notes"></ul>
+
+    <div class="warning" aria-labelledby="warn-title">
+      <h3 id="warn-title">&#9888; Don't just set num_ctx to 128K</h3>
+      <p><strong>A model's advertised context length is not what it can really use.</strong>
+         NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
+         tests whether models still answer correctly as the input gets longer. Almost every model tested
+         dropped below the pass mark before its advertised length:</p>
+      <table aria-label="Advertised versus effective context length (RULER)">
+        <thead><tr><th>Model</th><th>Advertised</th><th>Really works up to</th></tr></thead>
+        <tbody>
+          <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
+          <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
+        </tbody>
+      </table>
+      <p class="small">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
+         Set num_ctx just big enough for your task (below), and keep the real input as short as you can.
+         Source: <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a> ·
+         <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">results table</a>.</p>
+    </div>
 
     <h3 style="margin:22px 0 4px;font-size:16px">Your task: get a num_ctx</h3>
     <p class="sub small">num_ctx must hold everything in one request: your input, any earlier messages, documents
@@ -239,7 +295,7 @@
         <div class="range">128K tokens and up</div>
         <div class="name">Large codebases / long-form fiction</div>
         <div class="desc">Only for understanding code across many files or keeping a very long text coherent.
-          Read the warning at the top first: most models answer worse long before 128K.</div>
+          Read the warning above first: most models answer worse long before 128K.</div>
         <span class="use">Use 131,072 &rarr;</span>
       </button>
     </div>
@@ -255,7 +311,7 @@
 
   <!-- 4. Speed -->
   <section class="card hidden" id="bench-card">
-    <h2><span class="step">4</span>Speed test</h2>
+    <h2><span class="step">5</span>Speed test</h2>
     <p class="sub">Sends real requests to Ollama at several input lengths and measures how long you wait and how
        fast the model reads and writes. Ollama must be running. The input is random filler text, so this
        measures speed only, not answer quality.</p>
@@ -293,6 +349,8 @@
     <div id="results"></div>
     <div class="error hidden" id="bench-error"></div>
   </section>
+
+  </div>
 
   <footer>
     Everything runs on this Mac: this page talks only to the small ctx_tool server and to your local Ollama.
@@ -350,7 +408,106 @@ async function loadMac() {
   }
 }
 
-// ---------- 2. Models ----------
+// ---------- 2. Models that fit ----------
+const FL_SHOW = 5;
+let flData = null;
+let flAll = false;
+
+function normName(n) { n = String(n || "").trim(); return n.includes(":") ? n : n + ":latest"; }
+
+async function loadFitList() {
+  showError("fl-error", "");
+  try {
+    flData = await getJSON("/api/recommend");
+    renderFitList();
+  } catch (e) {
+    $("fl-status").textContent = "";
+    showError("fl-error", e.message);
+  }
+}
+
+function renderFitList() {
+  const d = flData;
+  if (!d) return;
+  const l = d.llmfit;
+  let status = `${d.models.length} of the ${d.catalog_size} models in our list fit fully on this Mac's GPU ` +
+               `(${esc(gb(d.gpu_limit_gb))}, ${esc(d.gpu_source)}) with at least ${kLabel(d.min_ctx)} of context.`;
+  if (!l.ok) {
+    status += `<div class="notice"><strong>llmfit ranking unavailable.</strong> ${esc(l.error || "")}<br>` +
+              (l.installed ? "" : `Install it with <code>${esc(l.install)}</code>, then reload this page. `) +
+              `Models are listed by size until then.</div>`;
+  } else {
+    status += ` Ranked by llmfit${l.version ? " (" + esc(l.version) + ")" : ""}.`;
+  }
+  $("fl-status").innerHTML = status;
+
+  const q = $("fl-filter").value.trim().toLowerCase();
+  const rows = d.models.filter((m) => !q ||
+    [m.name, m.ollama_name, m.family, m.use_case, m.parameter_count].join(" ").toLowerCase().includes(q));
+  const shown = (flAll || q) ? rows : rows.slice(0, FL_SHOW);
+  const more = $("fl-more");
+  more.classList.toggle("hidden", !!q || rows.length <= FL_SHOW);
+  more.textContent = flAll ? "Show fewer" : `Show all ${rows.length}`;
+
+  if (!rows.length) {
+    $("fl-table").innerHTML = `<tbody><tr><td class="muted">${q ? "No model matches this filter." : "No model in our list fits this Mac."}</td></tr></tbody>`;
+    return;
+  }
+  let html = `<thead><tr><th>Model</th><th class="num">Download</th><th class="num">Longest context on GPU</th>` +
+             `${l.ok ? '<th class="num">llmfit score</th>' : ""}<th>Get it</th></tr></thead><tbody>`;
+  for (const m of shown) {
+    const ctx = (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
+                (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
+    const action = m.downloaded
+      ? `<span class="tag-ok">&#10003; Downloaded</span> <button type="button" class="secondary copy" data-use="${esc(m.ollama_name)}">Use it</button>`
+      : `<code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">Copy</button>`;
+    html += `<tr><td><div class="mname">${esc(m.name)}</div>` +
+            (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") +
+            `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? " (MLX build)" : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · " + esc(m.use_case) : ""}</div></td>` +
+            `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
+            `<td class="num">${ctx}</td>` +
+            (l.ok ? `<td class="num">${m.llmfit_score != null ? Math.round(m.llmfit_score) : "&ndash;"}</td>` : "") +
+            `<td>${action}</td></tr>`;
+  }
+  $("fl-table").innerHTML = html + "</tbody>";
+  $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry. "Longest context on GPU" uses the
+    default f16 KV cache and this tool's memory formula (for MLX builds: the longest conversation, since MLX memory
+    grows with the tokens, not with num_ctx); "&ge;" marks models whose sliding-window layers we cannot
+    read from the file, so the real limit is higher. After downloading, go to page 2 and press <strong>Refresh list</strong>.`;
+}
+
+$("fl-table").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  if (btn.dataset.copy) {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
+    catch (err) { btn.textContent = "Select and copy"; }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+  } else if (btn.dataset.use) {
+    const want = normName(btn.dataset.use);
+    const opt = [...$("model").options].find((o) => o.value && normName(o.value) === want);
+    if (opt) {
+      $("model").value = opt.value;
+      $("model").dispatchEvent(new Event("change"));
+      location.hash = "#tune";
+    }
+  }
+});
+$("fl-filter").addEventListener("input", renderFitList);
+
+// ---------- two pages ----------
+function showPage() {
+  const tune = location.hash === "#tune";
+  $("page-find").classList.toggle("hidden", tune);
+  $("page-tune").classList.toggle("hidden", !tune);
+  $("tab-find").classList.toggle("active", !tune);
+  $("tab-tune").classList.toggle("active", tune);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showPage);
+$("fl-more").addEventListener("click", () => { flAll = !flAll; renderFitList(); });
+
+// ---------- 3. Models ----------
 async function loadModels() {
   showError("model-error", "");
   const select = $("model");
@@ -359,12 +516,14 @@ async function loadModels() {
     const data = await getJSON("/api/models");
     if (!data.models.length) {
       select.innerHTML = '<option value="">No downloaded models found</option>';
-      showError("model-error", `No models found in ${data.folder}. Find one with llmfit, download it with ` +
+      showError("model-error", `No models found in ${data.folder}. Pick one on page 1, download it with ` +
                 `"ollama pull <name>", then press Refresh list.`);
       return;
     }
+    const llmName = {};
+    for (const d of data.details || []) llmName[d.name] = d.llmfit_name;
     select.innerHTML = '<option value="">Choose a model...</option>' +
-      data.models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+      data.models.map((m) => `<option value="${esc(m)}">${esc(m)}${llmName[m] ? " \u2014 " + esc(llmName[m]) : ""}</option>`).join("");
     const last = localStorageGet("ctx_tool_model");
     if (last && data.models.includes(last)) { select.value = last; loadPlan(); }
   } catch (e) {
@@ -375,7 +534,7 @@ async function loadModels() {
 function localStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
 
-// ---------- 3. Memory plan ----------
+// ---------- 4. Memory plan ----------
 async function loadPlan(need) {
   const model = $("model").value;
   showError("plan-error", "");
@@ -399,7 +558,8 @@ async function loadPlan(need) {
 function renderPlan(p) {
   const src = p.source === "this Mac" ? "read from the downloaded files" : "read from the Ollama registry";
   $("plan-sub").innerHTML =
-    `<strong>${esc(p.model)}</strong> · ${esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")} · ` +
+    `<strong>${esc(p.model)}</strong>${p.llmfit_name ? " (" + esc(p.llmfit_name) + ")" : ""} · ` +
+    `${esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")} · ` +
     `model ${gb(p.weights_gb)} + runtime ${gb(p.overhead_gb)} · supports up to ` +
     `${p.native_ctx ? p.native_ctx.toLocaleString() : "?"} tokens · ${src}. ` +
     `The GPU can use ${gb(p.gpu.limit_gb)} (${esc(p.gpu.source)}).`;
@@ -490,7 +650,7 @@ function renderRecommendation(r) {
     </div>`;
 }
 
-// ---------- 4. Speed test ----------
+// ---------- 5. Speed test ----------
 function setupLevels() {
   $("levels").innerHTML = LEVEL_CHOICES.map((t) =>
     `<label><input type="checkbox" value="${t}" ${DEFAULT_LEVELS.includes(t) ? "checked" : ""}> ${kLabel(t)}</label>`).join("");
@@ -644,7 +804,7 @@ $("model").addEventListener("change", () => {
   showError("bench-error", "");
   loadPlan();
 });
-$("reload-models").addEventListener("click", loadModels);
+$("reload-models").addEventListener("click", () => { loadModels(); loadFitList(); });
 $("recommend").addEventListener("click", () => {
   const need = parseInt($("need").value, 10);
   if (!need || need <= 0) { showError("plan-error", "Enter how many tokens one request needs, e.g. 6000."); return; }
@@ -661,8 +821,10 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
 $("start").addEventListener("click", startBench);
 
 setupLevels();
+showPage();
 loadMac();
 loadModels();
+loadFitList();
 </script>
 </body>
 </html>

@@ -57,6 +57,14 @@ def api_models():
     return web_core.list_models()
 
 
+@app.get("/api/recommend")
+def api_recommend():
+    try:
+        return web_core.recommend()
+    except web_core.UserError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
 @app.get("/api/plan")
 def api_plan(model: str, need: Optional[int] = None, overhead: float = 0.5):
     try:
