@@ -530,7 +530,7 @@ const RANKERS = {
           "Scores every model in our list."},
   whichllm: {title: "whichllm", url: "https://github.com/Andyyyy64/whichllm",
     text: "Ranks by real benchmark results (Artificial Analysis, LiveBench, Chatbot Arena), newer generations first. " +
-          "Only scores models it has benchmark evidence for, so some models get no score."},
+          "Only models it has benchmark results for are shown, so the list is shorter."},
 };
 function renderRankers() {
   for (const b of $("ranker").querySelectorAll(".tab")) b.classList.toggle("active", b.dataset.ranker === ranker);
@@ -561,7 +561,7 @@ function renderFitList() {
   if (!d) return;
   const l = d.ranker;
   const rname = l.name;
-  let status = `${d.models.length} of the ${d.catalog_size} models in our list fit on this Mac's GPU ` +
+  let status = `${d.fit_total ?? d.models.length} of the ${d.catalog_size} models in our list fit on this Mac's GPU ` +
                `(${esc(gb(d.gpu_limit_gb))}, ${esc(d.gpu_source)}): llama.cpp models with at least ${kLabel(d.min_ctx)} ` +
                `of context; for MLX builds only the model itself is checked, since MLX memory cannot be predicted yet.`;
   if (!l.ok) {
@@ -569,8 +569,11 @@ function renderFitList() {
               (l.installed ? "" : `Install it with <code>${esc(l.install)}</code>, then reload this page. `) +
               `Models are listed by size until then.</div>`;
   } else {
-    status += ` Ranked by ${esc(rname)}${l.version ? " (" + esc(l.version) + ")" : ""}: it scored ${l.scored} of them; ` +
-              (l.scored < d.models.length ? "the rest are listed after, by size." : "all of them.");
+    status += l.only_scored
+      ? ` Ranked by ${esc(rname)}${l.version ? " (" + esc(l.version) + ")" : ""}, which has benchmark results for ` +
+        `${l.scored} of these ${d.fit_total} models; only those ${l.scored} are shown. Switch to llmfit to see all ${d.fit_total}.`
+      : ` Ranked by ${esc(rname)}${l.version ? " (" + esc(l.version) + ")" : ""}: it scored ${l.scored} of them; ` +
+        (l.scored < d.models.length ? "the rest are listed after, by size." : "all of them.");
   }
   $("fl-status").innerHTML = status;
 

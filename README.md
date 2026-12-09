@@ -57,7 +57,7 @@ costs, so you can pick one that is big enough for your task and no bigger.
 | | llmfit (default) | whichllm |
 |---|---|---|
 | Ranks by | A score for this Mac: quality, estimated speed, fit and context length | Real benchmark results (Artificial Analysis, LiveBench, Chatbot Arena), newer generations first |
-| Scores | Every model in our list | Only models it has benchmark evidence for (13 of the 74 that fit a 16 GB M4) |
+| Shows | Every model in our list that fits | Only the models it has benchmark results for (13 of the 74 that fit a 16 GB M4) |
 | Names | HuggingFace names, the same as our list | Often a GGUF repo (`unsloth/gemma-4-12b-it-GGUF`); matched to our list by base name |
 
 Both only set the order. Whether a model fits is always decided by ctx_tool's own algorithm, and

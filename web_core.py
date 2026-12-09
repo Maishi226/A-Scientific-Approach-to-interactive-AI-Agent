@@ -166,13 +166,18 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
             "pull": f"ollama pull {m['ollama_name']}",
         })
     fits.sort(key=lambda x: (x["score"] is None, -(x["score"] or 0), -(x["download_gb"] or 0)))
+    fit_total = len(fits)
+    scored = sum(1 for x in fits if x["score"] is not None)
+    if ranker == "whichllm" and rank.get("ok"):
+        # whichllm only scores models it has benchmark results for: show only those (decided by Maishi)
+        fits = [x for x in fits if x["score"] is not None]
     return _clean({
-        "models": fits, "too_big": too_big, "catalog_size": len(catalog.models()),
+        "models": fits, "fit_total": fit_total, "too_big": too_big, "catalog_size": len(catalog.models()),
         "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
         "min_ctx": MIN_USEFUL_CTX,
         "ranker": {"name": ranker, "ok": rank.get("ok", False), "installed": rank.get("installed", False),
                    "error": rank.get("error"), "version": rank.get("version"),
-                   "scored": sum(1 for x in fits if x["score"] is not None),
+                   "scored": scored, "only_scored": ranker == "whichllm" and bool(rank.get("ok")),
                    "install": bridge.INSTALL_HINT,
                    "url": LLMFIT_URL if ranker == "llmfit" else WHICHLLM_URL},
         "catalog_version": catalog.load().get("version"),
