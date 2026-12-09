@@ -319,14 +319,20 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
     })
 
 
-MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements MLX used 1.3 to 1.5 times what the "
-                     "formula gives (qwen3.5:9b: 42 to 47 KiB per token instead of 32), so we show no memory "
+MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) "
+                     "it followed the formula up to about 8K tokens of input, but between 8K and 16K it grew 1.2 to "
+                     "3.6 times faster than the formula, for reasons we have not pinned down, so we show no memory "
                      "figures rather than wrong ones. Run the speed test below to see the real memory use.")
 
 
+MLX_NUM_CTX = ("Ollama's MLX engine ignores num_ctx (measured): sent a ~4,000-token input with num_ctx 2048, "
+               "gemma4:12b, qwen3.5:4b and qwen3.5:9b read the whole input (3,844 to 3,898 tokens). num_ctx neither "
+               "cuts the input nor changes the memory, so the only way to limit memory is to keep the input short.")
+
+
 def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> dict:
-    """An MLX model: exact model size and a num_ctx for the task, but no memory prediction."""
-    notes = [MLX_NOT_PREDICTED,
+    """An MLX model: exact model size, no memory prediction, and no num_ctx advice (MLX ignores num_ctx)."""
+    notes = [MLX_NOT_PREDICTED, MLX_NUM_CTX,
              "Ollama's KV cache setting has no effect on MLX models (measured): with OLLAMA_KV_CACHE_TYPE set to "
              "q8_0 or q4_0, qwen3.5:9b (MLX) used exactly the same memory as with the default 16-bit cache."]
     recommendation = None
@@ -339,11 +345,11 @@ def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> di
                                          "retrieve only the relevant parts)."}
         else:
             recommendation = {
-                "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": None, "kv_gb": None, "total_gb": None,
-                "message": (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens. With MLX, memory grows with "
-                            "the tokens actually in the conversation, not with num_ctx. How much memory that takes "
-                            "cannot be predicted yet: run the speed test below at your input length to measure it."),
-                "steps": _apply_steps(model, num_ctx, "f16", info.runner),
+                "need": need, "fits": True, "mlx": True, "num_ctx": None,
+                "message": (f"Ollama's MLX engine ignores num_ctx (measured), so a {need:,}-token "
+                            "input is read whole whatever num_ctx is. Memory grows with the tokens actually in the "
+                            "conversation and cannot be predicted yet: run the speed test below at your input length "
+                            "to see the real memory and waiting time."),
             }
     entry = catalog.by_ollama(model)
     return _clean({
@@ -397,7 +403,7 @@ ANSWER_ROOM = 1024     # tokens kept for the answer when suggesting num_ctx from
 
 
 def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
-                limit_is_memory: bool = True) -> Optional[dict]:
+                limit_is_memory: bool = True, mlx: bool = False) -> Optional[dict]:
     """Advice for a user who said how long they accept to wait for the first token.
 
     Uses only the measured rows: inside the tested range it interpolates linearly between the
@@ -428,6 +434,16 @@ def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
         lines.append(f"Inputs up to about {max(256, max_input // 256 * 256):,} tokens should start answering within "
                      f"{budget:g}s (estimated between the {l0} result, {s0:.1f}s, and the {l1} result, {s1:.1f}s).")
     max_input = max(256, max_input // 256 * 256)
+    if mlx:                         # Ollama's MLX engine ignores num_ctx: only the input length matters
+        lines.append("Ollama's MLX engine ignores num_ctx, so there is no num_ctx to set: keep the input "
+                     f"{'within the tested lengths' if kind == 'all' else f'under about {max_input:,} tokens'} instead.")
+        if kind != "all":
+            lines.append("If your task needs a longer input than this, shorten it (summarise, split it, or retrieve "
+                         "only the relevant parts) or accept a longer wait.")
+        return _clean({"budget": budget, "kind": kind, "max_input": max_input, "num_ctx": None, "capped": False,
+                       "mlx": True,
+                       "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
+                       "lines": lines})
     num_ctx = round_up(max_input + ANSWER_ROOM)
     capped = bool(limit and num_ctx >= limit)
     if capped:
@@ -545,7 +561,7 @@ def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
 
         yield _clean({"type": "done", "model": model, "chip": hw.chip, "memory_gb": round(hw.ram_total_gb),
                       "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows),
-                      "wait_advice": wait_advice(rows, max_wait, limit,
+                      "wait_advice": wait_advice(rows, max_wait, limit, mlx=is_mlx,
                                                 limit_is_memory=capacity is not None and not (native and native < capacity))})
     finally:
         _bench_lock.release()

@@ -134,11 +134,14 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 ## Limitations
 
 - Memory figures are estimates. Real use can differ by roughly 10%, more for unusual architectures.
-- **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models the formula was too low
-  (qwen3.5:9b measured 42 to 47 KiB per token against 32 from the formula, 1.3 to 1.5x), so no memory
-  figures are shown for MLX: page 1 lists an MLX build when the model itself fits and shows its
-  context as "Not predicted", page 2 shows no memory table but still recommends a num_ctx, and the
-  speed test runs every chosen length and shows the measured memory.
+- **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models (measured on gemma4:12b,
+  qwen3.5:4b, qwen3.5:9b) memory followed the formula up to about 8K tokens of input, but between 8K
+  and 16K it grew 1.2 to 3.6 times faster, so no memory figures are shown for MLX: page 1 lists an MLX
+  build when the model itself fits and shows its context as "Not predicted", page 2 shows no memory
+  table, and the speed test runs every chosen length and shows the measured memory.
+- **Ollama's MLX engine ignores num_ctx** (measured: a ~4,000-token input sent with num_ctx 2048 was
+  read whole by all three models). So for MLX models ctx_tool recommends no num_ctx; only the input
+  length controls memory.
 - For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
   Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
   these with "≥".

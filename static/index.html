@@ -606,8 +606,8 @@ function renderFitList() {
   }
   $("fl-table").innerHTML = html + "</tbody>";
   $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry. "Longest context on GPU" uses the
-    default f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory was
-    1.3 to 1.5 times the formula. "&ge;" marks models whose sliding-window layers we cannot
+    default f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory
+    followed the formula up to about 8K tokens but grew 1.2 to 3.6 times faster between 8K and 16K. "&ge;" marks models whose sliding-window layers we cannot
     read from the file, so the real limit is higher. After downloading, go to page 2 and press <strong>Refresh list</strong>.`;
 }
 
@@ -788,6 +788,10 @@ function renderRecommendation(r) {
     $("rec").innerHTML = `<div class="rec no"><strong>No setting fits.</strong> ${esc(r.message)}</div>`;
     return;
   }
+  if (r.mlx) {
+    $("rec").innerHTML = `<div class="rec no"><strong>MLX model: no num_ctx to set.</strong> ${esc(r.message)}</div>`;
+    return;
+  }
   const steps = r.steps.map((s) => `<h4>${esc(s.title)}</h4><pre>${esc(s.code)}</pre>`).join("");
   $("rec").innerHTML = `<div class="rec ok">
       <div class="small muted">Recommended</div>
@@ -875,7 +879,7 @@ function renderResults(rows, done) {
   if (advice) {
     const ok = Object.values(advice.within).some(Boolean);
     html += `<div class="advice ${ok ? "" : "none"}"><h3>For your ${esc(advice.budget)}-second limit</h3>
-      <div class="big">num_ctx = ${advice.num_ctx.toLocaleString()}</div>
+      <div class="big">${advice.num_ctx != null ? `num_ctx = ${advice.num_ctx.toLocaleString()}` : `Input up to about ${advice.max_input.toLocaleString()} tokens`}</div>
       <ul>${advice.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
   }
   if (done) {
