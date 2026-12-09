@@ -340,6 +340,8 @@
     <p class="sub" id="plan-sub"></p>
     <div class="engine" id="plan-engine"></div>
     <ul class="layout small" id="plan-layout"></ul>
+    <div class="notice hidden" id="plan-nomem"></div>
+    <div id="plan-mem">
     <div style="overflow-x:auto">
       <table id="plan-table" aria-label="Memory needed by context length"></table>
     </div>
@@ -352,6 +354,7 @@
     <div class="reminder"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
       means the memory is there; most models answer worse long before their advertised length
       (see the warning below).</div>
+    </div>
     <ul class="notes" id="plan-notes"></ul>
 
     <div class="warning" aria-labelledby="warn-title">
@@ -558,8 +561,9 @@ function renderFitList() {
   if (!d) return;
   const l = d.ranker;
   const rname = l.name;
-  let status = `${d.models.length} of the ${d.catalog_size} models in our list fit fully on this Mac's GPU ` +
-               `(${esc(gb(d.gpu_limit_gb))}, ${esc(d.gpu_source)}) with at least ${kLabel(d.min_ctx)} of context.`;
+  let status = `${d.models.length} of the ${d.catalog_size} models in our list fit on this Mac's GPU ` +
+               `(${esc(gb(d.gpu_limit_gb))}, ${esc(d.gpu_source)}): llama.cpp models with at least ${kLabel(d.min_ctx)} ` +
+               `of context; for MLX builds only the model itself is checked, since MLX memory cannot be predicted yet.`;
   if (!l.ok) {
     status += `<div class="notice"><strong>${esc(rname)} ranking unavailable.</strong> ${esc(l.error || "")}<br>` +
               (l.installed ? "" : `Install it with <code>${esc(l.install)}</code>, then reload this page. `) +
@@ -585,8 +589,10 @@ function renderFitList() {
   let html = `<thead><tr><th>Model</th><th class="num">Download</th><th class="num">Longest context on GPU</th>` +
              `${l.ok ? `<th class="num">${esc(rname)} score</th>` : ""}<th>Get it</th></tr></thead><tbody>`;
   for (const m of shown) {
-    const ctx = (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
-                (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
+    const ctx = m.max_ctx == null
+      ? '<span class="small muted">Not predicted (MLX)</span>'
+      : (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
+        (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
     const action = m.downloaded
       ? `<span class="tag-ok">&#10003; Downloaded</span> <button type="button" class="secondary copy" data-use="${esc(m.ollama_name)}">Use it</button>`
       : `<code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">Copy</button>`;
@@ -600,8 +606,8 @@ function renderFitList() {
   }
   $("fl-table").innerHTML = html + "</tbody>";
   $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry. "Longest context on GPU" uses the
-    default f16 KV cache and this tool's memory formula (for MLX builds: the longest conversation, since MLX memory
-    grows with the tokens, not with num_ctx); "&ge;" marks models whose sliding-window layers we cannot
+    default f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory was
+    1.3 to 1.5 times the formula. "&ge;" marks models whose sliding-window layers we cannot
     read from the file, so the real limit is higher. After downloading, go to page 2 and press <strong>Refresh list</strong>.`;
 }
 
@@ -702,11 +708,17 @@ function renderPlan(p) {
   $("plan-layout").innerHTML = p.layout.lines.map((l) => `<li>${esc(l)}</li>`).join("");
 
   const mlx = p.runner === "mlx";
+  const predicted = p.memory_predicted !== false;
+  $("plan-mem").classList.toggle("hidden", !predicted);
+  $("plan-nomem").classList.toggle("hidden", predicted);
+  if (!predicted) {
+    $("plan-nomem").innerHTML = `<strong>Memory not predicted for MLX models yet.</strong> ${esc(p.notes[0] || "")}`;
+    $("plan-notes").innerHTML = p.notes.slice(1).map((n) => `<li>${esc(n)}</li>`).join("");
+  }
   $("plan-engine").innerHTML = mlx
     ? `<strong class="big">MLX: memory follows the tokens in the conversation</strong>
        MLX does not reserve memory up front. The KV cache grows as the conversation grows (your input plus
-       the answer so far), whatever num_ctx is set to. Each row below is how much memory the model uses
-       once a conversation actually holds that many tokens.`
+       the answer so far), whatever num_ctx is set to.`
     : `<strong class="big">llama.cpp (GGUF): memory follows the num_ctx you set</strong>
        llama.cpp reserves the whole window when the model loads. Set num_ctx to 32K and it takes the 32K row's
        memory whether your input is 0 tokens or 10,000. So set num_ctx just big enough for your task.`;
@@ -733,7 +745,7 @@ function renderPlan(p) {
     p.kv_types.map((k) => `<td class="small"><strong>${p.capacity[k] ? p.capacity[k].toLocaleString() + " tokens" : "none"}</strong></td>`).join("") +
     "</tr></tbody>";
   $("plan-table").innerHTML = html;
-  $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  if (predicted) $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
   renderOffloadWarning(p);
 
   // speed-test KV options follow the model's engine
@@ -780,8 +792,8 @@ function renderRecommendation(r) {
   $("rec").innerHTML = `<div class="rec ok">
       <div class="small muted">Recommended</div>
       <div class="big">num_ctx = ${r.num_ctx.toLocaleString()}</div>
-      <p style="margin:4px 0 0">${esc(r.message)} Memory: about ${gb(r.total_gb)} in total
-         (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).</p>
+      <p style="margin:4px 0 0">${esc(r.message)}${r.total_gb != null ? ` Memory: about ${gb(r.total_gb)} in total
+         (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).` : ""}</p>
       <details><summary>How to set it</summary><div class="steps">${steps}</div></details>
     </div>`;
 }
@@ -817,9 +829,11 @@ function renderFit(f) {
   const items = [
     `GPU can use ${gb(f.gpu_limit_gb)} (${esc(f.gpu_source)}); the model takes ${gb(f.weights_gb)}.`,
     ...f.layout.map(esc),
-    f.capacity != null
-      ? `With the ${esc(f.kv_cache)} KV cache about <strong>${f.capacity.toLocaleString()} tokens</strong> fit on this Mac.`
-      : "The memory limit could not be estimated, so every length is tested.",
+    f.mlx
+      ? "MLX memory cannot be predicted yet, so every length you chose is tested. The Memory column below shows what was really used."
+      : f.capacity != null
+        ? `With the ${esc(f.kv_cache)} KV cache about <strong>${f.capacity.toLocaleString()} tokens</strong> fit on this Mac.`
+        : "The memory limit could not be estimated, so every length is tested.",
     `Testing: ${f.testing.map(esc).join(", ") || "nothing"}.`,
   ];
   for (const s of f.skipped) {
@@ -842,7 +856,7 @@ function renderResults(rows, done) {
   const maxT = Math.max(...rows.map((r) => r.ttft || 0)) || 1;
   let html = `<table aria-label="Speed test results"><thead><tr>
       <th>Input</th><th>Wait for first token (TTFT)</th><th class="num">Reading speed</th>
-      <th class="num">Writing speed</th><th class="num">On GPU</th>
+      <th class="num">Writing speed</th><th class="num">On GPU</th><th class="num">Memory (measured)</th>
       ${advice ? `<th class="num">Within ${esc(advice.budget)}s?</th>` : ""}</tr></thead><tbody>`;
   for (const r of rows) {
     const warn = r.gpu != null && r.gpu < 99.5;
@@ -853,6 +867,7 @@ function renderResults(rows, done) {
       <td class="num">${r.prefill != null ? Math.round(r.prefill).toLocaleString() + " tok/s" : "?"}</td>
       <td class="num">${r.decode != null ? r.decode.toFixed(1) + " tok/s" : "?"}</td>
       <td class="num">${r.gpu != null ? Math.round(r.gpu) + "%" : "?"}</td>
+      <td class="num">${r.memory_gb != null ? r.memory_gb.toFixed(2) + " GiB" : "?"}</td>
       ${advice ? (advice.within[r.label] ? '<td class="num yes">&#10003; yes</td>' : '<td class="num no">&#10007; no</td>') : ""}</tr>`;
   }
   html += `</tbody></table><p class="small muted">x = wait compared with the shortest input. Reading speed is how

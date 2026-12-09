@@ -134,16 +134,19 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 ## Limitations
 
 - Memory figures are estimates. Real use can differ by roughly 10%, more for unusual architectures.
-- **MLX models use more memory than the formula**: about 1.5x in our measurements
-  (qwen3.5:9b: 47 vs 32 KiB per token). This is not corrected yet, so the longest context shown for
-  MLX builds is optimistic.
+- **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models the formula was too low
+  (qwen3.5:9b measured 42 to 47 KiB per token against 32 from the formula, 1.3 to 1.5x), so no memory
+  figures are shown for MLX: page 1 lists an MLX build when the model itself fits and shows its
+  context as "Not predicted", page 2 shows no memory table but still recommends a num_ctx, and the
+  speed test runs every chosen length and shows the measured memory.
 - For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
   Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
   these with "≥".
 - The speed test uses random filler text: it measures speed and memory, **not answer quality**.
   A model can fit 128K tokens in memory and still answer poorly at that length (see the RULER
   warning at the top).
-- For MLX models only the f16 KV cache is shown.
+- For MLX models only the f16 KV cache is shown: Ollama's KV cache setting has no effect on MLX models
+  (measured: with `OLLAMA_KV_CACHE_TYPE` set to q8_0 or q4_0, qwen3.5:9b used exactly the same memory as with f16).
 - The vision part of multimodal models is not included in the memory figures.
 
 ## Files

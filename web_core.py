@@ -138,19 +138,28 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
         if layout is None or weights_gb is None:
             continue
         native = c.get("native_context") or layout.native or None
-        kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
-        max_ctx = round_down(max_tokens(layout, kv_budget, bpe, native)) if kv_budget > 0 else 0
-        if max_ctx < MIN_USEFUL_CTX:
-            too_big += 1
-            continue
+        runner = c.get("runner") or "llamacpp"
+        if runner == "mlx":
+            # MLX memory cannot be predicted yet (measured 1.3-1.5x our formula), so no context is
+            # predicted: the model is listed when the model itself (exact size) + overhead fits.
+            if hw.gpu_limit_gb - weights_gb - overhead <= 0:
+                too_big += 1
+                continue
+            max_ctx = None
+        else:
+            kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
+            max_ctx = round_down(max_tokens(layout, kv_budget, bpe, native)) if kv_budget > 0 else 0
+            if max_ctx < MIN_USEFUL_CTX:
+                too_big += 1
+                continue
         r = ranked.get(m["name"], {})
         fits.append({
             "name": m["name"], "family": m.get("family"), "provider": m.get("provider"),
             "parameter_count": m.get("parameter_count"), "ollama_name": m["ollama_name"],
-            "runner": c.get("runner") or "llamacpp",
+            "runner": runner,
             "based_on": c.get("based_on"),
             "download_gb": m.get("download_gb"), "native_ctx": native, "max_ctx": max_ctx,
-            "max_ctx_is_low_estimate": "overestimates" in (layout.note or ""),
+            "max_ctx_is_low_estimate": max_ctx is not None and "overestimates" in (layout.note or ""),
             "use_case": r.get("use_case") or m.get("use_case"),
             "score": r.get("score"),
             "downloaded": catalog.normalize(m["ollama_name"]) in downloaded,
@@ -219,9 +228,12 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         raise UserError(f"Could not read the layer layout of {model}: {error}")
 
     weights_gb = info.weights_bytes / GB
+    if info.runner == "mlx":
+        return _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need)
     kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
-    # Ollama's KV cache types (q8_0 / q4_0) apply to the llama.cpp engine. For MLX models we
-    # only show f16, since we have not confirmed that those settings apply there.
+    # Ollama's KV cache types (q8_0 / q4_0) apply to the llama.cpp engine only. For MLX models we
+    # show f16 alone: measured on 2026-12-09, OLLAMA_KV_CACHE_TYPE=q8_0 / q4_0 left the memory of
+    # qwen3.5:9b (MLX) unchanged (7.778 GiB at 16K input with f16, q8_0 and q4_0).
     kv_names = [name for name, _ in KV_TYPES] if info.runner == "llamacpp" else ["f16"]
     bpe = dict(KV_TYPES)
     capacity = {k: round_down(max_tokens(layout, kv_budget, bpe[k])) if kv_budget > 0 else 0 for k in kv_names}
@@ -244,9 +256,9 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         notes.append(f"This model supports up to {layout.native:,} tokens. Longer rows are shown for memory "
                      "only; the model cannot use that much input.")
     if info.runner == "mlx":
-        notes.append("Only the default 16-bit KV cache is shown: Ollama's OLLAMA_KV_CACHE_TYPE setting "
-                     "(q8_0 / q4_0) is a llama.cpp feature, and we have not confirmed that it applies to "
-                     "Ollama's MLX engine.")
+        notes.append("Ollama's KV cache setting has no effect on MLX models (measured): with "
+                     "OLLAMA_KV_CACHE_TYPE set to q8_0 or q4_0, qwen3.5:9b (MLX) used exactly the same memory "
+                     "as with the default 16-bit cache, so only 16-bit is shown.")
     else:
         notes.append("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when "
                      "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
@@ -295,6 +307,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         "llmfit_name": entry["name"] if entry else None,
         "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
+        "memory_predicted": True,
         "layout": {"lines": describe_layout(layout, bpe["f16"], "16-bit" if info.runner == "mlx" else "f16"),
                    "full_layers": layout.n_full, "window_layers": layout.n_swa,
                    "fixed_layers": layout.n_fixed, "window": layout.window,
@@ -302,6 +315,47 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         "gpu": {"limit_gb": round(hw.gpu_limit_gb, 1), "source": _gpu_source(hw),
                 "kv_budget_gb": round(max(0.0, kv_budget / GB), 2)},
         "kv_types": kv_names, "capacity": capacity, "table": table,
+        "notes": notes, "recommendation": recommendation,
+    })
+
+
+MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements MLX used 1.3 to 1.5 times what the "
+                     "formula gives (qwen3.5:9b: 42 to 47 KiB per token instead of 32), so we show no memory "
+                     "figures rather than wrong ones. Run the speed test below to see the real memory use.")
+
+
+def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> dict:
+    """An MLX model: exact model size and a num_ctx for the task, but no memory prediction."""
+    notes = [MLX_NOT_PREDICTED,
+             "Ollama's KV cache setting has no effect on MLX models (measured): with OLLAMA_KV_CACHE_TYPE set to "
+             "q8_0 or q4_0, qwen3.5:9b (MLX) used exactly the same memory as with the default 16-bit cache."]
+    recommendation = None
+    if need is not None:
+        num_ctx = round_up(need)
+        if layout.native and num_ctx > layout.native:
+            recommendation = {"need": need, "fits": False,
+                              "message": f"The task needs about {fmt_k(num_ctx)} tokens, but this model supports at "
+                                         f"most {layout.native:,}. Shorten the input (split it, summarise it, or "
+                                         "retrieve only the relevant parts)."}
+        else:
+            recommendation = {
+                "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": None, "kv_gb": None, "total_gb": None,
+                "message": (f"Set num_ctx to {num_ctx:,}: enough for {need:,} tokens. With MLX, memory grows with "
+                            "the tokens actually in the conversation, not with num_ctx. How much memory that takes "
+                            "cannot be predicted yet: run the speed test below at your input length to measure it."),
+                "steps": _apply_steps(model, num_ctx, "f16", info.runner),
+            }
+    entry = catalog.by_ollama(model)
+    return _clean({
+        "model": model, "source": source, "runner": info.runner,
+        "llmfit_name": entry["name"] if entry else None,
+        "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
+        "native_ctx": layout.native,
+        "memory_predicted": False,
+        "layout": {"lines": [], "full_layers": layout.n_full, "window_layers": layout.n_swa,
+                   "fixed_layers": layout.n_fixed, "window": layout.window, "kib_per_token": {}},
+        "gpu": {"limit_gb": round(hw.gpu_limit_gb, 1), "source": _gpu_source(hw), "kv_budget_gb": None},
+        "kv_types": ["f16"], "capacity": {}, "table": [],
         "notes": notes, "recommendation": recommendation,
     })
 
@@ -342,7 +396,8 @@ def _summary(rows: list) -> list:
 ANSWER_ROOM = 1024     # tokens kept for the answer when suggesting num_ctx from a wait limit
 
 
-def wait_advice(rows: list, budget: Optional[float], limit: Optional[int]) -> Optional[dict]:
+def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
+                limit_is_memory: bool = True) -> Optional[dict]:
     """Advice for a user who said how long they accept to wait for the first token.
 
     Uses only the measured rows: inside the tested range it interpolates linearly between the
@@ -377,7 +432,8 @@ def wait_advice(rows: list, budget: Optional[float], limit: Optional[int]) -> Op
     capped = bool(limit and num_ctx >= limit)
     if capped:
         num_ctx = round_down(limit)
-        lines.append(f"Suggested num_ctx: {num_ctx:,}, the most this Mac's memory holds for this model "
+        what = "the most this Mac's memory holds for this model" if limit_is_memory else "the most this model supports"
+        lines.append(f"Suggested num_ctx: {num_ctx:,}, {what} "
                      f"(including room for an answer of about {ANSWER_ROOM:,} tokens).")
     else:
         lines.append(f"Suggested num_ctx: {'at least ' if kind == 'all' else ''}{num_ctx:,} (that input plus room for "
@@ -421,6 +477,12 @@ def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
             return
 
         caps, layout, weights_gb, shown = bench_ctx.memory_capacity(model, overhead, hw, None)
+        try:
+            is_mlx = get_model_info(model)[0].runner == "mlx"
+        except (RegistryError, ValueError, OSError, KeyError):
+            is_mlx = False
+        if is_mlx:                                # MLX memory cannot be predicted yet: test every length
+            caps = {}
         capacity = caps.get(kv_cache)
         native = layout.native if layout else None
         margin = output_tokens + 512
@@ -438,7 +500,8 @@ def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
                               "command": f"OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE={fits} ollama serve"}
         yield _clean({
             "type": "fit", "kv_cache": kv_cache, "capacity": capacity, "limit": limit,
-            "layout": describe_layout(layout, dict(KV_TYPES)[kv_cache], kv_cache) if layout else [],
+            "layout": describe_layout(layout, dict(KV_TYPES)[kv_cache], kv_cache) if layout and not is_mlx else [],
+            "mlx": is_mlx,
             "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
             "weights_gb": round(weights_gb, 2) if weights_gb else None,
             "testing": [fmt_k(x) for x in testing],
@@ -482,6 +545,7 @@ def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
 
         yield _clean({"type": "done", "model": model, "chip": hw.chip, "memory_gb": round(hw.ram_total_gb),
                       "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows),
-                      "wait_advice": wait_advice(rows, max_wait, limit)})
+                      "wait_advice": wait_advice(rows, max_wait, limit,
+                                                limit_is_memory=capacity is not None and not (native and native < capacity))})
     finally:
         _bench_lock.release()
