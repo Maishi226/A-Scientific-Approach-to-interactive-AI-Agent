@@ -1,11 +1,11 @@
 # ctx_tool
 
-**Set the right context length for a local model you have already downloaded, on your Mac.**
+**Find a local model that fits your Mac, then set the right context length for it.**
 
 Local models are often run with a context length that is either too small (the input gets cut off
 without warning) or far too large (wasted memory, slow answers, and part of the model pushed onto
-the CPU). ctx_tool reads your Mac and your downloaded model, and shows you what each context length
-really costs, so you can pick one that is big enough for your task and no bigger.
+the CPU). ctx_tool reads your Mac and your models, and shows you what each context length really
+costs, so you can pick one that is big enough for your task and no bigger.
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
 > use. In NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER), almost every model tested
@@ -14,28 +14,39 @@ really costs, so you can pick one that is big enough for your task and no bigger
 > **32K** ([paper](https://arxiv.org/abs/2404.06654)). A huge setting also costs memory and makes
 > every answer slower. Set num_ctx just big enough for your task.
 
-ctx_tool does **not** choose a model for you. To find models that fit your hardware, use
-[llmfit](https://github.com/AlexsJones/llmfit), download one with Ollama, then come back here.
+## The two pages
 
-## What it shows
+**Page 1 · Find a model**
 
 1. **Your Mac**: chip, unified memory, and how much of it the GPU can use
    (68% of memory up to 36 GB, 75% above, or your own `iogpu.wired_limit_mb` setting).
-2. **Memory by context length**: for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total memory
+2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
+   Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
+   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit). Each row shows the exact download
+   size and the longest context that fits. Models you have already downloaded are marked; for the
+   others the page gives the `ollama pull` command. **You decide what to download**; ctx_tool never
+   downloads models itself.
+
+**Page 2 · Set the context length**
+
+3. **Choose a downloaded model**: the models Ollama has downloaded on this Mac.
+4. **Memory by context length**: for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total memory
    (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache, and whether it fits on this Mac.
-   Lengths that do not fit, or that the model does not support, are still shown for reference.
-3. **A num_ctx for your task**: enter how many tokens one request needs and get a recommended
+   Then enter how many tokens one request needs (or pick a task preset) and get a recommended
    `num_ctx` plus the exact commands to set it in Ollama.
-4. **Speed test**: real requests to your local Ollama at 4K, 8K and 16K input tokens (or lengths you
+5. **Speed test**: real requests to your local Ollama at 4K, 8K and 16K input tokens (or lengths you
    choose), measuring the wait before the first token (TTFT), reading speed, writing speed and how
-   much of the model stays on the GPU, with a plain-language summary of how speed changes as the
-   input grows.
+   much of the model stays on the GPU. Optionally enter the longest wait you accept and get the
+   num_ctx that stays within it.
 
 ## Requirements
 
 - A Mac with Apple Silicon (M1 or later)
 - Python 3.9 or later
-- [Ollama](https://ollama.com) with at least one model downloaded (`ollama pull llama3.2:3b`)
+- [Ollama](https://ollama.com)
+- Optional, for the ranking on page 1: [llmfit](https://github.com/AlexsJones/llmfit)
+  (`brew install AlexsJones/llmfit/llmfit`). Without it, page 1 still lists the models that fit,
+  sorted by size.
 
 ## Run the website
 
@@ -49,12 +60,13 @@ python3 app.py
 Your browser opens at `http://127.0.0.1:8765`. Use `--port 9000` for another port or
 `--no-browser` to skip opening the browser.
 
-Everything runs on your Mac. The page talks only to this small Python server and to your local
-Ollama; nothing is uploaded. Steps 1 to 3 work without Ollama running; the speed test needs it.
+Everything runs on your Mac. The page talks only to this small Python server, which reads your
+hardware and Ollama's model folder, calls llmfit if it is installed, and talks to your local Ollama
+for the speed test. Only the speed test needs Ollama to be running.
+
+After changing `data/models.json` or any `.py` file, restart `app.py`; it reads them once at start.
 
 ## Command-line tools
-
-The same features are available in the terminal:
 
 ```bash
 python3 run_plan.py llama3.2:3b               # memory plan and largest context that fits
@@ -63,11 +75,35 @@ python3 bench_ctx.py llama3.2:3b              # speed test at 4K, 8K and 16K inp
 python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
 ```
 
+## The model list: `data/models.json`
+
+A curated list of 128 models. It uses llmfit's format and llmfit's model names (HuggingFace names),
+but we build and check it ourselves:
+
+- **Only major publishers**, only official chat / instruct releases. No small one-person
+  fine-tunes, no base models, no research-only models.
+- **Only models Ollama can download.** Each entry has its Ollama name. llmfit's own Ollama mapping
+  is incomplete and partly wrong, so 25 names were added by hand, 2 were corrected and 8 that do
+  not exist in Ollama were removed (listed under `removed`).
+- **Exact download sizes, not estimates.** Read from the Ollama registry (manifest only), so they
+  match `ollama list`.
+- **The build a Mac actually gets.** 12 names (Gemma 4, Qwen3.5, Qwen3.8) have both a GGUF and an
+  MLX build; Ollama downloads the MLX build on Apple Silicon (e.g. `qwen3.5:9b` is 7.6 GB, not
+  6.6 GB). Both builds are stored under `ctx.variants`; the page uses the MLX one.
+- **KV layout** for each model, read from the GGUF header or the MLX config in the registry.
+- **Where a model comes from**, for distilled and fine-tuned models (e.g. `deepseek-r1:8b` is
+  DeepSeek-R1-0528 distilled into Qwen3-8B).
+
+Everything outside the `ctx` field is copied from llmfit; `ctx` is ours (runner, sizes, KV layout,
+measurements, notes, and `checked`, set to true once an entry has been checked by hand).
+
 ## How it works
 
-- **Model details** are read from the files Ollama downloaded (`~/.ollama/models`, or `OLLAMA_MODELS`),
-  so no internet is needed and `hf.co/...` models work too. Models that are not downloaded are read
-  from the Ollama registry instead.
+- **Who decides what.** llmfit only ranks the models (its score). Whether a model fits is decided by
+  ctx_tool's own algorithm, which is stricter than llmfit's on a Mac: llmfit counts all unified
+  memory as GPU memory, while macOS lets the GPU use only part of it.
+- **Model details** for downloaded models are read from the files Ollama downloaded
+  (`~/.ollama/models`, or `OLLAMA_MODELS`), so `hf.co/...` models work too.
 - **KV cache** is counted layer by layer, the same way as
   [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology):
   full-attention layers grow with every token, sliding-window layers stop growing at their window,
@@ -75,17 +111,23 @@ python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
   `KV(T) = bytes per value x (FULL x T + SWA x min(T, window))`
 - **Fits** means the KV cache fits in 90% of the GPU memory left after the model weights and a
   0.5 GB runtime allowance.
+- **llama.cpp vs MLX.** llama.cpp (GGUF) reserves memory for the whole `num_ctx` when the model loads;
+  MLX grows memory with the tokens actually in the conversation, whatever `num_ctx` is.
 - **Speed test**: `num_ctx` is fixed for the whole test so the model loads once and only the input
   length changes; every prompt starts with a random string so the prompt cache cannot be reused.
 
 ## Limitations
 
 - Memory figures are estimates. Real use can differ by roughly 10%, more for unusual architectures.
+- **MLX models use more memory than the formula**: about 1.5x in our measurements
+  (qwen3.5:9b: 47 vs 32 KiB per token). This is not corrected yet, so the longest context shown for
+  MLX builds is optimistic.
+- For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
+  Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
+  these with "≥".
 - The speed test uses random filler text: it measures speed and memory, **not answer quality**.
   A model can fit 128K tokens in memory and still answer poorly at that length (see the RULER
   warning at the top).
-- For models with a sliding window whose files do not say which layers use it, every layer is
-  counted as full attention, which overestimates memory.
 - For MLX models only the f16 KV cache is shown.
 - The vision part of multimodal models is not included in the memory figures.
 
@@ -95,7 +137,10 @@ python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
 |---|---|
 | `app.py` | FastAPI server for the website |
 | `web_core.py` | The logic behind the website |
-| `static/index.html` | The web page |
+| `static/index.html` | The web page (two pages in one file) |
+| `data/models.json` | Our curated model list |
+| `catalog.py` | Reads `data/models.json` and matches Ollama names to llmfit names |
+| `llmfit_bridge.py` | Asks llmfit for its ranking (optional) |
 | `run_plan.py` | Command-line memory plan and num_ctx recommendation |
 | `bench_ctx.py` | Command-line speed test |
 | `ctx_planner.py` | Memory and KV cache formulas |
@@ -103,3 +148,10 @@ python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
 | `ollama_local.py` | Reads downloaded models from Ollama's model folder |
 | `ollama_registry.py` | Reads models from the Ollama registry |
 | `probe_manifests.py` | Lists downloaded models |
+
+## Credits
+
+- [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for the model ranking and the model names.
+- [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology) for the
+  per-layer KV cache method.
+- [RULER](https://github.com/NVIDIA/RULER) for the effective context length results.
