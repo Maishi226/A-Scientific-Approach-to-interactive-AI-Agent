@@ -238,6 +238,16 @@
   .ttftbar { background: linear-gradient(90deg, #3a95ff, #0071e3); border-radius: 99px; }
   .error { border-radius: 12px; }
   .pager { margin-top: 22px; }
+  .tabs.seg { margin: 0; }
+  .tabs.seg .tab { box-shadow: none; padding: 7px 16px; color: var(--ink); background: transparent; }
+  .tabs.seg .tab:hover { background: rgba(255,255,255,.5); }
+  .tabs.seg .tab.active { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .rank-explain { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .rank-explain .opt { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.45);
+                       border: 1px solid rgba(255,255,255,.7); font-size: 13px; color: var(--muted); }
+  .rank-explain .opt.on { background: rgba(255,255,255,.85); border-color: rgba(0,113,227,.3); color: var(--ink); }
+  .rank-explain .opt strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+  @media (max-width: 640px) { .rank-explain { grid-template-columns: 1fr; } }
   footer { text-align: center; }
   @media (prefers-reduced-transparency: reduce) { .card, .callout, .warning, .tabs { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.92); } }
 </style>
@@ -260,7 +270,8 @@
     <strong>How it works</strong>
     <ol>
       <li><strong>This page</strong> lists models that fit this Mac, ranked by
-          <a id="llmfit-link" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>.
+          <a id="llmfit-link" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> or
+          <a href="https://github.com/Andyyyy64/whichllm" target="_blank" rel="noopener">whichllm</a>.
           You decide which one to download with Ollama.</li>
       <li><strong>Page 2</strong> reads the models already downloaded on this Mac, shows how much memory each context
           length needs and how fast the model really is.</li>
@@ -280,8 +291,16 @@
   <section class="card" id="fl-card">
     <h2><span class="step">2</span>Models that fit this Mac</h2>
     <p class="sub">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
-       that Ollama can download. llmfit ranks them; whether a model fits is checked with this tool's own GPU memory
-       limit, which is stricter than llmfit's. You choose what to download.</p>
+       that Ollama can download. Whether a model fits is checked with this tool's own GPU memory limit; the order
+       comes from the ranking you choose. You choose what to download.</p>
+    <div class="row" style="margin:4px 0 10px">
+      <span class="small muted">Rank by</span>
+      <div class="tabs seg" id="ranker" role="tablist" aria-label="Ranking">
+        <button type="button" class="tab" data-ranker="llmfit">llmfit</button>
+        <button type="button" class="tab" data-ranker="whichllm">whichllm</button>
+      </div>
+    </div>
+    <div class="rank-explain" id="rank-explain"></div>
     <div id="fl-status" class="small muted">Checking which models fit...</div>
     <div class="row" style="margin-top:8px">
       <input type="search" id="fl-filter" placeholder="Filter, e.g. qwen, coding, 8b" aria-label="Filter models">
@@ -501,13 +520,32 @@ async function loadMac() {
 const FL_SHOW = 5;
 let flData = null;
 let flAll = false;
+let ranker = (localStorageGet("ctx_tool_ranker") === "whichllm") ? "whichllm" : "llmfit";
+const RANKERS = {
+  llmfit: {title: "llmfit", url: "https://github.com/AlexsJones/llmfit",
+    text: "Scores each model for this Mac: quality, estimated speed, how well it fits and context length. " +
+          "Scores every model in our list."},
+  whichllm: {title: "whichllm", url: "https://github.com/Andyyyy64/whichllm",
+    text: "Ranks by real benchmark results (Artificial Analysis, LiveBench, Chatbot Arena), newer generations first. " +
+          "Only scores models it has benchmark evidence for, so some models get no score."},
+};
+function renderRankers() {
+  for (const b of $("ranker").querySelectorAll(".tab")) b.classList.toggle("active", b.dataset.ranker === ranker);
+  $("rank-explain").innerHTML = Object.entries(RANKERS).map(([k, r]) =>
+    `<div class="opt ${k === ranker ? "on" : ""}"><strong><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></strong>${esc(r.text)}</div>`).join("");
+}
 
 function normName(n) { n = String(n || "").trim(); return n.includes(":") ? n : n + ":latest"; }
 
 async function loadFitList() {
   showError("fl-error", "");
+  renderRankers();
+  const want = ranker;
+  $("fl-status").textContent = `Asking ${want} to rank the models (can take a few seconds the first time)...`;
   try {
-    flData = await getJSON("/api/recommend");
+    const d = await getJSON(`/api/recommend?ranker=${want}`);
+    if (want !== ranker) return;                   // user switched meanwhile
+    flData = d;
     renderFitList();
   } catch (e) {
     $("fl-status").textContent = "";
@@ -518,15 +556,17 @@ async function loadFitList() {
 function renderFitList() {
   const d = flData;
   if (!d) return;
-  const l = d.llmfit;
+  const l = d.ranker;
+  const rname = l.name;
   let status = `${d.models.length} of the ${d.catalog_size} models in our list fit fully on this Mac's GPU ` +
                `(${esc(gb(d.gpu_limit_gb))}, ${esc(d.gpu_source)}) with at least ${kLabel(d.min_ctx)} of context.`;
   if (!l.ok) {
-    status += `<div class="notice"><strong>llmfit ranking unavailable.</strong> ${esc(l.error || "")}<br>` +
+    status += `<div class="notice"><strong>${esc(rname)} ranking unavailable.</strong> ${esc(l.error || "")}<br>` +
               (l.installed ? "" : `Install it with <code>${esc(l.install)}</code>, then reload this page. `) +
               `Models are listed by size until then.</div>`;
   } else {
-    status += ` Ranked by llmfit${l.version ? " (" + esc(l.version) + ")" : ""}.`;
+    status += ` Ranked by ${esc(rname)}${l.version ? " (" + esc(l.version) + ")" : ""}: it scored ${l.scored} of them; ` +
+              (l.scored < d.models.length ? "the rest are listed after, by size." : "all of them.");
   }
   $("fl-status").innerHTML = status;
 
@@ -543,7 +583,7 @@ function renderFitList() {
     return;
   }
   let html = `<thead><tr><th>Model</th><th class="num">Download</th><th class="num">Longest context on GPU</th>` +
-             `${l.ok ? '<th class="num">llmfit score</th>' : ""}<th>Get it</th></tr></thead><tbody>`;
+             `${l.ok ? `<th class="num">${esc(rname)} score</th>` : ""}<th>Get it</th></tr></thead><tbody>`;
   for (const m of shown) {
     const ctx = (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
                 (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
@@ -555,7 +595,7 @@ function renderFitList() {
             `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? " (MLX build)" : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · " + esc(m.use_case) : ""}</div></td>` +
             `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
             `<td class="num">${ctx}</td>` +
-            (l.ok ? `<td class="num">${m.llmfit_score != null ? Math.round(m.llmfit_score) : "&ndash;"}</td>` : "") +
+            (l.ok ? `<td class="num">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
             `<td>${action}</td></tr>`;
   }
   $("fl-table").innerHTML = html + "</tbody>";
@@ -583,6 +623,13 @@ $("fl-table").addEventListener("click", async (e) => {
   }
 });
 $("fl-filter").addEventListener("input", renderFitList);
+for (const b of $("ranker").querySelectorAll(".tab")) {
+  b.addEventListener("click", () => {
+    if (b.dataset.ranker === ranker) return;
+    ranker = b.dataset.ranker; localStorageSet("ctx_tool_ranker", ranker);
+    flAll = false; loadFitList();
+  });
+}
 
 // ---------- two pages ----------
 function showPage() {

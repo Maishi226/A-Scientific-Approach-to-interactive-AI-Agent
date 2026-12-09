@@ -22,7 +22,8 @@ costs, so you can pick one that is big enough for your task and no bigger.
    (68% of memory up to 36 GB, 75% above, or your own `iogpu.wired_limit_mb` setting).
 2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
-   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit). Each row shows the exact download
+   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) or
+   [whichllm](https://github.com/Andyyyy64/whichllm) (your choice). Each row shows the exact download
    size and the longest context that fits. Models you have already downloaded are marked; for the
    others the page gives the `ollama pull` command. **You decide what to download**; ctx_tool never
    downloads models itself.
@@ -44,9 +45,23 @@ costs, so you can pick one that is big enough for your task and no bigger.
 - A Mac with Apple Silicon (M1 or later)
 - Python 3.9 or later
 - [Ollama](https://ollama.com)
-- Optional, for the ranking on page 1: [llmfit](https://github.com/AlexsJones/llmfit)
-  (`brew install AlexsJones/llmfit/llmfit`). Without it, page 1 still lists the models that fit,
-  sorted by size.
+- Optional, for the ranking on page 1 (install one or both):
+  - [llmfit](https://github.com/AlexsJones/llmfit): `brew install AlexsJones/llmfit/llmfit`
+  - [whichllm](https://github.com/Andyyyy64/whichllm): `brew install andyyyy64/whichllm/whichllm`
+    (or `pip install whichllm`, Python 3.11+, in the same Python environment that runs `app.py`)
+
+  Without a ranker, page 1 still lists the models that fit, sorted by size.
+
+## Two rankings: llmfit and whichllm
+
+| | llmfit (default) | whichllm |
+|---|---|---|
+| Ranks by | A score for this Mac: quality, estimated speed, fit and context length | Real benchmark results (Artificial Analysis, LiveBench, Chatbot Arena), newer generations first |
+| Scores | Every model in our list | Only models it has benchmark evidence for (13 of the 74 that fit a 16 GB M4) |
+| Names | HuggingFace names, the same as our list | Often a GGUF repo (`unsloth/gemma-4-12b-it-GGUF`); matched to our list by base name |
+
+Both only set the order. Whether a model fits is always decided by ctx_tool's own algorithm, and
+models outside our list are never shown.
 
 ## Run the website
 
@@ -99,7 +114,7 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 
 ## How it works
 
-- **Who decides what.** llmfit only ranks the models (its score). Whether a model fits is decided by
+- **Who decides what.** llmfit or whichllm only ranks the models (its score). Whether a model fits is decided by
   ctx_tool's own algorithm, which is stricter than llmfit's on a Mac: llmfit counts all unified
   memory as GPU memory, while macOS lets the GPU use only part of it.
 - **Model details** for downloaded models are read from the files Ollama downloaded
@@ -141,6 +156,7 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 | `data/models.json` | Our curated model list |
 | `catalog.py` | Reads `data/models.json` and matches Ollama names to llmfit names |
 | `llmfit_bridge.py` | Asks llmfit for its ranking (optional) |
+| `whichllm_bridge.py` | Asks whichllm for its ranking and matches its names to our list (optional) |
 | `run_plan.py` | Command-line memory plan and num_ctx recommendation |
 | `bench_ctx.py` | Command-line speed test |
 | `ctx_planner.py` | Memory and KV cache formulas |
@@ -152,6 +168,7 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 ## Credits
 
 - [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for the model ranking and the model names.
+- [whichllm](https://github.com/Andyyyy64/whichllm) (MIT) for the benchmark-based ranking.
 - [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology) for the
   per-layer KV cache method.
 - [RULER](https://github.com/NVIDIA/RULER) for the effective context length results.

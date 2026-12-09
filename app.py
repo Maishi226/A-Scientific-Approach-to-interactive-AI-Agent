@@ -58,9 +58,9 @@ def api_models():
 
 
 @app.get("/api/recommend")
-def api_recommend():
+def api_recommend(ranker: str = "llmfit"):
     try:
-        return web_core.recommend()
+        return web_core.recommend(ranker=ranker)
     except web_core.UserError as error:
         raise HTTPException(status_code=400, detail=str(error))
 

@@ -9,6 +9,7 @@ Everything is reused from the existing ctx_tool modules:
   probe_manifests.py the list of downloaded models
   catalog.py         our curated model list (data/models.json)
   llmfit_bridge.py   llmfit's ranking of models for this computer
+  whichllm_bridge.py whichllm's ranking (benchmark results), the other choice of ranking
 """
 import math
 import random
@@ -19,6 +20,7 @@ from typing import Optional
 import bench_ctx
 import catalog
 import llmfit_bridge
+import whichllm_bridge
 import probe_manifests
 from ctx_planner import GB, KV_TYPES, describe_layout, kv_bytes, layout_from_config, layout_from_gguf, \
     max_tokens, round_down, round_up
@@ -107,17 +109,24 @@ def list_models() -> dict:
 MIN_USEFUL_CTX = 4096          # a model must hold at least this many tokens fully on the GPU to be recommended
 
 
-def recommend(overhead: float = 0.5) -> dict:
-    """Models from our curated list that fit this Mac's GPU, ranked by llmfit.
+RANKERS = ("llmfit", "whichllm")
+WHICHLLM_URL = "https://github.com/Andyyyy64/whichllm"
+
+
+def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
+    """Models from our curated list that fit this Mac's GPU, ranked by llmfit or whichllm.
 
     Fit is decided by our own algorithm: exact download size (weights, from the Ollama registry)
     + runtime overhead + our KV estimate must stay within 68% / 75% of memory (or the
     iogpu.wired_limit_mb setting), for at least MIN_USEFUL_CTX tokens with the default f16 cache.
-    llmfit only supplies the ranking (score, estimated speed, use case).
+    The ranker only supplies the order (its score); models it did not score come last, by size.
     """
+    if ranker not in RANKERS:
+        raise UserError(f"Unknown ranking {ranker!r}: choose llmfit or whichllm.")
     hw = _hardware()
     downloaded = {catalog.normalize(n) for n in _downloaded()}
-    rank = llmfit_bridge.ranking()
+    bridge = llmfit_bridge if ranker == "llmfit" else whichllm_bridge
+    rank = bridge.ranking()
     ranked = rank.get("ranked", {})
     bpe = dict(KV_TYPES)["f16"]
 
@@ -143,18 +152,20 @@ def recommend(overhead: float = 0.5) -> dict:
             "download_gb": m.get("download_gb"), "native_ctx": native, "max_ctx": max_ctx,
             "max_ctx_is_low_estimate": "overestimates" in (layout.note or ""),
             "use_case": r.get("use_case") or m.get("use_case"),
-            "llmfit_score": r.get("score"), "llmfit_tps": r.get("estimated_tps"),
+            "score": r.get("score"),
             "downloaded": catalog.normalize(m["ollama_name"]) in downloaded,
             "pull": f"ollama pull {m['ollama_name']}",
         })
-    fits.sort(key=lambda x: (x["llmfit_score"] is None, -(x["llmfit_score"] or 0), -(x["download_gb"] or 0)))
+    fits.sort(key=lambda x: (x["score"] is None, -(x["score"] or 0), -(x["download_gb"] or 0)))
     return _clean({
         "models": fits, "too_big": too_big, "catalog_size": len(catalog.models()),
         "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
         "min_ctx": MIN_USEFUL_CTX,
-        "llmfit": {"ok": rank.get("ok", False), "installed": rank.get("installed", False),
+        "ranker": {"name": ranker, "ok": rank.get("ok", False), "installed": rank.get("installed", False),
                    "error": rank.get("error"), "version": rank.get("version"),
-                   "install": llmfit_bridge.INSTALL_HINT, "url": LLMFIT_URL},
+                   "scored": sum(1 for x in fits if x["score"] is not None),
+                   "install": bridge.INSTALL_HINT,
+                   "url": LLMFIT_URL if ranker == "llmfit" else WHICHLLM_URL},
         "catalog_version": catalog.load().get("version"),
     })
 
