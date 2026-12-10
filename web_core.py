@@ -278,7 +278,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
                      "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
                      "answer quality on long inputs.")
     if projector_gb:
-        notes.append(f"The vision part of this model ({projector_gb:.2f} GB) is included in the model size: "
+        notes.append(f"The vision part of this model ({projector_gb:.2f} GiB) is included in the model size: "
                      "Ollama loads it onto the GPU together with the model.")
 
     recommendation = None
@@ -336,9 +336,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
 
 
 MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) "
-                     "it followed the formula up to about 8K tokens of input, but between 8K and 16K it grew 1.2 to "
-                     "3.6 times faster than the formula (the 3.6 is gemma4:12b; some of its runs had swap activity, "
-                     "although repeats with and without it gave the same memory), for reasons we have not pinned down, so we show no predicted "
+                     "it followed the formula up to about 8K tokens of input. Above 8K it no longer did: qwen3.5 grew 1.2 to 1.3 times faster than the formula, and gemma4:12b jumped in steps of 0.3125 GiB (320 MiB): repeats at the same length sometimes landed on different steps, e.g. 7.90 vs 8.22 GiB at about 9,760 tokens; between the steps it grew about as the formula says. We have not pinned down why, so we show no predicted "
                      "figures rather than wrong ones. Where we measured a model ourselves, the measurements are shown "
                      "below. Run the speed test below to see the real memory use on your Mac.")
 
@@ -354,7 +352,7 @@ def _measured_top(ctx: dict) -> Optional[dict]:
     if not rows:
         return None
     top = max(rows, key=lambda r: r["input_tokens"])
-    return {"input_tokens": top["input_tokens"], "max_gb": top["max_gb"],
+    return {"input_tokens": top["input_tokens"], "max_gb": top["max_gb"], "max_gib": top["max_gib"],
             "device": ctx["mlx_measured"].get("device")}
 
 

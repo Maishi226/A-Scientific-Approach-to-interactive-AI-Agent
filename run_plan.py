@@ -197,7 +197,7 @@ def calculate_mlx(args, spec, label, hw, info):
         print(f"\nMeasured memory (not a prediction; {measured.get('device')}, {measured.get('date')}):")
         print(f"  {'Input tokens':>12}  {'Memory (highest run)':>20}  {'Runs':>4}")
         for row in sorted(measured["rows"], key=lambda r: r["input_tokens"]):
-            print(f"  {row['input_tokens']:>12,}  {row['max_gb']:>17.2f} GB  {row['runs']:>4}")
+            print(f"  {row['input_tokens']:>12,}  {row['max_gib']:>16.2f} GiB  {row['runs']:>4}")
         print("  Memory right after the request, not the peak while the input was read (may be higher).")
         if measured.get("swap_note"):
             print(f"  {measured['swap_note']}")
@@ -245,15 +245,23 @@ def calculate(args, spec, runner, label, info=None):
         size = recommended.ctx
         print(f"Recommended num_ctx: {size}")
     print(f"Estimated context capacity: {recommended.max_ctx_by_memory:,} tokens "
-          f"({recommended.kv_type}, 10% KV budget margin)")
+          f"({recommended.kv_type}, 10% KV budget margin; the same number the website shows)")
     print(f"Estimated maximum: {maximum.max_ctx_by_memory:,} tokens "
           f"({maximum.kv_type}, no KV budget margin)")
+    for kv in ("q8_0", "q4_0"):         # only with Ollama started with these settings
+        other = plan_ctx(hw.gpu_limit_gb, args.overhead, spec, runner, kv_type=kv)
+        print(f"  With a {kv} KV cache (only if Ollama is started with OLLAMA_FLASH_ATTENTION=1 "
+              f"OLLAMA_KV_CACHE_TYPE={kv}): {other.max_ctx_by_memory:,} tokens")
     print(f"Estimated KV cache: {recommended.kv_gb_at_ctx:.2f} GiB ({recommended.kv_type}) | "
           f"Estimated total memory: {recommended.total_gb:.1f} GiB")
     print(recommended.note)
     if runner == "mlx":
         print("KV grows with processed tokens; mixed attention is estimated as full history.")
     if not recommended.fits:
+        if needed is not None and recommended.max_ctx_by_memory > 0:
+            raise ValueError(f"No num_ctx fits {needed:,} tokens: with the default f16 KV cache the limit is "
+                             f"{recommended.max_ctx_by_memory:,} tokens. Shorten the task, use a smaller model, "
+                             "or start Ollama with a q8_0 / q4_0 KV cache (see above).")
         raise ValueError("Insufficient capacity within the planning budget")
     if runner == "mlx":
         if needed is None:

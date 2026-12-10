@@ -28,7 +28,9 @@ not as general results.
 ## Details and known limits
 
 ### `calibration/`
-- `ctx_calibration.csv`: one row per setting, predicted vs measured memory (`ollama ps`).
+- `ctx_calibration.csv`: one row per setting, predicted memory vs the size Ollama reports (`ollama ps`).
+  That size is Ollama's own figure, not the true memory used (deepseek-r1:14b at 2K: 7.86 GiB, less
+  than its 8.37 GiB model file).
   `ctx_calibration_summary.csv`: per-model slope (KiB per token) vs the formula.
 - llama.cpp rows: num_ctx 2K, 4K, 8K, 16K, 32K with a short prompt. MLX rows: num_ctx fixed at 36,864
   and the input varied from ~800 to ~32,750 tokens.
@@ -46,6 +48,8 @@ not as general results.
   gemma4:12b and qwen3.5:4b, 8K to 24K, 2 repeats).
 - Memory is measured **after** each request, not the peak while the input is read.
 - Some gemma4:12b runs had swap activity (16 GB is tight for it).
+- gemma4:12b: repeats at the same length sometimes differ by exactly 0.3125 GiB (e.g. 7.90 vs 8.22 GiB
+  at about 9,760 tokens; also at about 19,460 and 23,350 tokens), so its memory moves in steps.
 
 ### `mlx_kv_cache_type/`
 - qwen3.5:9b (MLX), 1K / 4K / 8K / 16K, once with each KV cache type; Ollama restarted with
@@ -59,8 +63,9 @@ not as general results.
   (manifest and file header only, nothing downloaded), for the GGUF and the MLX build.
 - The scripts expect ctx_tool at `~/Desktop/ctx_tool`.
 - Hand corrections on top of these outputs are described in `data/models.json` (`sources`, `removed`).
-- `verify_models.py`: checks the llmfit fields (name, parameter count, family) against the Ollama
-  registry and HuggingFace; read-only, writes `verify_report.csv`.
+- `verify_models.py`: checks that each `hf_name` exists on HuggingFace and that HuggingFace's and
+  Ollama's parameter counts agree within 10% (skipped for models with a vision part); read-only, writes
+  `verify_report.csv`. It cannot tell apart releases of the same size; see the main README.
 
 ### `week3_context_window/`
 - `Context-size.py` → `ctx_needle_results.csv`: a secret code placed in the middle of filler text,

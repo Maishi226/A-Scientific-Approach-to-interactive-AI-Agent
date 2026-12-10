@@ -388,11 +388,12 @@
       <p><strong>A model's advertised context length is not what it can really use.</strong></p>
       <details class="more"><summary>RULER benchmark results</summary>
       <p>NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
-         tests whether models still answer correctly as the input gets longer. In its results table, only a
-         handful of the 44 models tested still passed at their advertised length; most dropped below the pass
-         mark well before it:</p>
+         tests models with synthetic tasks (such as finding facts in long text) as the input gets longer. Its
+         <em>effective length</em> is the longest length where a model still scores above 85.6% (Llama-2-7B's
+         score at 4K). In its results table (tested up to 128K), 6 of the 44 models reach their advertised
+         length, 5 cannot be judged, and 33 fall short, for example:</p>
       <table aria-label="Advertised versus effective context length (RULER)">
-        <thead><tr><th>Model</th><th>Advertised</th><th>Really works up to</th></tr></thead>
+        <thead><tr><th>Model</th><th>Advertised</th><th>Effective length (RULER)</th></tr></thead>
         <tbody>
           <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
           <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
@@ -517,7 +518,8 @@ function kLabel(tokens) {
   const k = tokens / 1024;
   return (Number.isInteger(k) ? k : k.toFixed(1)) + "K";
 }
-function gb(x) { return x == null ? "?" : (x >= 10 ? x.toFixed(1) : x.toFixed(2)) + " GB"; }
+// Memory figures are binary GiB (1 GiB = 1.074 GB). Only download sizes are decimal GB, as `ollama list` shows.
+function gb(x) { return x == null ? "?" : (x >= 10 ? x.toFixed(1) : x.toFixed(2)) + " GiB"; }
 function showError(id, message) {
   const el = $(id);
   el.textContent = message || "";
@@ -537,9 +539,9 @@ async function loadMac() {
     const s = await getJSON("/api/system");
     $("mac-facts").innerHTML = `
       <div class="fact"><div class="k">Chip</div><div class="v">${esc(s.chip)}</div></div>
-      <div class="fact"><div class="k">Unified memory</div><div class="v">${esc(s.memory_gb)} GB</div>
-        <div class="s">${esc(s.available_gb)} GB free right now</div></div>
-      <div class="fact"><div class="k">GPU can use</div><div class="v">${esc(s.gpu_limit_gb)} GB</div>
+      <div class="fact"><div class="k">Unified memory</div><div class="v">${esc(s.memory_gb)} GiB</div>
+        <div class="s">${esc(s.available_gb)} GiB free right now</div></div>
+      <div class="fact"><div class="k">GPU can use</div><div class="v">${esc(s.gpu_limit_gb)} GiB</div>
         <div class="s">${esc(s.gpu_limit_source)}</div></div>
       <div class="fact"><div class="k">Memory bandwidth</div>
         <div class="v">${s.bandwidth_gbs ? esc(s.bandwidth_gbs) + " GB/s" : "unknown"}</div>
@@ -627,7 +629,7 @@ function renderFitList() {
     const mt = m.mlx_measured_top;
     const ctx = m.max_ctx == null
       ? (mt
-          ? `<span class="small">Measured: ${Number(mt.max_gb).toFixed(1)} GB at ${Number(mt.input_tokens).toLocaleString()} tokens</span>` +
+          ? `<span class="small">Measured: ${Number(mt.max_gib).toFixed(1)} GiB at ${Number(mt.input_tokens).toLocaleString()} tokens</span>` +
             `<div class="small muted">${esc(mt.device || "")}</div>`
           : '<span class="small muted">No data</span>')
       : (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
@@ -644,10 +646,11 @@ function renderFitList() {
             `<td>${action}</td></tr>`;
   }
   $("fl-table").innerHTML = html + "</tbody>";
-  $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry. "Longest context on GPU" uses the
+  $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry, in GB as <code>ollama list</code> shows them;
+    all other memory figures on these pages are in GiB (1 GiB = 1.074 GB). "Longest context on GPU" uses the
     default f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory
-    followed the formula up to about 8K tokens but grew 1.2 to 3.6 times faster between 8K and 16K (the 3.6 is gemma4:12b;
-    some of its runs had swap activity, although repeats with and without it gave the same memory). For the few MLX builds we measured ourselves, the column shows
+    followed the formula up to about 8K tokens but not above (qwen3.5 grew 1.2 to 1.3 times faster; gemma4:12b jumped
+    in steps of 0.31 GiB, and repeats at the same length sometimes landed on different steps). For the few MLX builds we measured ourselves, the column shows
     the memory measured at the longest input we tested (one M4 with 16 GB; memory right after the request, so the peak
     while reading the input may be higher); the other MLX builds show "No data". "&ge;" marks models whose sliding-window layers we cannot
     read from the file, so the real limit is higher. After downloading, go to page 2 and press <strong>Refresh list</strong>.`;
@@ -751,7 +754,7 @@ function renderMeasured(p) {
     `<div style="overflow-x:auto"><table aria-label="Measured memory of this MLX model"><thead><tr>` +
     `<th class="num">Input tokens</th><th class="num">Memory (highest run)</th><th class="num">Runs</th></tr></thead><tbody>` +
     rows.map((r) => `<tr><td class="num">${Number(r.input_tokens).toLocaleString()}</td>` +
-                    `<td class="num">${Number(r.max_gb).toFixed(2)} GB</td><td class="num">${r.runs}</td></tr>`).join("") +
+                    `<td class="num">${Number(r.max_gib).toFixed(2)} GiB</td><td class="num">${r.runs}</td></tr>`).join("") +
     `</tbody></table></div>` +
     `<ul class="small muted" style="margin-top:8px">` +
     `<li>Measured on one Mac only (${esc(m.device)}, ${esc(m.date)}). Other Macs may give different numbers.</li>` +
@@ -844,18 +847,21 @@ function renderOffloadWarning(p) {
     It still runs, so this is easy to miss. Stay in the green cells.
     <details class="more"><summary>Measured example</summary>
     Measured once (one run per row) on an M4 Mac with 16 GB, deepseek-r1:14b, the
-    <em>same</em> 3,000-token input, changing only num_ctx:
-    <table aria-label="deepseek-r1:14b slowdown when num_ctx does not fit">
-      <thead><tr><th>num_ctx</th><th>Where it runs</th><th>Wait for first token</th><th>Writing speed</th></tr></thead>
+    <em>same</em> 3,000-token input, changing only num_ctx. "Reading the input" is Ollama's own timing of
+    the input step (prompt_eval_duration), not the full wait the speed test below measures:
+    <table aria-label="deepseek-r1:14b slowdown as num_ctx grows">
+      <thead><tr><th>num_ctx</th><th>Where it runs</th><th>Reading the input</th><th>Writing speed</th></tr></thead>
       <tbody>
         <tr><td>4K</td><td>100% GPU</td><td>44 s</td><td>7.9 tok/s</td></tr>
+        <tr><td>8K</td><td>100% GPU</td><td>67 s</td><td>5.1 tok/s</td></tr>
         <tr><td>16K</td><td class="bad">9% CPU</td><td>84 s</td><td>4.8 tok/s</td></tr>
         <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 s</td><td class="bad">0.3 tok/s</td></tr>
       </tbody>
     </table>
-    Writing speed fell from 7.9 to 0.3 tokens per second, about 25 times slower, and only num_ctx was changed.
-    Part of the slowdown is the model moving to the CPU; at 32K the Mac may also have been short of memory and
-    swapping, which this single run cannot separate.</details>`;
+    Only num_ctx was changed. Already at 8K, still fully on the GPU, it was slower (5.1 instead of 7.9
+    tokens per second), so a larger num_ctx costs speed even before anything moves to the CPU. The big drop
+    came at 32K, with 27% on the CPU: 0.3 tokens per second, about 25 times slower than at 4K. At 32K the
+    Mac may also have been short of memory and swapping, which this single run cannot separate.</details>`;
 }
 
 function renderRecommendation(r) {
@@ -936,7 +942,7 @@ function renderResults(rows, done) {
   const maxT = Math.max(...rows.map((r) => r.ttft || 0)) || 1;
   let html = `<table aria-label="Speed test results"><thead><tr>
       <th>Input</th><th>Wait for first token (TTFT)</th><th class="num">Reading speed</th>
-      <th class="num">Writing speed</th><th class="num">On GPU</th><th class="num">Memory (measured)</th>
+      <th class="num">Writing speed</th><th class="num">On GPU</th><th class="num">Memory (Ollama reports)</th>
       ${advice ? `<th class="num">Within ${esc(advice.budget)}s?</th>` : ""}</tr></thead><tbody>`;
   for (const r of rows) {
     const warn = r.gpu != null && r.gpu < 99.5;

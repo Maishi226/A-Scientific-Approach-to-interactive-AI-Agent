@@ -210,13 +210,13 @@ def explain_fit(args, hw, model_levels, skipped, caps, layout, weights_gb, shown
         print("  The memory limit could not be estimated for this model, so all lengths are tested.")
     else:
         source = hw.gpu_limit_source
-        print(f"  GPU memory: {hw.gpu_limit_gb:.1f} GB ({source}). Model: {weights_gb:.1f} GB. "
-              f"Runtime: {args.overhead:g} GB. 10% kept spare.")
+        print(f"  GPU memory: {hw.gpu_limit_gb:.1f} GiB ({source}). Model: {weights_gb:.1f} GiB. "
+              f"Runtime: {args.overhead:g} GiB. 10% kept spare.")
         for line in describe_layout(layout, bpe, kv):
             print(f"  {line}")
         print(f"  This test assumes Ollama's KV cache is {kv}"
               f"{' (the default)' if kv == 'f16' else ''}: about {capacity:,} tokens fit on this Mac.")
-        if shown and shown.max_ctx_by_memory and shown.kv_type != kv:
+        if shown and shown.max_ctx_by_memory and shown.kv_type != kv and shown.kv_type != "f16":
             print(f"  The plan above shows {shown.max_ctx_by_memory:,} tokens because it assumes a "
                   f"{shown.kv_type} KV cache,")
             print(f"  which stores the notes in less space. Ollama only uses {shown.kv_type} when started with")
@@ -275,7 +275,7 @@ def report(args, hw, num_ctx, largest, rows, skipped, limit) -> None:
     rule = "=" * 76
     print()
     print(rule)
-    print(f"CONTEXT SPEED TEST  ·  {args.model}  ·  {hw.chip}, {hw.ram_total_gb:.0f} GB")
+    print(f"CONTEXT SPEED TEST  ·  {args.model}  ·  {hw.chip}, {hw.ram_total_gb:.0f} GiB")
     print(rule)
     print(f"num_ctx is fixed at {num_ctx:,} for every row "
           f"(largest input {fmt_k(largest)} + room for the output),")

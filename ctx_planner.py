@@ -216,6 +216,7 @@ def plan_ctx(
     *,
     prompt_tokens: Optional[int] = None,
     output_tokens: int = 0,
+    kv_type: Optional[str] = "f16",
 ) -> CtxPlan:
     """Estimate a context window or KV cache limit for the selected runner.
 
@@ -225,6 +226,10 @@ def plan_ctx(
     min_ctx: Minimum acceptable context capacity, in tokens.
     headroom: Fraction of remaining memory available to the KV cache.
         The default uses 90% and leaves 10% as a safety margin.
+    kv_type: KV cache type for llama.cpp: "f16" (default, what Ollama uses unless started with
+        OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE), "q8_0" or "q4_0". None tries f16 first
+        and switches to q8_0 / q4_0 when f16 is not enough (the old behaviour).
+    fits is False when need_tokens is given and does not fit.
     """
     if runner not in ("llamacpp", "mlx"):
         raise ValueError("Unknown runner")
@@ -255,10 +260,14 @@ def plan_ctx(
             "Use a smaller model or more heavily quantized weights.",
         )
 
-    # Try f16 first. Reduce KV precision if the requested capacity exceeds the budget.
+    # One KV type (f16 by default, as Ollama uses unless told otherwise). With kv_type=None, try
+    # f16 first and reduce KV precision if the requested capacity exceeds the budget.
+    if kv_type is not None and kv_type not in dict(KV_TYPES):
+        raise ValueError(f"Unknown KV cache type {kv_type!r}")
+    types = [(kv_type, dict(KV_TYPES)[kv_type])] if kv_type else KV_TYPES
     target = need_tokens or spec.native_ctx
     chosen = None
-    for name, bpe in KV_TYPES:
+    for name, bpe in types:
         max_ctx = _capacity(spec, kv_budget_gb * GB, bpe)
         chosen = (name, bpe, max_ctx)
         if max_ctx >= max(target, min_ctx):
@@ -277,12 +286,14 @@ def plan_ctx(
     # llama.cpp allocates KV cache for the configured context at startup.
     ctx = min(round_up(need_tokens), max_ctx) if need_tokens else max_ctx
     note = "Startup memory estimate includes weights, KV cache, and runtime overhead."
+    fits = True
     if need_tokens and round_up(need_tokens) > max_ctx:
-        note += f" The task needs {need_tokens} tokens, but the limit is {max_ctx}."
+        fits = False                    # the task does not fit: never report it as fitting
+        note += f" The task needs {need_tokens} tokens, but the limit is {max_ctx} with a {name} KV cache."
     kv_gb = _kv_gb(spec, ctx, bpe)
 
     return CtxPlan(
-        True, ctx, max_ctx, kv_gb,
+        fits, ctx, max_ctx, kv_gb,
         spec.weights_gb + kv_gb + overhead_gb, name, note,
     )
 
@@ -309,7 +320,7 @@ def launch_hint(plan: CtxPlan, runner: str) -> str:
 
 
 if __name__ == "__main__":
-    # Example: an 8B model on a 16 GiB Mac with an estimated 10.9 GiB GPU budget.
+    # Example: an 8B model on a 16 GiB M4 Mac, whose GPU limit read from macOS (Metal) is 11.84 GiB.
     llama8b = ModelSpec(
         weights_gb=4.9,
         n_layers=32,
@@ -320,7 +331,7 @@ if __name__ == "__main__":
 
     for runner in ("llamacpp", "mlx"):
         for need in (6000, None):
-            p = plan_ctx(10.9, 1.0, llama8b, runner, need)
+            p = plan_ctx(11.84, 1.0, llama8b, runner, need)
             print(
                 f"[{runner}] requested={need}, context={p.ctx} tokens "
                 f"(capacity: {p.max_ctx_by_memory} tokens), "
@@ -331,4 +342,4 @@ if __name__ == "__main__":
             print("   ", launch_hint(p, runner).replace("\n", "\n    "))
 
     # Example: the model weights exceed the available memory.
-    print(plan_ctx(10.9, 1.0, ModelSpec(19.2, 64, 8, 128, 131072)).note)
+    print(plan_ctx(11.84, 1.0, ModelSpec(19.2, 64, 8, 128, 131072)).note)

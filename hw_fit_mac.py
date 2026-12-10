@@ -89,7 +89,8 @@ def _ollama_log_limit_gb() -> Optional[float]:
         try:
             with open(path, errors="replace") as f:
                 for line in f:
-                    if "library=Metal" in line and "inference compute" in line:
+                    low = line.lower()       # older Ollama versions write library=metal
+                    if "library=metal" in low and "inference compute" in low:
                         m = re.search(r'total="([\d.]+) GiB"', line)
                         if m:
                             found = float(m.group(1))
@@ -136,19 +137,19 @@ def report(hw: MacHardware, overhead_gb: float, kv_reserve_gb: float, runner: st
 
     source = hw.gpu_limit_source
     print(f"Chip: {hw.chip}")
-    print(f"Unified memory: {hw.ram_total_gb:.0f} GB (currently available: {hw.ram_available_gb:.1f} GB)")
-    print(f"GPU memory limit: {usable:.1f} GB ({source})")
+    print(f"Unified memory: {hw.ram_total_gb:.0f} GiB (currently available: {hw.ram_available_gb:.1f} GiB)")
+    print(f"GPU memory limit: {usable:.1f} GiB ({source})")
     bandwidth = f"{hw.bandwidth_gbs:g} GB/s" if hw.bandwidth_gbs is not None else "unknown"
     print(f"Memory bandwidth: {bandwidth}")
-    print(f"Weight budget ({runner}): {max(0, budget):.1f} GB "
-          f"(runtime overhead: {overhead_gb:g} GB, KV cache reserve: {kv_reserve_gb:g} GB)")
+    print(f"Weight budget ({runner}): {max(0, budget):.1f} GiB "
+          f"(runtime overhead: {overhead_gb:g} GiB, KV cache reserve: {kv_reserve_gb:g} GiB)")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--runner", choices=RUNNER_RESERVES, default="llamacpp", help="Select the runner (default: llamacpp)")
-    ap.add_argument("--overhead", type=float, help="Runtime overhead in GB")
-    ap.add_argument("--kv-reserve", type=float, help="Memory reserved for the KV cache in GB")
+    ap.add_argument("--overhead", type=float, help="Runtime overhead in GiB")
+    ap.add_argument("--kv-reserve", type=float, help="Memory reserved for the KV cache in GiB")
     ap.add_argument("--bandwidth", type=float, default=None, help="Override memory bandwidth in GB/s")
     a = ap.parse_args()
     overhead, kv_reserve = RUNNER_RESERVES[a.runner]
