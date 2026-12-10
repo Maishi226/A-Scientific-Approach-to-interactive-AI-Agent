@@ -611,7 +611,7 @@ function renderFitList() {
 
   const q = $("fl-filter").value.trim().toLowerCase();
   const rows = d.models.filter((m) => !q ||
-    [m.name, m.ollama_name, m.family, m.use_case, m.parameter_count].join(" ").toLowerCase().includes(q));
+    [m.hf_name, m.name, m.ollama_name, m.family, m.use_case, m.parameter_count].join(" ").toLowerCase().includes(q));
   const shown = (flAll || q) ? rows : rows.slice(0, FL_SHOW);
   const more = $("fl-more");
   more.classList.toggle("hidden", !!q || rows.length <= FL_SHOW);
@@ -635,9 +635,9 @@ function renderFitList() {
     const action = m.downloaded
       ? `<span class="tag-ok">&#10003; Downloaded</span> <button type="button" class="secondary copy" data-use="${esc(m.ollama_name)}">Use it</button>`
       : `<code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">Copy</button>`;
-    html += `<tr><td><div class="mname">${esc(m.name)}</div>` +
+    html += `<tr><td><div class="mname">${esc(m.hf_name || m.name)}</div>` +
             (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") +
-            `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? " (MLX build)" : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · " + esc(m.use_case) : ""}</div></td>` +
+            `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? " (MLX build)" : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · llmfit: " + esc(m.use_case) : ""}</div></td>` +
             `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
             `<td class="num">${ctx}</td>` +
             (l.ok ? `<td class="num">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
@@ -705,7 +705,7 @@ async function loadModels() {
       return;
     }
     const llmName = {};
-    for (const d of data.details || []) llmName[d.name] = d.llmfit_name;
+    for (const d of data.details || []) llmName[d.name] = d.hf_name || d.llmfit_name;
     select.innerHTML = '<option value="">Choose a model...</option>' +
       data.models.map((m) => `<option value="${esc(m)}">${esc(m)}${llmName[m] ? " \u2014 " + esc(llmName[m]) : ""}</option>`).join("");
     const last = localStorageGet("ctx_tool_model");
@@ -766,7 +766,7 @@ function renderPlan(p) {
   const fact = (k, v, s, cls) => `<div class="fact ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>` +
                                  (s ? `<div class="s">${s}</div>` : "") + `</div>`;
   $("plan-sub").innerHTML =
-    fact("Model", esc(p.model), (p.llmfit_name ? esc(p.llmfit_name) + " · " : "") + src, "wide") +
+    fact("Model", esc(p.model), ((p.hf_name || p.llmfit_name) ? esc(p.hf_name || p.llmfit_name) + " · " : "") + src, "wide") +
     fact("Engine", esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")) +
     fact("Model size", gb(p.weights_gb + (p.projector_gb || 0)),
          (p.projector_gb ? `incl. vision part ${gb(p.projector_gb)} · ` : "") + `+ runtime ${gb(p.overhead_gb)}`) +

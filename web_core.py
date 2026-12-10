@@ -99,6 +99,7 @@ def list_models() -> dict:
     for name in names:
         entry = catalog.by_ollama(name)
         details.append({"name": name, "llmfit_name": entry["name"] if entry else None,
+                        "hf_name": entry.get("hf_name") if entry else None,
                         "in_catalog": entry is not None})
     return {"models": names, "details": details, "folder": str(probe_manifests.ROOT), "llmfit_url": LLMFIT_URL}
 
@@ -154,7 +155,8 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
                 continue
         r = ranked.get(m["name"], {})
         fits.append({
-            "name": m["name"], "family": m.get("family"), "provider": m.get("provider"),
+            "name": m["name"], "hf_name": m.get("hf_name") or m["name"],
+            "family": m.get("family"), "provider": m.get("provider"),
             "parameter_count": m.get("parameter_count"), "ollama_name": m["ollama_name"],
             "runner": runner,
             "based_on": c.get("based_on"),
@@ -162,7 +164,8 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
             "max_ctx_is_low_estimate": max_ctx is not None and "overestimates" in (layout.note or ""),
             # MLX: no prediction, only what we measured ourselves (longest input tested), if any
             "mlx_measured_top": _measured_top(c) if runner == "mlx" else None,
-            "use_case": r.get("use_case") or m.get("use_case"),
+            # only what llmfit itself says right now (models.json keeps no unchecked use_case)
+            "use_case": r.get("use_case"),
             "score": r.get("score"),
             "downloaded": catalog.normalize(m["ollama_name"]) in downloaded,
             "pull": f"ollama pull {m['ollama_name']}",
@@ -317,6 +320,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
     return _clean({
         "model": model, "source": source, "runner": info.runner,
         "llmfit_name": entry["name"] if entry else None,
+        "hf_name": entry.get("hf_name") if entry else None,
         "weights_gb": round(weights_gb, 2), "projector_gb": round(projector_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
         "memory_predicted": True,
@@ -379,6 +383,7 @@ def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> di
     return _clean({
         "model": model, "source": source, "runner": info.runner,
         "llmfit_name": entry["name"] if entry else None,
+        "hf_name": entry.get("hf_name") if entry else None,
         "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
         "memory_predicted": False,

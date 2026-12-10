@@ -111,15 +111,28 @@ but we build it ourselves:
 - **Where a model comes from**, for distilled and fine-tuned models (e.g. `deepseek-r1:8b` is
   DeepSeek-R1-0528 distilled into Qwen3-8B).
 
-Everything outside the `ctx` field is copied from llmfit, except `context_length`, which is read from
-the model file Ollama downloads (llmfit's value was wrong for 26 models and is kept as
-`llmfit_context_length`). `ctx` is ours: runner, sizes, KV layout, measurements, notes, and `checked`.
-`checked` is meant to be set to true once an entry has been reviewed by hand; **so far no entry has
-been**, so treat every entry as read automatically. Measured data exists only where `measured` or
-`mlx_measured` is filled in.
+Where each field comes from:
 
-Known issue: for some models the HuggingFace name (and so llmfit's score, license and release date)
-belongs to an older release than the one Ollama now serves under that name (e.g. `command-r`).
+| Fields | Source | Checked? |
+|---|---|---|
+| `download_gb`, `context_length`, and in `ctx`: `runner`, `weights_gib`, `projector_gib`, `native_context`, `kv_layout`, `variants` | Read by a script from the Ollama registry (the files a Mac downloads) | Read directly, not typed by hand |
+| `ctx.measured`, `ctx.mlx_measured` | Our own measurements (one M4, 16 GB) | Raw data in `experiments/` |
+| `ollama_name` for 27 models, `ctx.based_on`, `ctx.notes` | Written by hand from ollama.com | Not yet reviewed by a second person |
+| `hf_name`, `provider`, `parameter_count` | HuggingFace, for the release Ollama actually serves (which release: from the Ollama file) | All 128 checked on 2026-12-10 with `experiments/models_json_build/verify_models.py`: 128 of 128 passed. 3 models have no count on HuggingFace and use Ollama's (`parameter_count_source`) |
+| `name`, `family`, `gguf_sources` | llmfit 1.1.22 | Not facts we rely on: `name` only matches llmfit's ranking, `family` only helps search, `gguf_sources` only matches whichllm's names |
+
+The page shows `hf_name`. Removed on 2026-12-10 because they could not be checked or were wrong:
+release date, license, MoE flag, `params_b` (e.g. llmfit gave Llama 3.1 a 2026 release date) and
+`use_case` (llmfit's own description; the page now shows llmfit's live text, marked "llmfit:").
+The check also corrected 3 releases (command-r is the 08-2024 release, phi3 and phi3:14b are the
+128k releases) and 6 parameter counts (e.g. llama3.2:1b is 1.24B, not 1.5B).
+`context_length` is read from the model file; llmfit's value was wrong for 26 models.
+
+`ctx.checked` is meant to be set to true once an entry has been reviewed by hand; **so far no entry
+has been**. `ctx.ruler_effective` is empty for every model.
+
+Known issue: where llmfit's `name` belongs to an older release than the one Ollama serves
+(command-r, phi3, phi3:14b), llmfit's score on page 1 is for that older release.
 
 ## How it works
 

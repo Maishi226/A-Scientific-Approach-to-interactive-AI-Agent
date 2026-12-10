@@ -59,6 +59,8 @@ not as general results.
   (manifest and file header only, nothing downloaded), for the GGUF and the MLX build.
 - The scripts expect ctx_tool at `~/Desktop/ctx_tool`.
 - Hand corrections on top of these outputs are described in `data/models.json` (`sources`, `removed`).
+- `verify_models.py`: checks the llmfit fields (name, parameter count, family) against the Ollama
+  registry and HuggingFace; read-only, writes `verify_report.csv`.
 
 ### `week3_context_window/`
 - `Context-size.py` → `ctx_needle_results.csv`: a secret code placed in the middle of filler text,
