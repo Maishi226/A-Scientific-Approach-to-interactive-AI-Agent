@@ -249,6 +249,31 @@
   .rank-explain .opt strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
   @media (max-width: 640px) { .rank-explain { grid-template-columns: 1fr; } }
   footer { text-align: center; }
+  /* ---------- section 4 layout ---------- */
+  .plan-facts { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
+  .plan-facts .fact { padding: 10px 14px; }
+  .plan-facts .fact .v { font-size: 17px; overflow-wrap: anywhere; }
+  .engine .layout { margin: 8px 0 0; color: var(--muted); }
+  .capacity { margin: 16px 0 4px; }
+  .capacity .cap-title { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; margin-bottom: 6px; }
+  .cap-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cap { flex: 1 1 140px; padding: 10px 14px; border-radius: 14px; background: var(--ok-soft); border: 1px solid rgba(31,143,78,.18); }
+  .cap .k { font-size: 12px; color: var(--muted); }
+  .cap .v { font-size: 20px; font-weight: 700; color: var(--ok); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .cap.none { background: var(--bad-soft); border-color: rgba(215,0,21,.18); }
+  .cap.none .v { color: var(--bad); }
+  table.plan th, table.plan td { padding: 4px 6px; vertical-align: middle; }
+  table.plan td:first-child { white-space: nowrap; }
+  table.plan .tok { font-size: 12px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  table.plan .cell { padding: 5px 10px; }
+  table.plan .cell .t, table.plan .cell .d { display: inline; }
+  table.plan .cell .d { margin-left: 8px; }
+  table.plan .bar { height: 3px; margin-top: 4px; }
+  details.more summary { font-size: 13px; margin-top: 6px; }
+  details.more[open] summary { margin-bottom: 4px; }
+  .task { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .task h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -0.01em; }
+  @media (max-width: 760px) { .plan-facts { grid-template-columns: 1fr 1fr; } .plan-facts .fact.wide { grid-column: 1 / -1; } }
   @media (prefers-reduced-transparency: reduce) { .card, .callout, .warning, .tabs { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.92); } }
 </style>
 </head>
@@ -337,13 +362,14 @@
   <!-- 3. Memory -->
   <section class="card hidden" id="plan-card">
     <h2><span class="step">4</span>Memory by context length</h2>
-    <p class="sub" id="plan-sub"></p>
+    <div class="facts plan-facts" id="plan-sub"></div>
     <div class="engine" id="plan-engine"></div>
-    <ul class="layout small" id="plan-layout"></ul>
     <div class="notice hidden" id="plan-nomem"></div>
+    <div class="hidden" id="plan-measured"></div>
     <div id="plan-mem">
+    <div class="capacity" id="plan-capacity"></div>
     <div style="overflow-x:auto">
-      <table id="plan-table" aria-label="Memory needed by context length"></table>
+      <table class="plan" id="plan-table" aria-label="Memory needed by context length"></table>
     </div>
     <div class="legend">
       <span class="l-fit" id="legend-fit">Fits in GPU memory</span>
@@ -359,10 +385,12 @@
 
     <div class="warning" aria-labelledby="warn-title">
       <h3 id="warn-title">&#9888; Don't just set num_ctx to 128K</h3>
-      <p><strong>A model's advertised context length is not what it can really use.</strong>
-         NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
-         tests whether models still answer correctly as the input gets longer. Almost every model tested
-         dropped below the pass mark before its advertised length:</p>
+      <p><strong>A model's advertised context length is not what it can really use.</strong></p>
+      <details class="more"><summary>RULER benchmark results</summary>
+      <p>NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
+         tests whether models still answer correctly as the input gets longer. In its results table, only a
+         handful of the 44 models tested still passed at their advertised length; most dropped below the pass
+         mark well before it:</p>
       <table aria-label="Advertised versus effective context length (RULER)">
         <thead><tr><th>Model</th><th>Advertised</th><th>Really works up to</th></tr></thead>
         <tbody>
@@ -370,13 +398,16 @@
           <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
         </tbody>
       </table>
+      </details>
       <p class="small">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
          Set num_ctx just big enough for your task (below), and keep the real input as short as you can.
-         Source: <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a> ·
-         <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">results table</a>.</p>
+         Source: the <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER results table on
+         GitHub</a> (checked 2026-12-10; these two models were added after the
+         <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a>).</p>
     </div>
 
-    <h3 style="margin:22px 0 4px;font-size:16px">Your task: get a num_ctx</h3>
+    <div class="task">
+    <h3>Your task: get a num_ctx</h3>
     <p class="sub small">num_ctx must hold everything in one request: your input, any earlier messages, documents
        or code you paste in, plus the longest answer you expect. The best setting is just big enough for that,
        and no bigger. Not sure? Pick the task closest to yours:</p>
@@ -417,6 +448,7 @@
       <button id="recommend" type="button">Recommend num_ctx</button>
     </div>
     <div id="rec"></div>
+    </div>
     <div class="error hidden" id="plan-error"></div>
   </section>
 
@@ -465,8 +497,8 @@
 
   <footer>
     Everything runs on this Mac: this page talks only to the small ctx_tool server and to your local Ollama.
-    Memory figures are estimates (weights + KV cache + runtime overhead, 10% kept spare). Answer quality at long
-    inputs is not measured yet.
+    Memory figures are estimates for llama.cpp (GGUF) models (model + KV cache + runtime overhead, 10% of the KV
+    budget kept spare); MLX memory is not predicted. Answer quality at long inputs is not measured yet.
   </footer>
 </main>
 
@@ -592,8 +624,12 @@ function renderFitList() {
   let html = `<thead><tr><th>Model</th><th class="num">Download</th><th class="num">Longest context on GPU</th>` +
              `${l.ok ? `<th class="num">${esc(rname)} score</th>` : ""}<th>Get it</th></tr></thead><tbody>`;
   for (const m of shown) {
+    const mt = m.mlx_measured_top;
     const ctx = m.max_ctx == null
-      ? '<span class="small muted">Not predicted (MLX)</span>'
+      ? (mt
+          ? `<span class="small">Measured: ${Number(mt.max_gb).toFixed(1)} GB at ${Number(mt.input_tokens).toLocaleString()} tokens</span>` +
+            `<div class="small muted">${esc(mt.device || "")}</div>`
+          : '<span class="small muted">No data</span>')
       : (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
         (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
     const action = m.downloaded
@@ -610,7 +646,10 @@ function renderFitList() {
   $("fl-table").innerHTML = html + "</tbody>";
   $("fl-foot").innerHTML = `Download sizes are exact, read from the Ollama registry. "Longest context on GPU" uses the
     default f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory
-    followed the formula up to about 8K tokens but grew 1.2 to 3.6 times faster between 8K and 16K. "&ge;" marks models whose sliding-window layers we cannot
+    followed the formula up to about 8K tokens but grew 1.2 to 3.6 times faster between 8K and 16K (the 3.6 is gemma4:12b;
+    some of its runs had swap activity, although repeats with and without it gave the same memory). For the few MLX builds we measured ourselves, the column shows
+    the memory measured at the longest input we tested (one M4 with 16 GB; memory right after the request, so the peak
+    while reading the input may be higher); the other MLX builds show "No data". "&ge;" marks models whose sliding-window layers we cannot
     read from the file, so the real limit is higher. After downloading, go to page 2 and press <strong>Refresh list</strong>.`;
 }
 
@@ -700,15 +739,41 @@ async function loadPlan(need) {
   }
 }
 
+// MLX: no prediction. Show what we measured ourselves (models.json ctx.mlx_measured), if anything.
+function renderMeasured(p) {
+  const box = $("plan-measured");
+  const m = p && p.mlx_measured;
+  box.classList.toggle("hidden", !m);
+  if (!m) { box.innerHTML = ""; return; }
+  const rows = m.rows.slice().sort((a, b) => a.input_tokens - b.input_tokens);
+  box.innerHTML =
+    `<h3 style="margin:14px 0 6px">Measured memory (not a prediction)</h3>` +
+    `<div style="overflow-x:auto"><table aria-label="Measured memory of this MLX model"><thead><tr>` +
+    `<th class="num">Input tokens</th><th class="num">Memory (highest run)</th><th class="num">Runs</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td class="num">${Number(r.input_tokens).toLocaleString()}</td>` +
+                    `<td class="num">${Number(r.max_gb).toFixed(2)} GB</td><td class="num">${r.runs}</td></tr>`).join("") +
+    `</tbody></table></div>` +
+    `<ul class="small muted" style="margin-top:8px">` +
+    `<li>Measured on one Mac only (${esc(m.device)}, ${esc(m.date)}). Other Macs may give different numbers.</li>` +
+    `<li>This is memory right after the request finished, not the peak while the input was being read, which may be higher.</li>` +
+    (m.swap_note ? `<li>${esc(m.swap_note)}</li>` : "") +
+    `<li>Lengths we did not test are not shown. Above ${Number(rows[rows.length - 1].input_tokens).toLocaleString()} tokens we have no data.</li>` +
+    `</ul>`;
+}
+
 function renderPlan(p) {
   const src = p.source === "this Mac" ? "read from the downloaded files" : "read from the Ollama registry";
+  const fact = (k, v, s, cls) => `<div class="fact ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>` +
+                                 (s ? `<div class="s">${s}</div>` : "") + `</div>`;
   $("plan-sub").innerHTML =
-    `<strong>${esc(p.model)}</strong>${p.llmfit_name ? " (" + esc(p.llmfit_name) + ")" : ""} · ` +
-    `${esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")} · ` +
-    `model ${gb(p.weights_gb)} + runtime ${gb(p.overhead_gb)} · supports up to ` +
-    `${p.native_ctx ? p.native_ctx.toLocaleString() : "?"} tokens · ${src}. ` +
-    `The GPU can use ${gb(p.gpu.limit_gb)} (${esc(p.gpu.source)}).`;
-  $("plan-layout").innerHTML = p.layout.lines.map((l) => `<li>${esc(l)}</li>`).join("");
+    fact("Model", esc(p.model), (p.llmfit_name ? esc(p.llmfit_name) + " · " : "") + src, "wide") +
+    fact("Engine", esc(p.runner === "mlx" ? "MLX" : "GGUF / llama.cpp")) +
+    fact("Model size", gb(p.weights_gb + (p.projector_gb || 0)),
+         (p.projector_gb ? `incl. vision part ${gb(p.projector_gb)} · ` : "") + `+ runtime ${gb(p.overhead_gb)}`) +
+    fact("Supports up to", `${p.native_ctx ? p.native_ctx.toLocaleString() : "?"} tokens`) +
+    fact("The GPU can use", gb(p.gpu.limit_gb), esc(p.gpu.source));
+  const layoutHtml = p.layout.lines.length
+    ? `<ul class="layout small">${p.layout.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
 
   const mlx = p.runner === "mlx";
   const predicted = p.memory_predicted !== false;
@@ -718,6 +783,7 @@ function renderPlan(p) {
     $("plan-nomem").innerHTML = `<strong>Memory not predicted for MLX models yet.</strong> ${esc(p.notes[0] || "")}`;
     $("plan-notes").innerHTML = p.notes.slice(1).map((n) => `<li>${esc(n)}</li>`).join("");
   }
+  renderMeasured(predicted ? null : p);
   $("plan-engine").innerHTML = mlx
     ? `<strong class="big">MLX: memory follows the tokens in the conversation</strong>
        MLX does not reserve memory up front. The KV cache grows as the conversation grows (your input plus
@@ -725,6 +791,7 @@ function renderPlan(p) {
     : `<strong class="big">llama.cpp (GGUF): memory follows the num_ctx you set</strong>
        llama.cpp reserves the whole window when the model loads. Set num_ctx to 32K and it takes the 32K row's
        memory whether your input is 0 tokens or 10,000. So set num_ctx just big enough for your task.`;
+  $("plan-engine").innerHTML += layoutHtml;
   $("legend-fit").textContent = mlx ? "Enough memory for a conversation this long" : "Fits in GPU memory";
   $("legend-no").textContent = mlx ? "Memory runs out before the conversation gets this long"
                                    : "Does not fit on this Mac";
@@ -734,7 +801,7 @@ function renderPlan(p) {
   let html = `<thead><tr><th>${firstCol}</th>` +
     p.kv_types.map((k) => `<th>${kvLabel[k]}</th>`).join("") + "</tr></thead><tbody>";
   for (const row of p.table) {
-    html += `<tr><td><strong>${esc(row.label)}</strong><div class="small muted">${row.tokens.toLocaleString()} tokens</div></td>`;
+    html += `<tr><td><strong>${esc(row.label)}</strong><span class="tok">${row.tokens.toLocaleString()} tokens</span></td>`;
     for (const k of p.kv_types) {
       const c = row.cells[k];
       const cls = row.beyond_native ? "beyond" : (c.fits ? "fit" : "nofit");
@@ -744,10 +811,13 @@ function renderPlan(p) {
     }
     html += "</tr>";
   }
-  html += `<tr><td><strong>${mlx ? "Longest conversation that fits" : "Largest num_ctx that fits"}</strong></td>` +
-    p.kv_types.map((k) => `<td class="small"><strong>${p.capacity[k] ? p.capacity[k].toLocaleString() + " tokens" : "none"}</strong></td>`).join("") +
-    "</tr></tbody>";
+  html += "</tbody>";
   $("plan-table").innerHTML = html;
+  $("plan-capacity").innerHTML =
+    `<div class="cap-title">${mlx ? "Longest conversation that fits" : "Largest num_ctx that fits"}</div><div class="cap-row">` +
+    p.kv_types.map((k) => `<div class="cap ${p.capacity[k] ? "" : "none"}"><div class="k">${kvLabel[k]}</div>` +
+      `<div class="v">${p.capacity[k] ? p.capacity[k].toLocaleString() + " tokens" : "none"}</div></div>`).join("") +
+    "</div>";
   if (predicted) $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
   renderOffloadWarning(p);
 
@@ -771,7 +841,9 @@ function renderOffloadWarning(p) {
     return;
   }
   box.innerHTML = `<strong>Red means part of the model is moved to the CPU, and it can get dozens of times slower.</strong>
-    It still runs, so this is easy to miss. Measured on an M4 Mac with 16 GB, deepseek-r1:14b, the
+    It still runs, so this is easy to miss. Stay in the green cells.
+    <details class="more"><summary>Measured example</summary>
+    Measured once (one run per row) on an M4 Mac with 16 GB, deepseek-r1:14b, the
     <em>same</em> 3,000-token input, changing only num_ctx:
     <table aria-label="deepseek-r1:14b slowdown when num_ctx does not fit">
       <thead><tr><th>num_ctx</th><th>Where it runs</th><th>Wait for first token</th><th>Writing speed</th></tr></thead>
@@ -781,8 +853,9 @@ function renderOffloadWarning(p) {
         <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 s</td><td class="bad">0.3 tok/s</td></tr>
       </tbody>
     </table>
-    Writing speed fell from 7.9 to 0.3 tokens per second, about 25 times slower, only because num_ctx was set
-    too large. Stay in the green cells.`;
+    Writing speed fell from 7.9 to 0.3 tokens per second, about 25 times slower, and only num_ctx was changed.
+    Part of the slowdown is the model moving to the CPU; at 32K the Mac may also have been short of memory and
+    swapping, which this single run cannot separate.</details>`;
 }
 
 function renderRecommendation(r) {
@@ -882,7 +955,7 @@ function renderResults(rows, done) {
   if (advice) {
     const ok = Object.values(advice.within).some(Boolean);
     html += `<div class="advice ${ok ? "" : "none"}"><h3>For your ${esc(advice.budget)}-second limit</h3>
-      <div class="big">${advice.num_ctx != null ? `num_ctx = ${advice.num_ctx.toLocaleString()}` : `Input up to about ${advice.max_input.toLocaleString()} tokens`}</div>
+      <div class="big">${advice.none ? "No input length fits this limit" : advice.num_ctx != null ? `num_ctx = ${advice.num_ctx.toLocaleString()}` : `Input up to about ${advice.max_input.toLocaleString()} tokens`}</div>
       <ul>${advice.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
   }
   if (done) {

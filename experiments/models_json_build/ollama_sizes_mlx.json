@@ -1,0 +1,434 @@
+{
+ "gemma4:e2b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 7476595162,
+   "weights_gib": 6.9,
+   "projector_gib": 0.0,
+   "native_context": 131072,
+   "kv_layout": {
+    "full": 7168,
+    "swa": 14336,
+    "window": 512,
+    "n_full": 7,
+    "n_swa": 28,
+    "n_fixed": 0,
+    "native": 131072,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 4587156505,
+   "weights_gib": 3.26,
+   "projector_gib": 0.92,
+   "native_context": 131072,
+   "kv_layout": {
+    "full": 7168,
+    "swa": 28672,
+    "window": 512,
+    "n_full": 7,
+    "n_swa": 28,
+    "n_fixed": 0,
+    "native": 131072,
+    "note": ""
+   }
+  }
+ },
+ "gemma4:e4b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 9461576343,
+   "weights_gib": 8.75,
+   "projector_gib": 0.0,
+   "native_context": 131072,
+   "kv_layout": {
+    "full": 14336,
+    "swa": 35840,
+    "window": 512,
+    "n_full": 7,
+    "n_swa": 35,
+    "n_fixed": 0,
+    "native": 131072,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 6583656505,
+   "weights_gib": 5.12,
+   "projector_gib": 0.92,
+   "native_context": 131072,
+   "kv_layout": {
+    "full": 14336,
+    "swa": 71680,
+    "window": 512,
+    "n_full": 7,
+    "n_swa": 35,
+    "n_fixed": 0,
+    "native": 131072,
+    "note": ""
+   }
+  }
+ },
+ "gemma4:12b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 7714091504,
+   "weights_gib": 7.12,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 8192,
+    "swa": 163840,
+    "window": 1024,
+    "n_full": 8,
+    "n_swa": 40,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 8021618941,
+   "weights_gib": 6.87,
+   "projector_gib": 0.16,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 8192,
+    "swa": 327680,
+    "window": 1024,
+    "n_full": 8,
+    "n_swa": 40,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "gemma4:26b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 16146867483,
+   "weights_gib": 14.98,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 10240,
+    "swa": 102400,
+    "window": 1024,
+    "n_full": 5,
+    "n_swa": 25,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 18731025629,
+   "weights_gib": 15.9,
+   "projector_gib": 1.11,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 10240,
+    "swa": 204800,
+    "window": 1024,
+    "n_full": 5,
+    "n_swa": 25,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "gemma4:31b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 19424434885,
+   "weights_gib": 18.03,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 40960,
+    "swa": 409600,
+    "window": 1024,
+    "n_full": 10,
+    "n_swa": 50,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 20385458234,
+   "weights_gib": 17.39,
+   "projector_gib": 1.12,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 40960,
+    "swa": 819200,
+    "window": 1024,
+    "n_full": 10,
+    "n_swa": 50,
+    "n_fixed": 0,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:0.8b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 1244131636,
+   "weights_gib": 1.14,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 6144,
+    "swa": 0,
+    "window": 0,
+    "n_full": 6,
+    "n_swa": 0,
+    "n_fixed": 18,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 1322069277,
+   "weights_gib": 0.76,
+   "projector_gib": 0.19,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 6144,
+    "swa": 0,
+    "window": 0,
+    "n_full": 6,
+    "n_swa": 0,
+    "n_fixed": 18,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:2b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 3117475695,
+   "weights_gib": 2.89,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 6144,
+    "swa": 0,
+    "window": 0,
+    "n_full": 6,
+    "n_swa": 0,
+    "n_fixed": 18,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 2683396812,
+   "weights_gib": 1.87,
+   "projector_gib": 0.63,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 6144,
+    "swa": 0,
+    "window": 0,
+    "n_full": 6,
+    "n_swa": 0,
+    "n_fixed": 18,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:4b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 3973305013,
+   "weights_gib": 3.68,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 16384,
+    "swa": 0,
+    "window": 0,
+    "n_full": 8,
+    "n_swa": 0,
+    "n_fixed": 24,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 3324173934,
+   "weights_gib": 2.47,
+   "projector_gib": 0.63,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 16384,
+    "swa": 0,
+    "window": 0,
+    "n_full": 8,
+    "n_swa": 0,
+    "n_fixed": 24,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:9b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 7639229431,
+   "weights_gib": 7.1,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 16384,
+    "swa": 0,
+    "window": 0,
+    "n_full": 8,
+    "n_swa": 0,
+    "n_fixed": 24,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 6550825550,
+   "weights_gib": 5.24,
+   "projector_gib": 0.86,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 16384,
+    "swa": 0,
+    "window": 0,
+    "n_full": 8,
+    "n_swa": 0,
+    "n_fixed": 24,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:27b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 19763237532,
+   "weights_gib": 18.39,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 32768,
+    "swa": 0,
+    "window": 0,
+    "n_full": 16,
+    "n_swa": 0,
+    "n_fixed": 48,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 17478556591,
+   "weights_gib": 15.41,
+   "projector_gib": 0.87,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 32768,
+    "swa": 0,
+    "window": 0,
+    "n_full": 16,
+    "n_swa": 0,
+    "n_fixed": 48,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.8:27b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 18174721847,
+   "weights_gib": 16.91,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 32768,
+    "swa": 0,
+    "window": 0,
+    "n_full": 16,
+    "n_swa": 0,
+    "n_fixed": 48,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 17741872154,
+   "weights_gib": 15.66,
+   "projector_gib": 0.87,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 32768,
+    "swa": 0,
+    "window": 0,
+    "n_full": 16,
+    "n_swa": 0,
+    "n_fixed": 49,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ },
+ "qwen3.5:35b": {
+  "mlx": {
+   "runner": "mlx",
+   "total_bytes": 21909194238,
+   "weights_gib": 20.39,
+   "projector_gib": 0.0,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 10240,
+    "swa": 0,
+    "window": 0,
+    "n_full": 10,
+    "n_swa": 0,
+    "n_fixed": 30,
+    "native": 262144,
+    "note": ""
+   }
+  },
+  "llamacpp": {
+   "runner": "llamacpp",
+   "total_bytes": 22069592181,
+   "weights_gib": 19.71,
+   "projector_gib": 0.84,
+   "native_context": 262144,
+   "kv_layout": {
+    "full": 10240,
+    "swa": 0,
+    "window": 0,
+    "n_full": 10,
+    "n_swa": 0,
+    "n_fixed": 30,
+    "native": 262144,
+    "note": ""
+   }
+  }
+ }
+}

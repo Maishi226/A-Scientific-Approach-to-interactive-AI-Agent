@@ -166,8 +166,8 @@ def words_for(tokens: int, a: float, b: float) -> int:
 
 # ---------------- memory limit ----------------
 # Same budget and per-layer KV formula as run_plan.py (see ctx_planner.py):
-# GPU memory limit from hw_fit_mac.py (68% of memory up to 36 GB, 75% above, or your
-# iogpu.wired_limit_mb), minus weights and runtime overhead, 90% of the rest for the KV cache.
+# GPU memory limit from hw_fit_mac.py (read from macOS / Metal, the value Ollama uses),
+# minus weights and runtime overhead, 90% of the rest for the KV cache.
 def memory_capacity(model: str, overhead: float, hw, need):
     """Returns (capacity per KV type, layout, weights GiB, plan shown by run_plan.py or None).
 
@@ -183,11 +183,12 @@ def memory_capacity(model: str, overhead: float, hw, need):
         return {}, None, None, None
     if not layout.native:
         layout.native = info.native_ctx or 0
-    weights_gb = info.weights_bytes / GB
+    model_bytes = info.weights_bytes + (info.projector_bytes or 0)   # the vision part is loaded onto the GPU too
+    weights_gb = model_bytes / GB
     shown = None
     if info.runner == "llamacpp":                      # what run_plan.py printed above
         try:
-            shown = plan_ctx(hw.gpu_limit_gb, overhead, run_plan.build_spec(info.meta, info.weights_bytes),
+            shown = plan_ctx(hw.gpu_limit_gb, overhead, run_plan.build_spec(info.meta, model_bytes),
                              "llamacpp", need)
         except (KeyError, TypeError, ValueError):
             shown = None
@@ -208,10 +209,7 @@ def explain_fit(args, hw, model_levels, skipped, caps, layout, weights_gb, shown
     if capacity is None:
         print("  The memory limit could not be estimated for this model, so all lengths are tested.")
     else:
-        if hw.gpu_limit_is_custom:
-            source = "your iogpu.wired_limit_mb setting"
-        else:
-            source = f"{68 if hw.ram_total_gb <= 36 else 75}% of {hw.ram_total_gb:.0f} GB"
+        source = hw.gpu_limit_source
         print(f"  GPU memory: {hw.gpu_limit_gb:.1f} GB ({source}). Model: {weights_gb:.1f} GB. "
               f"Runtime: {args.overhead:g} GB. 10% kept spare.")
         for line in describe_layout(layout, bpe, kv):

@@ -1,0 +1,6 @@
+model,formula_kib_per_token,runs,runs_with_swap_growth,num_ctx_2048_read_tokens,ollama_ps_kib_per_token,ollama_ps_ci95_kib,ollama_ps_ratio_to_formula,ollama_ps_intercept_gib,footprint_kib_per_token,footprint_ci95_kib,footprint_ratio_to_formula,footprint_intercept_gib
+gemma4:12b,16.0,10,2,3844,40.92,10.91,2.56,7.656,36.51,9.02,2.28,7.915
+qwen3.5:4b,32.0,10,0,3861,37.09,2.9,1.16,3.752,37.14,3.03,1.16,3.917
+qwen3.5:9b,32.0,10,0,3898,39.15,1.61,1.22,7.189,35.6,0.78,1.11,7.37
+qwen3.5:4b,32.0,14,0,3851,37.58,1.82,1.17,3.759,37.64,2.01,1.18,3.925
+gemma4:12b,16.0,14,5,3844,45.14,15.75,2.82,7.64,43.18,14.66,2.7,7.859

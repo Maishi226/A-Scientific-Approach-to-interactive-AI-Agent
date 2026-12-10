@@ -1,0 +1,33 @@
+{
+  "label": "ollama-mlx",
+  "runner": "ollama",
+  "model": "gemma4:12b",
+  "time": "2026-12-03T23:15:29.866021",
+  "api_ps": {
+    "models": [
+      {
+        "name": "gemma4:12b",
+        "model": "gemma4:12b",
+        "size": 7833305028,
+        "digest": "c7597fc90b86aff6965317f37dd5465402284e26382d9b4bf2dfe3ef1491f4b6",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": ""
+        },
+        "expires_at": "2026-12-03T23:20:29.319785+13:00",
+        "size_vram": 7833305028,
+        "context_length": 4096,
+        "runner": "mlx"
+      }
+    ]
+  },
+  "api_show_parameters": "top_k                          64\ntop_p                          0.95\ntemperature                    1",
+  "api_show_context_keys": {
+    "gemma4_unified.context_length": 262144
+  },
+  "default_n_ctx": 4096
+}

@@ -1,8 +1,8 @@
 """Ask llmfit (https://github.com/AlexsJones/llmfit) to rank models for this computer.
 
 We only use llmfit's ranking (its score, estimated speed and use case). Whether a model fits
-in GPU memory is decided by ctx_tool's own algorithm (68% / 75% of memory, exact download
-sizes and our KV formula), not by llmfit.
+in GPU memory is decided by ctx_tool's own algorithm (the GPU limit read from macOS, exact
+download sizes and our KV formula), not by llmfit.
 
 llmfit is optional: if it is not installed, the page still works and says how to install it.
 """

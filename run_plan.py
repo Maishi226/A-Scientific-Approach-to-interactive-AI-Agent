@@ -7,12 +7,13 @@ The runner is read first (gguf -> llamacpp, safetensors -> mlx), then the parame
 that belong to that runner:
 
   llamacpp: predict the context window (num_ctx) from the memory budget.
-  mlx:      use the default 8K window for now (memory is not predicted yet).
+  mlx:      no memory prediction and no num_ctx advice: Ollama's MLX engine ignores num_ctx
+            (measured). Measured memory from data/models.json is shown when we have it.
 
 Usage:
     python3 run_plan.py llama3.2:3b              # Find the largest estimated context
     python3 run_plan.py llama3.2:3b --need 6000  # Plan for 6,000 input and output tokens combined
-    python3 run_plan.py qwen3.5:9b               # MLX model: default 8K window
+    python3 run_plan.py qwen3.5:9b               # MLX model: no num_ctx; measured memory if any
 
 Requirements:
     hw_fit_mac.py, ctx_planner.py, ollama_registry.py and ollama_local.py in the same directory
@@ -33,7 +34,7 @@ from ollama_local import get_model_info
 
 
 GIB = 1024 ** 3
-MLX_DEFAULT_WINDOW = 8192   # MLX: fixed default for now (memory is not predicted)
+MLX_DEFAULT_WINDOW = 8192   # MLX: only a fallback when the native context cannot be read
 
 
 def first_int(value) -> int:
@@ -151,14 +152,19 @@ def run(args):
     if info.runner == "mlx":
         spec = ModelSpec(info.weights_bytes / GIB, 1, 1, 1, info.native_ctx or MLX_DEFAULT_WINDOW)
     else:
-        spec = build_spec(info.meta, info.weights_bytes)
+        # the vision projector (if any) is loaded onto the GPU together with the model
+        spec = build_spec(info.meta, info.weights_bytes + (info.projector_bytes or 0))
     label = "gguf" if info.runner == "llamacpp" else "safetensors"
     calculate(args, spec, info.runner, label, info)
 
 
 def calculate_mlx(args, spec, label, hw, info):
-    """MLX: the window is fixed at the 8K default for now; memory is not predicted."""
-    window = min(MLX_DEFAULT_WINDOW, spec.native_ctx)
+    """MLX: memory is not predicted, and there is no num_ctx to recommend.
+
+    Measured on 2026-12-09 (gemma4:12b, qwen3.5:4b, qwen3.5:9b): Ollama's MLX engine reads the whole
+    input whatever num_ctx is, and its memory does not change with num_ctx. Where we measured a model
+    ourselves, the measurements stored in data/models.json (ctx.mlx_measured) are printed.
+    """
     print(f"Chip: {hw.chip} | Unified memory: {hw.ram_total_gb:.0f} GiB | "
           f"GPU memory budget: {hw.gpu_limit_gb:.1f} GiB")
     print(f"Model: {args.model} | Weights: {spec.weights_gb:.1f} GiB | "
@@ -173,20 +179,31 @@ def calculate_mlx(args, spec, label, hw, info):
                          f"GPU memory budget ({hw.gpu_limit_gb:.1f} GiB)")
     print(f"Weights fit: {spec.weights_gb:.1f} GiB + {args.overhead:g} GiB overhead "
           f"<= {hw.gpu_limit_gb:.1f} GiB budget")
-    print(f"Recommended num_ctx: {window} (MLX default, no prediction yet)")
     if info and info.notes:
         print(f"Architecture notes: {info.notes}")
-    print("MLX KV cache grows with the tokens actually processed; it is not predicted yet.")
-    if needed is not None and needed > window:
-        print(f"Note: the task needs {needed:,} tokens, which is more than the {window:,}-token window.")
-    print("\nHow to apply the setting:")
-    print(f"  1. Interactive session: run `ollama run {args.model}`, then enter:")
-    print(f"       /set parameter num_ctx {window}")
-    print("  2. Modelfile: add the following lines, then run `ollama create`:")
-    print(f"       FROM {args.model}")
-    print(f"       PARAMETER num_ctx {window}")
-    print("  3. API: include this field in the request body:")
-    print(f'       "options": {{"num_ctx": {window}}}')
+    print("No num_ctx to set: Ollama's MLX engine ignores num_ctx (measured). It reads the whole input, and")
+    print("memory grows with the tokens actually in the conversation. The only way to limit memory is to")
+    print("keep the input short. Memory is not predicted for MLX models.")
+    if needed is not None and spec.native_ctx and needed > spec.native_ctx:
+        print(f"Note: the task needs {needed:,} tokens, more than this model supports ({spec.native_ctx:,}).")
+    measured = None
+    try:
+        import catalog
+        entry = catalog.by_ollama(args.model)
+        measured = ((entry or {}).get("ctx") or {}).get("mlx_measured")
+    except (ImportError, OSError, ValueError):
+        measured = None
+    if measured and measured.get("rows"):
+        print(f"\nMeasured memory (not a prediction; {measured.get('device')}, {measured.get('date')}):")
+        print(f"  {'Input tokens':>12}  {'Memory (highest run)':>20}  {'Runs':>4}")
+        for row in sorted(measured["rows"], key=lambda r: r["input_tokens"]):
+            print(f"  {row['input_tokens']:>12,}  {row['max_gb']:>17.2f} GB  {row['runs']:>4}")
+        print("  Memory right after the request, not the peak while the input was read (may be higher).")
+        if measured.get("swap_note"):
+            print(f"  {measured['swap_note']}")
+        print("  Other Macs may give different numbers. Longer inputs were not tested.")
+    else:
+        print("\nNo measurements for this model.")
 
 
 def calculate(args, spec, runner, label, info=None):

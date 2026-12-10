@@ -1,0 +1,5 @@
+label,model,target_tokens,prompt_tokens,seconds,ollama_size_gib,ollama_size_vram_gib,footprint_gib,ollama_processes
+q8_0,qwen3.5:9b,1024,1008,10.1,7.229,7.229,7.402,2
+q8_0,qwen3.5:9b,4096,3928,26.6,7.335,7.335,7.501,2
+q8_0,qwen3.5:9b,8192,7823,50.1,7.467,7.467,7.642,2
+q8_0,qwen3.5:9b,16384,15578,119.0,7.778,7.778,7.946,2

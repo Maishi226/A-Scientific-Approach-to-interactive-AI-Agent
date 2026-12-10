@@ -1,0 +1,11 @@
+model,window,run,memory_gb,gpu_memory_gb,speed_tok_s,load_sec,error
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,2048,1,4.76,4.76,17.6,4.59,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,2048,2,4.76,4.76,17.8,1.07,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,4096,1,4.83,4.83,17.7,1.07,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,4096,2,4.83,4.83,16.6,1.06,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,8192,1,5.1,5.1,15.2,1.07,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,8192,2,5.1,5.1,12.8,1.07,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,16384,1,5.38,5.38,10.2,1.07,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,16384,2,5.38,5.38,7.0,2.11,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,32768,1,5.89,5.89,7.4,1.83,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,32768,2,5.89,5.89,9.7,1.83,

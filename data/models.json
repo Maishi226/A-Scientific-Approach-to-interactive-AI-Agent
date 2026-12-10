@@ -1,6 +1,6 @@
 {
  "version": "2026-12-09",
- "description": "Curated list of models from major publishers that are available in Ollama. Names follow llmfit (HuggingFace names). Fields outside 'ctx' are copied from llmfit 1.1.22; 'ctx' is ours.",
+ "description": "Curated list of models from major publishers that are available in Ollama. Names follow llmfit (HuggingFace names). Fields outside 'ctx' are copied from llmfit 1.1.22, except context_length, which is read from the model file Ollama downloads (same as ctx.native_context); where llmfit's value differed it is kept as llmfit_context_length. 'ctx' is ours.",
  "sources": {
   "llmfit": "llmfit 1.1.22 `llmfit list --json` + `llmfit info <name> --json` (ollama_name, gguf_sources)",
   "manual": "Ollama names added or corrected by hand, checked on ollama.com/library on 2026-12-09",
@@ -15,7 +15,8 @@
    "family": "command",
    "parameter_count": "35.0B",
    "params_b": 34.98,
-   "context_length": 4096,
+   "context_length": 131072,
+   "llmfit_context_length": 4096,
    "license": "cc-by-nc-4.0",
    "use_case": "General purpose text generation",
    "release_date": "2024-03-11",
@@ -58,7 +59,8 @@
    "family": "command",
    "parameter_count": "103.8B",
    "params_b": 103.81,
-   "context_length": 4096,
+   "context_length": 131072,
+   "llmfit_context_length": 4096,
    "license": "cc-by-nc-4.0",
    "use_case": "General purpose text generation",
    "release_date": "2024-08-21",
@@ -101,7 +103,8 @@
    "family": "command",
    "parameter_count": "111.1B",
    "params_b": 111.06,
-   "context_length": 4096,
+   "context_length": 16384,
+   "llmfit_context_length": 4096,
    "license": "cc-by-nc-4.0",
    "use_case": "General purpose text generation",
    "release_date": "2025-03-11",
@@ -538,7 +541,8 @@
    "family": "exaone",
    "parameter_count": "7.8B",
    "params_b": 7.82,
-   "context_length": 65536,
+   "context_length": 32768,
+   "llmfit_context_length": 65536,
    "license": "exaone",
    "use_case": "General purpose text generation",
    "release_date": "2025-03-12",
@@ -706,7 +710,8 @@
    "family": "falcon",
    "parameter_count": "7.2B",
    "params_b": 7.22,
-   "context_length": 4096,
+   "context_length": 2048,
+   "llmfit_context_length": 4096,
    "license": "apache-2.0",
    "use_case": "Instruction following, chat",
    "release_date": "2023-04-25",
@@ -833,7 +838,8 @@
    "family": "falcon",
    "parameter_count": "179.5B",
    "params_b": 179.52,
-   "context_length": 4096,
+   "context_length": 2048,
+   "llmfit_context_length": 4096,
    "license": "unknown",
    "use_case": "Instruction following, chat",
    "release_date": "2023-09-04",
@@ -1002,7 +1008,8 @@
    "family": "gemma",
    "parameter_count": "4.3B",
    "params_b": 4.3,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "gemma",
    "use_case": "Multimodal, vision and text",
    "release_date": "2025-03-12",
@@ -1072,7 +1079,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -1195,7 +1202,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -1323,7 +1330,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -1367,7 +1374,97 @@
       }
      }
     },
-    "mac_build": "mlx"
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": "In some runs macOS swap grew during the request (16 GB is tight for this model), so these figures may be a little low.",
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1024,
+       "runs": 2,
+       "max_gb": 8.58,
+       "max_gib": 7.99,
+       "runs_with_swap_growth": 1
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 1993,
+       "runs": 2,
+       "max_gb": 8.62,
+       "max_gib": 8.02,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3934,
+       "runs": 2,
+       "max_gb": 8.65,
+       "max_gib": 8.06,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7819,
+       "runs": 4,
+       "max_gb": 8.72,
+       "max_gib": 8.12,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 10240,
+       "input_tokens": 9764,
+       "runs": 2,
+       "max_gb": 9.01,
+       "max_gib": 8.39,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 12288,
+       "input_tokens": 11703,
+       "runs": 2,
+       "max_gb": 9.05,
+       "max_gib": 8.43,
+       "runs_with_swap_growth": 1
+      },
+      {
+       "target_tokens": 14336,
+       "input_tokens": 13643,
+       "runs": 2,
+       "max_gb": 9.09,
+       "max_gib": 8.46,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15585,
+       "runs": 4,
+       "max_gb": 9.12,
+       "max_gib": 8.5,
+       "runs_with_swap_growth": 3
+      },
+      {
+       "target_tokens": 20480,
+       "input_tokens": 19468,
+       "runs": 2,
+       "max_gb": 9.51,
+       "max_gib": 8.86,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 24576,
+       "input_tokens": 23351,
+       "runs": 2,
+       "max_gb": 9.57,
+       "max_gib": 8.92,
+       "runs_with_swap_growth": 2
+      }
+     ]
+    }
    },
    "download_gb": 7.7
   },
@@ -1377,7 +1474,8 @@
    "family": "gemma",
    "parameter_count": "12.2B",
    "params_b": 12.19,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "gemma",
    "use_case": "Multimodal, vision and text",
    "release_date": "2025-03-12",
@@ -1447,7 +1545,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -1544,7 +1642,8 @@
    "family": "gemma",
    "parameter_count": "27.4B",
    "params_b": 27.43,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "gemma",
    "use_case": "Multimodal, vision and text",
    "release_date": "2025-03-12",
@@ -1614,7 +1713,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -1798,7 +1897,8 @@
    "family": "granite",
    "parameter_count": "340M",
    "params_b": 0.34,
-   "context_length": 32768,
+   "context_length": 1048576,
+   "llmfit_context_length": 32768,
    "license": "apache-2.0",
    "use_case": "General purpose text generation",
    "release_date": "2025-10-07",
@@ -1880,7 +1980,8 @@
    "family": "granite",
    "parameter_count": "1.5B",
    "params_b": 1.46,
-   "context_length": 131072,
+   "context_length": 1048576,
+   "llmfit_context_length": 131072,
    "license": "apache-2.0",
    "use_case": "General purpose text generation",
    "release_date": "2025-10-28",
@@ -1964,7 +2065,8 @@
    "family": "granite",
    "parameter_count": "3.2B",
    "params_b": 3.19,
-   "context_length": 131072,
+   "context_length": 1048576,
+   "llmfit_context_length": 131072,
    "license": "apache-2.0",
    "use_case": "General purpose text generation",
    "release_date": "2025-09-16",
@@ -2093,7 +2195,8 @@
    "family": "granite",
    "parameter_count": "6.9B",
    "params_b": 6.94,
-   "context_length": 131072,
+   "context_length": 1048576,
+   "llmfit_context_length": 131072,
    "license": "apache-2.0",
    "use_case": "Lightweight, edge deployment",
    "release_date": "2025-10-02",
@@ -2222,7 +2325,8 @@
    "family": "granite",
    "parameter_count": "32.2B",
    "params_b": 32.21,
-   "context_length": 131072,
+   "context_length": 1048576,
+   "llmfit_context_length": 131072,
    "license": "apache-2.0",
    "use_case": "Lightweight, edge deployment",
    "release_date": "2025-09-16",
@@ -2308,7 +2412,8 @@
    "family": "lfm",
    "parameter_count": "23.8B",
    "params_b": 23.84,
-   "context_length": 128000,
+   "context_length": 32768,
+   "llmfit_context_length": 128000,
    "license": "lfm1.0",
    "use_case": "General purpose text generation",
    "release_date": "2026-02-24",
@@ -2350,7 +2455,8 @@
    "family": "llama",
    "parameter_count": "1.5B",
    "params_b": 1.5,
-   "context_length": 262144,
+   "context_length": 131072,
+   "llmfit_context_length": 262144,
    "license": "llama3.2",
    "use_case": "Instruction following, chat",
    "release_date": "2025-12-09",
@@ -2394,7 +2500,8 @@
    "family": "llama",
    "parameter_count": "3.6B",
    "params_b": 3.61,
-   "context_length": 262144,
+   "context_length": 131072,
+   "llmfit_context_length": 262144,
    "license": "llama3.2",
    "use_case": "Instruction following, chat",
    "release_date": "2025-12-09",
@@ -2480,7 +2587,8 @@
    "family": "llama",
    "parameter_count": "8.0B",
    "params_b": 8.03,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "llama3.1",
    "use_case": "Instruction following, chat",
    "release_date": "2026-03-10",
@@ -2565,7 +2673,8 @@
    "family": "llama",
    "parameter_count": "10.7B",
    "params_b": 10.67,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "llama3.2",
    "use_case": "Multimodal, vision and text",
    "release_date": "2024-09-25",
@@ -2605,7 +2714,8 @@
    "family": "llama",
    "parameter_count": "70.6B",
    "params_b": 70.55,
-   "context_length": 1048576,
+   "context_length": 131072,
+   "llmfit_context_length": 1048576,
    "license": "llama3.1",
    "use_case": "Instruction following, chat",
    "release_date": "2026-03-12",
@@ -2733,7 +2843,8 @@
    "family": "llama",
    "parameter_count": "401.6B",
    "params_b": 401.58,
-   "context_length": 4096,
+   "context_length": 1048576,
+   "llmfit_context_length": 4096,
    "license": "llama4",
    "use_case": "Multimodal, vision and text",
    "release_date": "2025-04-01",
@@ -2861,7 +2972,8 @@
    "family": "mistral",
    "parameter_count": "12.2B",
    "params_b": 12.25,
-   "context_length": 131072,
+   "context_length": 1024000,
+   "llmfit_context_length": 131072,
    "license": "apache-2.0",
    "use_case": "Instruction following, chat",
    "release_date": "2024-07-18",
@@ -3121,7 +3233,8 @@
    "family": "mistral",
    "parameter_count": "122.6B",
    "params_b": 122.61,
-   "context_length": 32768,
+   "context_length": 131072,
+   "llmfit_context_length": 32768,
    "license": "mrl",
    "use_case": "Instruction following, chat",
    "release_date": "2024-07-24",
@@ -3457,7 +3570,8 @@
    "family": "phi",
    "parameter_count": "3.8B",
    "params_b": 3.82,
-   "context_length": 4096,
+   "context_length": 131072,
+   "llmfit_context_length": 4096,
    "license": "mit",
    "use_case": "Instruction following, chat",
    "release_date": "2026-07-29",
@@ -3675,7 +3789,8 @@
    "family": "phi",
    "parameter_count": "14B",
    "params_b": 14.0,
-   "context_length": 4096,
+   "context_length": 131072,
+   "llmfit_context_length": 4096,
    "license": null,
    "use_case": "Balanced performance and size",
    "release_date": null,
@@ -3959,7 +4074,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -4255,7 +4370,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -4507,7 +4622,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -4551,7 +4666,97 @@
       }
      }
     },
-    "mac_build": "mlx"
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": null,
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1031,
+       "runs": 2,
+       "max_gb": 4.27,
+       "max_gib": 3.98,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 2004,
+       "runs": 2,
+       "max_gb": 4.3,
+       "max_gib": 4.01,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3972,
+       "runs": 2,
+       "max_gb": 4.38,
+       "max_gib": 4.08,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7909,
+       "runs": 4,
+       "max_gb": 4.5,
+       "max_gib": 4.19,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 10240,
+       "input_tokens": 9851,
+       "runs": 2,
+       "max_gb": 4.62,
+       "max_gib": 4.3,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 12288,
+       "input_tokens": 11794,
+       "runs": 2,
+       "max_gb": 4.69,
+       "max_gib": 4.36,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 14336,
+       "input_tokens": 13766,
+       "runs": 2,
+       "max_gb": 4.74,
+       "max_gib": 4.42,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15748,
+       "runs": 4,
+       "max_gb": 4.81,
+       "max_gib": 4.48,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 20480,
+       "input_tokens": 19726,
+       "runs": 2,
+       "max_gb": 5.0,
+       "max_gib": 4.66,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 24576,
+       "input_tokens": 23549,
+       "runs": 2,
+       "max_gb": 5.11,
+       "max_gib": 4.76,
+       "runs_with_swap_growth": 0
+      }
+     ]
+    }
    },
    "download_gb": 4.0
   },
@@ -4812,7 +5017,7 @@
     ],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "llamacpp",
@@ -4856,7 +5061,57 @@
       }
      }
     },
-    "mac_build": "mlx"
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": null,
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1043,
+       "runs": 2,
+       "max_gb": 7.96,
+       "max_gib": 7.42,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 2018,
+       "runs": 2,
+       "max_gb": 7.98,
+       "max_gib": 7.44,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3996,
+       "runs": 2,
+       "max_gb": 8.06,
+       "max_gib": 7.5,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7918,
+       "runs": 2,
+       "max_gb": 8.2,
+       "max_gib": 7.64,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15816,
+       "runs": 2,
+       "max_gb": 8.49,
+       "max_gib": 7.91,
+       "runs_with_swap_growth": 0
+      }
+     ]
+    }
    },
    "download_gb": 7.6
   },
@@ -5022,7 +5277,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "mlx",
@@ -5103,7 +5358,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "mlx",
@@ -5529,7 +5784,7 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on Maishi's Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation; measured growth was about 1.5x the formula for qwen3.5:9b.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
      "mlx",
@@ -5756,7 +6011,8 @@
    "family": "qwen",
    "parameter_count": "235.1B",
    "params_b": 235.09,
-   "context_length": 40960,
+   "context_length": 262144,
+   "llmfit_context_length": 40960,
    "license": "apache-2.0",
    "use_case": "General purpose text generation",
    "release_date": "2025-04-27",

@@ -2,7 +2,7 @@
 functions over HTTP, so everything can be tested without a server.
 
 Everything is reused from the existing ctx_tool modules:
-  hw_fit_mac.py      chip, memory, GPU memory limit (68% / 75% or iogpu.wired_limit_mb)
+  hw_fit_mac.py      chip, memory, GPU memory limit (read from macOS / Metal, as Ollama does)
   ollama_local.py    model details from the files Ollama downloaded (registry as fallback)
   ctx_planner.py     per-layer KV cache formula (full / sliding-window / fixed-state layers)
   bench_ctx.py       the speed test (requests, calibration, GPU share)
@@ -64,9 +64,7 @@ def _hardware():
 
 
 def _gpu_source(hw) -> str:
-    if hw.gpu_limit_is_custom:
-        return "your iogpu.wired_limit_mb setting"
-    return f"{68 if hw.ram_total_gb <= 36 else 75}% of {hw.ram_total_gb:.0f} GB unified memory"
+    return hw.gpu_limit_source or "read from macOS"
 
 
 def system_info() -> dict:
@@ -117,8 +115,8 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
     """Models from our curated list that fit this Mac's GPU, ranked by llmfit or whichllm.
 
     Fit is decided by our own algorithm: exact download size (weights, from the Ollama registry)
-    + runtime overhead + our KV estimate must stay within 68% / 75% of memory (or the
-    iogpu.wired_limit_mb setting), for at least MIN_USEFUL_CTX tokens with the default f16 cache.
+    + runtime overhead + our KV estimate must stay within the GPU memory limit read from macOS
+    (Metal, the value Ollama uses), for at least MIN_USEFUL_CTX tokens with the default f16 cache.
     The ranker only supplies the order (its score); models it did not score come last, by size.
     """
     if ranker not in RANKERS:
@@ -137,11 +135,13 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
         weights_gb = c.get("weights_gib")
         if layout is None or weights_gb is None:
             continue
+        # The vision projector is loaded onto the GPU together with the model, so it counts too.
+        weights_gb = weights_gb + (c.get("projector_gib") or 0.0)
         native = c.get("native_context") or layout.native or None
         runner = c.get("runner") or "llamacpp"
         if runner == "mlx":
-            # MLX memory cannot be predicted yet (measured 1.3-1.5x our formula), so no context is
-            # predicted: the model is listed when the model itself (exact size) + overhead fits.
+            # MLX memory is not predicted (it grew faster than the formula above ~8K tokens), so no
+            # context is predicted: the model is listed when the model itself (exact size) + overhead fits.
             if hw.gpu_limit_gb - weights_gb - overhead <= 0:
                 too_big += 1
                 continue
@@ -160,6 +160,8 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
             "based_on": c.get("based_on"),
             "download_gb": m.get("download_gb"), "native_ctx": native, "max_ctx": max_ctx,
             "max_ctx_is_low_estimate": max_ctx is not None and "overestimates" in (layout.note or ""),
+            # MLX: no prediction, only what we measured ourselves (longest input tested), if any
+            "mlx_measured_top": _measured_top(c) if runner == "mlx" else None,
             "use_case": r.get("use_case") or m.get("use_case"),
             "score": r.get("score"),
             "downloaded": catalog.normalize(m["ollama_name"]) in downloaded,
@@ -235,7 +237,11 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
     weights_gb = info.weights_bytes / GB
     if info.runner == "mlx":
         return _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need)
-    kv_budget = (hw.gpu_limit_gb - weights_gb - overhead) * HEADROOM * GB
+    # The vision projector is loaded onto the GPU together with the model, so it is counted as
+    # part of the model in every memory figure below.
+    projector_gb = (info.projector_bytes or 0) / GB
+    model_gb = weights_gb + projector_gb
+    kv_budget = (hw.gpu_limit_gb - model_gb - overhead) * HEADROOM * GB
     # Ollama's KV cache types (q8_0 / q4_0) apply to the llama.cpp engine only. For MLX models we
     # show f16 alone: measured on 2026-12-09, OLLAMA_KV_CACHE_TYPE=q8_0 / q4_0 left the memory of
     # qwen3.5:9b (MLX) unchanged (7.778 GiB at 16K input with f16, q8_0 and q4_0).
@@ -248,7 +254,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         cells = {}
         for k in kv_names:
             kv_gb = kv_bytes(layout, tokens, bpe[k]) / GB
-            cells[k] = {"kv_gb": round(kv_gb, 2), "total_gb": round(weights_gb + overhead + kv_gb, 2),
+            cells[k] = {"kv_gb": round(kv_gb, 2), "total_gb": round(model_gb + overhead + kv_gb, 2),
                         "fits": kv_budget > 0 and tokens <= capacity[k]}
         table.append({"tokens": tokens, "label": fmt_k(tokens),
                       "beyond_native": bool(layout.native and tokens > layout.native), "cells": cells})
@@ -268,8 +274,9 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
         notes.append("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when "
                      "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
                      "answer quality on long inputs.")
-    if info.projector_bytes:
-        notes.append(f"The vision part of this model ({info.projector_bytes / GB:.1f} GB) is not included.")
+    if projector_gb:
+        notes.append(f"The vision part of this model ({projector_gb:.2f} GB) is included in the model size: "
+                     "Ollama loads it onto the GPU together with the model.")
 
     recommendation = None
     if need is not None:
@@ -301,7 +308,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
                                "would not fit.")
                 recommendation = {
                     "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": kv,
-                    "kv_gb": round(kv_gb, 2), "total_gb": round(weights_gb + overhead + kv_gb, 2),
+                    "kv_gb": round(kv_gb, 2), "total_gb": round(model_gb + overhead + kv_gb, 2),
                     "message": message,
                     "steps": _apply_steps(model, num_ctx, kv, info.runner),
                 }
@@ -310,7 +317,7 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
     return _clean({
         "model": model, "source": source, "runner": info.runner,
         "llmfit_name": entry["name"] if entry else None,
-        "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
+        "weights_gb": round(weights_gb, 2), "projector_gb": round(projector_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
         "memory_predicted": True,
         "layout": {"lines": describe_layout(layout, bpe["f16"], "16-bit" if info.runner == "mlx" else "f16"),
@@ -326,13 +333,25 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
 
 MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) "
                      "it followed the formula up to about 8K tokens of input, but between 8K and 16K it grew 1.2 to "
-                     "3.6 times faster than the formula, for reasons we have not pinned down, so we show no memory "
-                     "figures rather than wrong ones. Run the speed test below to see the real memory use.")
+                     "3.6 times faster than the formula (the 3.6 is gemma4:12b; some of its runs had swap activity, "
+                     "although repeats with and without it gave the same memory), for reasons we have not pinned down, so we show no predicted "
+                     "figures rather than wrong ones. Where we measured a model ourselves, the measurements are shown "
+                     "below. Run the speed test below to see the real memory use on your Mac.")
 
 
 MLX_NUM_CTX = ("Ollama's MLX engine ignores num_ctx (measured): sent a ~4,000-token input with num_ctx 2048, "
                "gemma4:12b, qwen3.5:4b and qwen3.5:9b read the whole input (3,844 to 3,898 tokens). num_ctx neither "
                "cuts the input nor changes the memory, so the only way to limit memory is to keep the input short.")
+
+
+def _measured_top(ctx: dict) -> Optional[dict]:
+    """The longest input we measured for an MLX model (from models.json ctx.mlx_measured), or None."""
+    rows = ((ctx or {}).get("mlx_measured") or {}).get("rows") or []
+    if not rows:
+        return None
+    top = max(rows, key=lambda r: r["input_tokens"])
+    return {"input_tokens": top["input_tokens"], "max_gb": top["max_gb"],
+            "device": ctx["mlx_measured"].get("device")}
 
 
 def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> dict:
@@ -363,6 +382,7 @@ def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> di
         "weights_gb": round(weights_gb, 2), "overhead_gb": overhead,
         "native_ctx": layout.native,
         "memory_predicted": False,
+        "mlx_measured": ((entry or {}).get("ctx") or {}).get("mlx_measured"),
         "layout": {"lines": [], "full_layers": layout.n_full, "window_layers": layout.n_swa,
                    "fixed_layers": layout.n_fixed, "window": layout.window, "kib_per_token": {}},
         "gpu": {"limit_gb": round(hw.gpu_limit_gb, 1), "source": _gpu_source(hw), "kv_budget_gb": None},
@@ -412,8 +432,10 @@ def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
     """Advice for a user who said how long they accept to wait for the first token.
 
     Uses only the measured rows: inside the tested range it interpolates linearly between the
-    two lengths around the limit; below the shortest length it scales that row down (a rough,
-    labelled estimate); above the longest it does not extrapolate.
+    two lengths around the limit; below the shortest length it extends the line through the two
+    shortest lengths (waiting time = fixed part + time per token), because simply scaling the
+    shortest row down ignores the fixed part and overestimates the input that fits; the smaller of
+    the two is used, and it is labelled as a rough estimate. Above the longest it does not extrapolate.
     """
     if not budget or budget <= 0:
         return None
@@ -429,15 +451,32 @@ def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
                      f"took {s:.1f}s. Test longer lengths to see how far you can go.")
     elif over == 0:
         t, s, label = pts[0]
-        kind, max_input = "below", int(t * budget / s)
-        lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s. To wait at most {budget:g}s, "
-                     f"keep the input under roughly {max_input:,} tokens (a rough estimate, below the tested range).")
+        estimate = t * budget / s                    # proportional: ignores the fixed part, so too high
+        if len(pts) >= 2 and pts[1][0] > t and pts[1][1] > s:
+            per_token = (pts[1][1] - s) / (pts[1][0] - t)
+            fixed = s - per_token * t                # waiting time that does not depend on the input
+            estimate = min(estimate, (budget - fixed) / per_token)
+        kind, max_input = "below", int(max(0, estimate))
+        if max_input < 256:
+            kind = "none"
+            lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s, and the results suggest that "
+                         f"even a very short input may take longer than {budget:g}s with this model. "
+                         "Try a smaller model, or accept a longer wait.")
+        else:
+            lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s. To wait at most {budget:g}s, "
+                         f"keep the input under roughly {max_input // 256 * 256:,} tokens (a rough estimate, "
+                         "below the tested range).")
     else:
         (t0, s0, l0), (t1, s1, l1) = pts[over - 1], pts[over]
         max_input = int(t0 + (budget - s0) * (t1 - t0) / (s1 - s0)) if s1 > s0 else t0
         kind = "between"
         lines.append(f"Inputs up to about {max(256, max_input // 256 * 256):,} tokens should start answering within "
                      f"{budget:g}s (estimated between the {l0} result, {s0:.1f}s, and the {l1} result, {s1:.1f}s).")
+    if kind == "none":              # no input length fits the limit: suggest no setting
+        return _clean({"budget": budget, "kind": kind, "max_input": 0, "num_ctx": None, "capped": False,
+                       "mlx": mlx, "none": True,
+                       "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
+                       "lines": lines})
     max_input = max(256, max_input // 256 * 256)
     if mlx:                         # Ollama's MLX engine ignores num_ctx: only the input length matters
         lines.append("Ollama's MLX engine ignores num_ctx, so there is no num_ctx to set: keep the input "

@@ -1,0 +1,2470 @@
+{
+ "command-a": {
+  "runner": "llamacpp",
+  "weights_gb": 62.52,
+  "projector_gb": 0.0,
+  "native_context": 16384,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 16384,
+   "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "deepseek-coder-v2:16b": {
+  "runner": "llamacpp",
+  "weights_gb": 8.29,
+  "projector_gb": 0.0,
+  "native_context": 163840,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 138240,
+   "swa": 0,
+   "window": 0,
+   "n_full": 27,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 163840,
+   "note": ""
+  }
+ },
+ "command-r": {
+  "runner": "llamacpp",
+  "weights_gb": 17.43,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "command-r-plus": {
+  "runner": "llamacpp",
+  "weights_gb": 55.15,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:14b": {
+  "runner": "llamacpp",
+  "weights_gb": 8.37,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:1.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.04,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:32b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.49,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:671b": {
+  "runner": "llamacpp",
+  "weights_gb": 376.65,
+  "projector_gb": 0.0,
+  "native_context": 163840,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 2498560,
+   "swa": 0,
+   "window": 0,
+   "n_full": 61,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 163840,
+   "note": ""
+  }
+ },
+ "deepseek-r1:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.36,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 28672,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:70b": {
+  "runner": "llamacpp",
+  "weights_gb": 39.6,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-r1:8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.87,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 73728,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "deepseek-v3": {
+  "runner": "llamacpp",
+  "weights_gb": 376.65,
+  "projector_gb": 0.0,
+  "native_context": 163840,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 2498560,
+   "swa": 0,
+   "window": 0,
+   "n_full": 61,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 163840,
+   "note": ""
+  }
+ },
+ "devstral": {
+  "runner": "llamacpp",
+  "weights_gb": 13.35,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "devstral-small-2:24b": {
+  "runner": "llamacpp",
+  "weights_gb": 14.14,
+  "projector_gb": 0.0,
+  "native_context": 393216,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 393216,
+   "note": ""
+  }
+ },
+ "exaone-deep:7.8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.44,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "exaone-deep:32b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.02,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "falcon3:1b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.66,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 36864,
+   "swa": 0,
+   "window": 0,
+   "n_full": 18,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": ""
+  }
+ },
+ "falcon3:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.26,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 57344,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "falcon3:3b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.87,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 45056,
+   "swa": 0,
+   "window": 0,
+   "n_full": 22,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "falcon:180b": {
+  "runner": "llamacpp",
+  "weights_gb": 94.51,
+  "projector_gb": 0.0,
+  "native_context": 2048,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 2048,
+   "note": ""
+  }
+ },
+ "falcon:40b": {
+  "runner": "llamacpp",
+  "weights_gb": 22.17,
+  "projector_gb": 0.0,
+  "native_context": 2048,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 61440,
+   "swa": 0,
+   "window": 0,
+   "n_full": 60,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 2048,
+   "note": ""
+  }
+ },
+ "falcon:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.92,
+  "projector_gb": 0.0,
+  "native_context": 2048,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 4096,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 2048,
+   "note": ""
+  }
+ },
+ "gemma2:27b": {
+  "runner": "llamacpp",
+  "weights_gb": 14.56,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 188416,
+   "swa": 0,
+   "window": 0,
+   "n_full": 46,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma2:2b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.52,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 53248,
+   "swa": 0,
+   "window": 0,
+   "n_full": 26,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma2:9b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.07,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 172032,
+   "swa": 0,
+   "window": 0,
+   "n_full": 42,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3:12b": {
+  "runner": "llamacpp",
+  "weights_gb": 6.81,
+  "projector_gb": 0.8,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 196608,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3:1b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.75,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 13312,
+   "swa": 0,
+   "window": 0,
+   "n_full": 26,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": "The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3:270m": {
+  "runner": "llamacpp",
+  "weights_gb": 0.27,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 9216,
+   "swa": 0,
+   "window": 0,
+   "n_full": 18,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": "The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3:27b": {
+  "runner": "llamacpp",
+  "weights_gb": 15.42,
+  "projector_gb": 0.8,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 253952,
+   "swa": 0,
+   "window": 0,
+   "n_full": 62,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3:4b": {
+  "runner": "llamacpp",
+  "weights_gb": 2.33,
+  "projector_gb": 0.79,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 69632,
+   "swa": 0,
+   "window": 0,
+   "n_full": 34,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "gemma3n:e2b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.3,
+  "projector_gb": 1.99,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 24576,
+   "window": 512,
+   "n_full": 6,
+   "n_swa": 24,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "gemma4:26b": {
+  "runner": "llamacpp",
+  "weights_gb": 15.9,
+  "projector_gb": 1.11,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 10240,
+   "swa": 204800,
+   "window": 1024,
+   "n_full": 5,
+   "n_swa": 25,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "gemma4:12b": {
+  "runner": "llamacpp",
+  "weights_gb": 6.87,
+  "projector_gb": 0.16,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 8192,
+   "swa": 327680,
+   "window": 1024,
+   "n_full": 8,
+   "n_swa": 40,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "gemma4:e2b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.26,
+  "projector_gb": 0.92,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 7168,
+   "swa": 28672,
+   "window": 512,
+   "n_full": 7,
+   "n_swa": 28,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "gemma4:31b": {
+  "runner": "llamacpp",
+  "weights_gb": 17.39,
+  "projector_gb": 1.12,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 40960,
+   "swa": 819200,
+   "window": 1024,
+   "n_full": 10,
+   "n_swa": 50,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "gemma4:e4b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.12,
+  "projector_gb": 0.92,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 71680,
+   "window": 512,
+   "n_full": 7,
+   "n_swa": 35,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "glm4:9b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.08,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 20480,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "gpt-oss:20b": {
+  "runner": "llamacpp",
+  "weights_gb": 12.85,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 24576,
+   "swa": 0,
+   "window": 0,
+   "n_full": 24,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "granite4.2:30b": {
+  "runner": "llamacpp",
+  "weights_gb": 16.5,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "gpt-oss:120b": {
+  "runner": "llamacpp",
+  "weights_gb": 60.88,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 36864,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "granite4.2:3b": {
+  "runner": "llamacpp",
+  "weights_gb": 2.09,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 40960,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "granite4:1b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.04,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 40960,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "granite4.2:8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.98,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "granite4:350m": {
+  "runner": "llamacpp",
+  "weights_gb": 0.66,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "granite4:1b-h": {
+  "runner": "llamacpp",
+  "weights_gb": 1.45,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 4096,
+   "swa": 0,
+   "window": 0,
+   "n_full": 4,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "granite4:micro": {
+  "runner": "llamacpp",
+  "weights_gb": 1.96,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 40960,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "granite4:350m-h": {
+  "runner": "llamacpp",
+  "weights_gb": 0.34,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 2048,
+   "swa": 0,
+   "window": 0,
+   "n_full": 4,
+   "n_swa": 0,
+   "n_fixed": 28,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "granite4:small-h": {
+  "runner": "llamacpp",
+  "weights_gb": 18.14,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 8192,
+   "swa": 0,
+   "window": 0,
+   "n_full": 4,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "lfm2.5:1.2b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2.5/manifests/1.2b"
+ },
+ "granite4:micro-h": {
+  "runner": "llamacpp",
+  "weights_gb": 1.81,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 4096,
+   "swa": 0,
+   "window": 0,
+   "n_full": 4,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "lfm2:1.2b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2/manifests/1.2b"
+ },
+ "lfm2:2.6b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2/manifests/2.6b"
+ },
+ "granite4:tiny-h": {
+  "runner": "llamacpp",
+  "weights_gb": 3.94,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 4096,
+   "swa": 0,
+   "window": 0,
+   "n_full": 4,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "lfm2:700m": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2/manifests/700m"
+ },
+ "lfm2:350m": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2/manifests/350m"
+ },
+ "lfm2:8b-a1b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/lfm2/manifests/8b-a1b"
+ },
+ "lfm2.5-thinking:1.2b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.68,
+  "projector_gb": 0.0,
+  "native_context": 128000,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 6,
+   "n_swa": 0,
+   "n_fixed": 10,
+   "native": 128000,
+   "note": ""
+  }
+ },
+ "lfm2:24b": {
+  "runner": "llamacpp",
+  "weights_gb": 13.43,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 10240,
+   "swa": 0,
+   "window": 0,
+   "n_full": 10,
+   "n_swa": 0,
+   "n_fixed": 30,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "llama2:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.56,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 262144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "llama3.1:405b": {
+  "runner": "llamacpp",
+  "weights_gb": 226.38,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 258048,
+   "swa": 0,
+   "window": 0,
+   "n_full": 126,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3.1:8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.58,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3.1:70b": {
+  "runner": "llamacpp",
+  "weights_gb": 39.6,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3.2-vision:11b": {
+  "runner": "llamacpp",
+  "weights_gb": 7.28,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3.2:1b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.23,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 16384,
+   "swa": 0,
+   "window": 0,
+   "n_full": 16,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3.2:3b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.88,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 57344,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama3:8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.34,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": ""
+  }
+ },
+ "llama4:maverick": {
+  "runner": "llamacpp",
+  "weights_gb": 228.03,
+  "projector_gb": 0.0,
+  "native_context": 1048576,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 1048576,
+   "note": ""
+  }
+ },
+ "llama3.3:70b": {
+  "runner": "llamacpp",
+  "weights_gb": 39.6,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "llama4:scout": {
+  "runner": "llamacpp",
+  "weights_gb": 62.81,
+  "projector_gb": 0.0,
+  "native_context": 10485760,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 10485760,
+   "note": ""
+  }
+ },
+ "mistral-large": {
+  "runner": "llamacpp",
+  "weights_gb": 68.19,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 180224,
+   "swa": 0,
+   "window": 0,
+   "n_full": 88,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "mistral-nemo": {
+  "runner": "llamacpp",
+  "weights_gb": 6.59,
+  "projector_gb": 0.0,
+  "native_context": 1024000,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 1024000,
+   "note": ""
+  }
+ },
+ "mistral-small3.1": {
+  "runner": "llamacpp",
+  "weights_gb": 14.42,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "mistral-medium-3.5:128b": {
+  "runner": "llamacpp",
+  "weights_gb": 74.73,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 180224,
+   "swa": 0,
+   "window": 0,
+   "n_full": 88,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "mistral-small:24b": {
+  "runner": "llamacpp",
+  "weights_gb": 13.35,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "nemotron:49b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/nemotron/manifests/49b"
+ },
+ "mistral:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.07,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "mixtral:8x22b": {
+  "runner": "llamacpp",
+  "weights_gb": 74.06,
+  "projector_gb": 0.0,
+  "native_context": 65536,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 114688,
+   "swa": 0,
+   "window": 0,
+   "n_full": 56,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 65536,
+   "note": ""
+  }
+ },
+ "olmo2:32b": {
+  "error": "HTTP 404 from https://registry.ollama.ai/v2/library/olmo2/manifests/32b"
+ },
+ "mixtral:8x7b": {
+  "runner": "llamacpp",
+  "weights_gb": 24.63,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "olmo2:13b": {
+  "runner": "llamacpp",
+  "weights_gb": 7.78,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 409600,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "nemotron:70b": {
+  "runner": "llamacpp",
+  "weights_gb": 39.6,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": ""
+  }
+ },
+ "olmo2:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.16,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 262144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "orca2:13b": {
+  "runner": "llamacpp",
+  "weights_gb": 6.86,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 409600,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "phi": {
+  "runner": "llamacpp",
+  "weights_gb": 1.49,
+  "projector_gb": 0.0,
+  "native_context": 2048,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 2048,
+   "note": ""
+  }
+ },
+ "phi3": {
+  "runner": "llamacpp",
+  "weights_gb": 2.03,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 196608,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "orca2:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.56,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 262144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "phi3.5": {
+  "runner": "llamacpp",
+  "weights_gb": 2.03,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 196608,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "phi3:14b": {
+  "runner": "llamacpp",
+  "weights_gb": 7.35,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 102400,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "phi4": {
+  "runner": "llamacpp",
+  "weights_gb": 8.43,
+  "projector_gb": 0.0,
+  "native_context": 16384,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 102400,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 16384,
+   "note": "The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "phi4-mini": {
+  "runner": "llamacpp",
+  "weights_gb": 2.32,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "phi4-reasoning": {
+  "runner": "llamacpp",
+  "weights_gb": 10.35,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 102400,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "phi4-mini-reasoning": {
+  "runner": "llamacpp",
+  "weights_gb": 2.94,
+  "projector_gb": 0.0,
+  "native_context": 131072,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 65536,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 131072,
+   "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+  }
+ },
+ "qwen2.5-coder:0.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.37,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 24,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5-coder:1.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.92,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5-coder:14b": {
+  "runner": "llamacpp",
+  "weights_gb": 8.37,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5-coder:32b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.49,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5-coder:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.36,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 28672,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:0.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.37,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 24,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:14b": {
+  "runner": "llamacpp",
+  "weights_gb": 8.37,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:1.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.92,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:32b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.49,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:3b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.8,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 18432,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.36,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 28672,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5vl:3b": {
+  "runner": "llamacpp",
+  "weights_gb": 2.98,
+  "projector_gb": 0.0,
+  "native_context": 128000,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 18432,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 128000,
+   "note": ""
+  }
+ },
+ "qwen2.5vl:72b": {
+  "runner": "llamacpp",
+  "weights_gb": 45.36,
+  "projector_gb": 0.0,
+  "native_context": 128000,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 128000,
+   "note": ""
+  }
+ },
+ "qwen2.5:72b": {
+  "runner": "llamacpp",
+  "weights_gb": 44.16,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 163840,
+   "swa": 0,
+   "window": 0,
+   "n_full": 80,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen2.5vl:7b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.56,
+  "projector_gb": 0.0,
+  "native_context": 128000,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 28672,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 128000,
+   "note": ""
+  }
+ },
+ "qwen2:1.5b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.87,
+  "projector_gb": 0.0,
+  "native_context": 32768,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 14336,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 32768,
+   "note": ""
+  }
+ },
+ "qwen3-coder": {
+  "runner": "llamacpp",
+  "weights_gb": 17.28,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 49152,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-vl:2b-instruct": {
+  "runner": "llamacpp",
+  "weights_gb": 1.03,
+  "projector_gb": 0.77,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 57344,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-vl:30b-a3b-instruct": {
+  "runner": "llamacpp",
+  "weights_gb": 17.28,
+  "projector_gb": 1.01,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 49152,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-coder-next": {
+  "runner": "llamacpp",
+  "weights_gb": 48.19,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 12288,
+   "swa": 0,
+   "window": 0,
+   "n_full": 12,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-vl:32b-instruct": {
+  "runner": "llamacpp",
+  "weights_gb": 19.47,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-vl:4b-instruct": {
+  "runner": "llamacpp",
+  "weights_gb": 2.33,
+  "projector_gb": 0.78,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 73728,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3-vl:8b-instruct": {
+  "runner": "llamacpp",
+  "weights_gb": 4.68,
+  "projector_gb": 1.08,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 73728,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:0.8b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.76,
+  "projector_gb": 0.19,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 6,
+   "n_swa": 0,
+   "n_fixed": 18,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:27b": {
+  "runner": "llamacpp",
+  "weights_gb": 15.41,
+  "projector_gb": 0.87,
+  "native_context": 262144,
+  "variants": [
+   "mlx",
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 32768,
+   "swa": 0,
+   "window": 0,
+   "n_full": 16,
+   "n_swa": 0,
+   "n_fixed": 48,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:122b": {
+  "runner": "llamacpp",
+  "weights_gb": 75.78,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 12288,
+   "swa": 0,
+   "window": 0,
+   "n_full": 12,
+   "n_swa": 0,
+   "n_fixed": 36,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:2b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.87,
+  "projector_gb": 0.63,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 6144,
+   "swa": 0,
+   "window": 0,
+   "n_full": 6,
+   "n_swa": 0,
+   "n_fixed": 18,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:35b": {
+  "runner": "llamacpp",
+  "weights_gb": 19.71,
+  "projector_gb": 0.84,
+  "native_context": 262144,
+  "variants": [
+   "mlx",
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 10240,
+   "swa": 0,
+   "window": 0,
+   "n_full": 10,
+   "n_swa": 0,
+   "n_fixed": 30,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:4b": {
+  "runner": "llamacpp",
+  "weights_gb": 2.47,
+  "projector_gb": 0.63,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 16384,
+   "swa": 0,
+   "window": 0,
+   "n_full": 8,
+   "n_swa": 0,
+   "n_fixed": 24,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.5:9b": {
+  "runner": "llamacpp",
+  "weights_gb": 5.24,
+  "projector_gb": 0.86,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp",
+   "mlx"
+  ],
+  "kv_layout": {
+   "full": 16384,
+   "swa": 0,
+   "window": 0,
+   "n_full": 8,
+   "n_swa": 0,
+   "n_fixed": 24,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3.8:27b": {
+  "runner": "llamacpp",
+  "weights_gb": 15.66,
+  "projector_gb": 0.87,
+  "native_context": 262144,
+  "variants": [
+   "mlx",
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 32768,
+   "swa": 0,
+   "window": 0,
+   "n_full": 16,
+   "n_swa": 0,
+   "n_fixed": 49,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3:0.6b": {
+  "runner": "llamacpp",
+  "weights_gb": 0.49,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 57344,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "qwen3:1.7b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.27,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 57344,
+   "swa": 0,
+   "window": 0,
+   "n_full": 28,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "qwen3:14b": {
+  "runner": "llamacpp",
+  "weights_gb": 8.64,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 81920,
+   "swa": 0,
+   "window": 0,
+   "n_full": 40,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "qwen3:30b-a3b": {
+  "runner": "llamacpp",
+  "weights_gb": 17.28,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 49152,
+   "swa": 0,
+   "window": 0,
+   "n_full": 48,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3:4b": {
+  "runner": "llamacpp",
+  "weights_gb": 2.33,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 73728,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3:235b": {
+  "runner": "llamacpp",
+  "weights_gb": 132.39,
+  "projector_gb": 0.0,
+  "native_context": 262144,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 96256,
+   "swa": 0,
+   "window": 0,
+   "n_full": 94,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 262144,
+   "note": ""
+  }
+ },
+ "qwen3:32b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.81,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "qwen3:8b": {
+  "runner": "llamacpp",
+  "weights_gb": 4.87,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 73728,
+   "swa": 0,
+   "window": 0,
+   "n_full": 36,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "qwq": {
+  "runner": "llamacpp",
+  "weights_gb": 18.49,
+  "projector_gb": 0.0,
+  "native_context": 40960,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 131072,
+   "swa": 0,
+   "window": 0,
+   "n_full": 64,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 40960,
+   "note": ""
+  }
+ },
+ "smollm2:135m": {
+  "runner": "llamacpp",
+  "weights_gb": 0.25,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 11520,
+   "swa": 0,
+   "window": 0,
+   "n_full": 30,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": ""
+  }
+ },
+ "yi:34b": {
+  "runner": "llamacpp",
+  "weights_gb": 18.13,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 122880,
+   "swa": 0,
+   "window": 0,
+   "n_full": 60,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ },
+ "smollm2:1.7b": {
+  "runner": "llamacpp",
+  "weights_gb": 1.7,
+  "projector_gb": 0.0,
+  "native_context": 8192,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 98304,
+   "swa": 0,
+   "window": 0,
+   "n_full": 24,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 8192,
+   "note": ""
+  }
+ },
+ "yi:6b": {
+  "runner": "llamacpp",
+  "weights_gb": 3.24,
+  "projector_gb": 0.0,
+  "native_context": 4096,
+  "variants": [
+   "llamacpp"
+  ],
+  "kv_layout": {
+   "full": 32768,
+   "swa": 0,
+   "window": 0,
+   "n_full": 32,
+   "n_swa": 0,
+   "n_fixed": 0,
+   "native": 4096,
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "label": "ollama-gguf",
+  "runner": "ollama",
+  "model": "hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M",
+  "time": "2026-12-03T23:29:08.474539",
+  "api_ps": {
+    "models": [
+      {
+        "name": "hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M",
+        "model": "hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M",
+        "size": 696401263,
+        "digest": "89e70d6532d46faa1c63418a283eff7355d393909b4d16986a6820de439d3081",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "11.9B",
+          "quantization_level": "unknown"
+        },
+        "expires_at": "2026-12-03T23:34:08.080246+13:00",
+        "size_vram": 696401263,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "api_show_parameters": "stop                           \"<bos>\"\nstop                           \"<|turn>\"\nstop                           \"<turn|>\"\nstop                           \"<|turn>user\"",
+  "api_show_context_keys": {
+    "gemma4.context_length": 262144
+  },
+  "default_n_ctx": 4096
+}

@@ -1,0 +1,79 @@
+time,label,runner,model,default_n_ctx,test,qid,rep,correct,prompt_tokens,est_tokens,prompt_vs_est,gen_tokens,load_s,prompt_s,prompt_tok_s,gen_tok_s,ttft_s,wall_s,peak_sys_mem_gb,baseline_sys_mem_gb,runner_mem_gb,answer,error
+2026-12-03T23:15:04,ollama-mlx,ollama,gemma4:12b,4096,A,A1,1,1,33,,,463,5.53,0.32,104.3,24.7,5.85,24.64,14.39,9.26,7.3,391,
+2026-12-03T23:15:29,ollama-mlx,ollama,gemma4:12b,4096,A,A1,2,1,33,,,88,0.01,0.0,1121838.5,24.6,0.01,3.7,12.61,9.26,7.3,391,
+2026-12-03T23:15:34,ollama-mlx,ollama,gemma4:12b,4096,A,A2,1,1,29,,,75,0.0,0.18,158.8,26.2,0.18,3.07,12.27,9.26,7.3,Canberra,
+2026-12-03T23:15:37,ollama-mlx,ollama,gemma4:12b,4096,A,A2,2,1,29,,,94,0.0,0.0,563106.8,26.9,0.0,3.5,12.41,9.26,7.3,Canberra,
+2026-12-03T23:15:41,ollama-mlx,ollama,gemma4:12b,4096,A,A3,1,1,31,,,62,0.0,0.3,102.4,27.0,0.3,2.62,12.42,9.26,7.3,366,
+2026-12-03T23:15:44,ollama-mlx,ollama,gemma4:12b,4096,A,A3,2,1,31,,,64,0.0,0.0,562787.1,25.7,0.0,2.5,12.41,9.26,7.3,366,
+2026-12-03T23:15:46,ollama-mlx,ollama,gemma4:12b,4096,A,A4,1,1,30,,,49,0.0,0.16,182.4,18.4,0.17,2.84,12.41,9.26,7.3,Na,
+2026-12-03T23:15:49,ollama-mlx,ollama,gemma4:12b,4096,A,A4,2,1,30,,,32,0.0,0.0,528634.4,18.2,0.0,1.76,12.41,9.26,7.3,Na,
+2026-12-03T23:15:52,ollama-mlx,ollama,gemma4:12b,4096,A,A5,1,1,34,,,367,0.0,0.32,107.0,31.7,0.32,11.89,13.86,9.26,7.3,97,
+2026-12-03T23:16:04,ollama-mlx,ollama,gemma4:12b,4096,A,A5,2,1,34,,,576,0.0,0.0,498782.4,31.2,0.0,18.46,14.37,9.26,7.3,97,
+2026-12-03T23:16:23,ollama-mlx,ollama,gemma4:12b,4096,B,B1,1,1,6895,10000,0.69,137,0.01,64.01,107.7,30.4,64.02,68.58,12.99,9.26,7.3,The access code for the north warehouse is 7342.,
+2026-12-03T23:17:32,ollama-mlx,ollama,gemma4:12b,4096,B,B1,2,1,6895,10000,0.69,137,0.0,0.12,57221.6,24.1,0.12,5.84,12.86,9.26,7.3,7342,
+2026-12-03T23:17:38,ollama-mlx,ollama,gemma4:12b,4096,B,B2,1,1,6896,10000,0.69,108,0.0,64.78,106.5,19.4,64.78,70.4,14.38,9.26,7.3,The persimmon.,
+2026-12-03T23:18:49,ollama-mlx,ollama,gemma4:12b,4096,B,B2,2,1,6896,10000,0.69,158,0.0,0.17,41552.9,27.6,0.17,5.95,13.98,9.26,7.3,The persimmon.,
+2026-12-03T23:18:55,ollama-mlx,ollama,gemma4:12b,4096,B,B3,1,1,6894,10000,0.69,176,0.0,71.58,96.3,19.5,71.58,80.67,14.28,9.26,7.3,Tromso,
+2026-12-03T23:20:15,ollama-mlx,ollama,gemma4:12b,4096,B,B3,2,1,6894,10000,0.69,142,0.0,0.12,57928.7,25.5,0.12,5.75,13.92,9.26,7.3,The backup server is located in the city of Tromso.,
+2026-12-03T23:20:22,ollama-mlx,ollama,gemma4:12b,4096,B,B4,1,1,6895,10000,0.69,76,0.0,0.39,17787.0,23.9,0.39,3.62,14.4,9.26,7.3,Project Heron is scheduled to launch on 14 March.,
+2026-12-03T23:20:26,ollama-mlx,ollama,gemma4:12b,4096,B,B4,2,1,6895,10000,0.69,167,0.01,0.11,62002.0,24.4,0.12,7.02,14.21,9.26,7.3,Project Heron is scheduled to launch on 14 March.,
+2026-12-03T23:20:33,ollama-mlx,ollama,gemma4:12b,4096,B,B5,1,1,6894,10000,0.69,183,0.0,0.23,29553.7,27.4,0.24,6.96,14.44,9.26,7.3,The blue notebook contains exactly 58 pages.,
+2026-12-03T23:20:40,ollama-mlx,ollama,gemma4:12b,4096,B,B5,2,1,6894,10000,0.69,141,0.0,0.11,60508.1,22.5,0.12,6.44,14.19,9.26,7.3,The blue notebook contains 58 pages.,
+2026-12-03T23:20:47,ollama-mlx,ollama,gemma4:12b,4096,C,C1,1,1,20665,30000,0.69,195,0.01,268.56,76.9,16.0,268.56,280.85,14.27,9.26,7.3,The access code for the north warehouse is 7342.,
+2026-12-03T23:25:28,ollama-mlx,ollama,gemma4:12b,4096,C,C1,2,1,20665,30000,0.69,136,0.01,0.31,66527.3,16.0,0.32,8.91,14.29,9.26,7.3,The access code for the north warehouse is 7342.,
+2026-12-03T23:25:37,ollama-mlx,ollama,gemma4:12b,4096,C,C3,1,1,20664,30000,0.69,175,0.0,62.8,329.0,14.5,62.81,74.96,14.18,9.26,7.3,Tromso,
+2026-12-03T23:26:52,ollama-mlx,ollama,gemma4:12b,4096,C,C3,2,1,20664,30000,0.69,188,0.0,0.33,62049.4,14.6,0.34,13.31,14.3,9.26,7.3,Tromso,
+2026-12-03T23:27:06,ollama-mlx,ollama,gemma4:12b,4096,C,C5,1,1,20664,30000,0.69,147,0.01,0.57,35937.8,18.2,0.58,8.75,14.13,9.26,7.3,The blue notebook contains exactly 58 pages.,
+2026-12-03T23:27:15,ollama-mlx,ollama,gemma4:12b,4096,C,C5,2,1,20664,30000,0.69,171,0.01,0.31,65862.8,15.8,0.32,11.19,14.29,9.26,7.3,The blue notebook contains 58 pages.,
+2026-12-03T23:28:54,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A1,1,1,33,,,101,5.87,0.58,56.8,13.5,6.45,13.93,11.61,3.81,0.65,391,
+2026-12-03T23:29:08,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A1,2,1,33,,,126,0.0,0.21,155.2,13.4,0.21,9.64,11.95,3.81,0.65,391,
+2026-12-03T23:29:18,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A2,1,1,29,,,75,0.0,0.54,53.7,13.7,0.54,6.05,12.2,3.81,0.65,Canberra,
+2026-12-03T23:29:24,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A2,2,1,29,,,42,0.0,0.21,139.9,13.4,0.21,3.36,12.2,3.81,0.65,Canberra,
+2026-12-03T23:29:28,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A3,1,1,31,,,50,0.0,0.53,58.0,13.5,0.54,4.24,12.26,3.81,0.65,366,
+2026-12-03T23:29:32,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A3,2,1,31,,,85,0.0,0.22,144.1,13.0,0.22,6.76,12.4,3.81,0.65,366,
+2026-12-03T23:29:39,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A4,1,1,30,,,51,0.0,0.55,54.9,13.7,0.55,4.28,12.27,3.81,0.65,Na,
+2026-12-03T23:29:44,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A4,2,1,30,,,58,0.0,0.22,136.7,13.6,0.22,4.49,12.18,3.81,0.65,Na,
+2026-12-03T23:29:49,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A5,1,1,34,,,302,0.0,0.55,62.2,12.2,0.55,25.41,12.6,3.81,0.65,97,
+2026-12-03T23:30:14,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,A,A5,2,1,34,,,378,0.0,0.21,158.8,10.2,0.22,37.34,12.73,3.81,0.65,97,
+2026-12-03T23:30:52,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B1,1,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:53,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B1,2,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:53,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B2,1,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:54,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B2,2,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:54,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B3,1,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:55,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B3,2,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:55,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B4,1,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:56,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B4,2,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:56,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B5,1,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:57,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,B,B5,2,,,10000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:57,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C1,1,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:58,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C1,2,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:58,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C3,1,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:59,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C3,2,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:30:59,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C5,1,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:31:00,ollama-gguf,ollama,hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,4096,C,C5,2,,,30000,,,,,,,,,,3.81,0.65,,<HTTPError 400: 'Bad Request'>
+2026-12-03T23:37:24,llama-server,llamaserver,(loaded in llama-server),103936,A,A1,1,1,33,,,111,0.0,0.9,36.7,13.3,0.9,9.3,14.89,14.89,,391,
+2026-12-03T23:37:34,llama-server,llamaserver,(loaded in llama-server),103936,A,A1,2,1,5,,,146,0.0,0.21,24.0,13.2,0.21,11.32,14.89,14.89,,391,
+2026-12-03T23:37:46,llama-server,llamaserver,(loaded in llama-server),103936,A,A2,1,1,22,,,37,0.0,0.55,40.1,13.8,0.55,3.27,14.89,14.89,,Canberra,
+2026-12-03T23:37:49,llama-server,llamaserver,(loaded in llama-server),103936,A,A2,2,1,5,,,26,0.0,0.21,23.5,13.8,0.21,2.12,14.89,14.89,,Canberra,
+2026-12-03T23:37:52,llama-server,llamaserver,(loaded in llama-server),103936,A,A3,1,1,24,,,41,0.0,0.54,44.1,13.1,0.54,3.69,14.94,14.89,,366,
+2026-12-03T23:37:56,llama-server,llamaserver,(loaded in llama-server),103936,A,A3,2,1,5,,,74,0.0,0.23,22.1,13.3,0.23,5.8,14.87,14.89,,366,
+2026-12-03T23:38:02,llama-server,llamaserver,(loaded in llama-server),103936,A,A4,1,1,23,,,59,0.0,0.53,43.4,13.2,0.53,5.04,14.89,14.89,,Na,
+2026-12-03T23:38:07,llama-server,llamaserver,(loaded in llama-server),103936,A,A4,2,1,5,,,57,0.0,0.2,24.6,13.7,0.2,4.39,14.86,14.89,,Na,
+2026-12-03T23:38:12,llama-server,llamaserver,(loaded in llama-server),103936,A,A5,1,1,27,,,582,0.0,0.53,51.2,13.2,0.53,44.75,14.88,14.89,,97,
+2026-12-03T23:38:57,llama-server,llamaserver,(loaded in llama-server),103936,A,A5,2,1,5,,,496,0.0,0.23,21.8,11.9,0.23,41.85,14.88,14.89,,97,
+2026-12-03T23:39:39,llama-server,llamaserver,(loaded in llama-server),103936,B,B1,1,1,6895,10000,0.69,159,0.0,111.36,61.9,8.1,111.36,131.4,14.87,14.89,,7342,
+2026-12-03T23:41:51,llama-server,llamaserver,(loaded in llama-server),103936,B,B1,2,1,1,10000,0.0,186,0.0,0.22,4.5,8.7,0.22,21.68,14.87,14.89,,7342,
+2026-12-03T23:42:12,llama-server,llamaserver,(loaded in llama-server),103936,B,B2,1,1,17,10000,0.0,157,0.0,0.67,25.2,8.9,0.67,18.39,14.84,14.89,,The persimmon.,
+2026-12-03T23:42:31,llama-server,llamaserver,(loaded in llama-server),103936,B,B2,2,1,1,10000,0.0,143,0.0,0.16,6.1,8.4,0.16,17.17,14.84,14.89,,Dr. Okafor's favourite fruit is the persimmon.,
+2026-12-03T23:42:49,llama-server,llamaserver,(loaded in llama-server),103936,B,B3,1,1,17,10000,0.0,191,0.0,0.69,24.7,8.8,0.69,22.4,14.81,14.89,,Tromso,
+2026-12-03T23:43:11,llama-server,llamaserver,(loaded in llama-server),103936,B,B3,2,1,1,10000,0.0,193,0.0,0.14,7.3,8.2,0.14,23.74,14.89,14.89,,The backup server is located in the city of Tromso.,
+2026-12-03T23:43:35,llama-server,llamaserver,(loaded in llama-server),103936,B,B4,1,1,18,10000,0.0,202,0.0,1.23,14.6,8.7,1.23,24.42,14.86,14.89,,Project Heron is scheduled to launch on 14 March.,
+2026-12-03T23:44:00,llama-server,llamaserver,(loaded in llama-server),103936,B,B4,2,1,1,10000,0.0,151,0.0,0.2,4.9,8.7,0.2,17.64,14.87,14.89,,Project Heron is scheduled to launch on 14 March.,
+2026-12-03T23:44:18,llama-server,llamaserver,(loaded in llama-server),103936,B,B5,1,1,17,10000,0.0,207,0.0,0.63,27.0,8.7,0.63,24.48,14.83,14.89,,The blue notebook contains exactly 58 pages.,
+2026-12-03T23:44:42,llama-server,llamaserver,(loaded in llama-server),103936,B,B5,2,1,1,10000,0.0,145,0.0,0.18,5.5,8.3,0.18,17.78,14.87,14.89,,The blue notebook contains exactly 58 pages.,
+2026-12-03T23:45:00,llama-server,llamaserver,(loaded in llama-server),103936,C,C1,1,1,20665,30000,0.69,206,0.0,654.79,31.6,10.4,654.79,674.75,14.93,14.89,,7342,
+2026-12-03T23:56:15,llama-server,llamaserver,(loaded in llama-server),103936,C,C1,2,1,1,30000,0.0,326,0.0,0.17,5.9,9.0,0.17,36.54,14.86,14.89,,7342,
+2026-12-03T23:56:52,llama-server,llamaserver,(loaded in llama-server),103936,C,C3,1,1,17,30000,0.0,167,0.0,0.7,24.4,8.1,0.7,21.46,14.88,14.89,,Tromso,
+2026-12-03T23:57:14,llama-server,llamaserver,(loaded in llama-server),103936,C,C3,2,1,1,30000,0.0,156,0.0,0.19,5.4,8.0,0.19,19.8,14.89,14.89,,Tromso,
+2026-12-03T23:57:34,llama-server,llamaserver,(loaded in llama-server),103936,C,C5,1,1,17,30000,0.0,187,0.0,0.72,23.7,8.2,0.72,23.67,14.77,14.89,,The blue notebook contains exactly 58 pages.,
+2026-12-03T23:57:58,llama-server,llamaserver,(loaded in llama-server),103936,C,C5,2,1,1,30000,0.0,155,0.0,0.17,6.0,8.3,0.17,18.83,14.82,14.89,,The blue notebook contains exactly 58 pages.,

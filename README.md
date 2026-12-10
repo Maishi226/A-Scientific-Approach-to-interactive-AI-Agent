@@ -8,18 +8,20 @@ the CPU). ctx_tool reads your Mac and your models, and shows you what each conte
 costs, so you can pick one that is big enough for your task and no bigger.
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
-> use. In NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER), almost every model tested
-> dropped below the pass mark before its advertised length: **InternLM2.5 7B** is advertised at
-> 1M tokens but really works up to **4K**, and **Llama 3.1 8B** is advertised at 128K but works up to
-> **32K** ([paper](https://arxiv.org/abs/2404.06654)). A huge setting also costs memory and makes
-> every answer slower. Set num_ctx just big enough for your task.
+> use. In the results table of NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER) (checked
+> 2026-12-10), only a handful of the 44 models tested still pass at their advertised length; most drop
+> below the pass mark well before it. **InternLM2.5 7B** is advertised at 1M tokens but really works up
+> to **4K**, and **Llama 3.1 8B** is advertised at 128K but works up to **32K**. (These two were added to
+> the table after the [RULER paper](https://arxiv.org/abs/2404.06654).) A huge setting also costs memory
+> and makes every answer slower. Set num_ctx just big enough for your task.
 
 ## The two pages
 
 **Page 1 · Find a model**
 
-1. **Your Mac**: chip, unified memory, and how much of it the GPU can use
-   (68% of memory up to 36 GB, 75% above, or your own `iogpu.wired_limit_mb` setting).
+1. **Your Mac**: chip, unified memory, and how much of it the GPU can use, read from macOS
+   (Metal's `recommendedMaxWorkingSetSize`, the same number Ollama uses to decide whether a model
+   fits on the GPU).
 2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
    context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) or
@@ -93,7 +95,7 @@ python3 bench_ctx.py llama3.2:3b --levels 4096 8192 32768 --runs 3
 ## The model list: `data/models.json`
 
 A curated list of 128 models. It uses llmfit's format and llmfit's model names (HuggingFace names),
-but we build and check it ourselves:
+but we build it ourselves:
 
 - **Only major publishers**, only official chat / instruct releases. No small one-person
   fine-tunes, no base models, no research-only models.
@@ -109,8 +111,15 @@ but we build and check it ourselves:
 - **Where a model comes from**, for distilled and fine-tuned models (e.g. `deepseek-r1:8b` is
   DeepSeek-R1-0528 distilled into Qwen3-8B).
 
-Everything outside the `ctx` field is copied from llmfit; `ctx` is ours (runner, sizes, KV layout,
-measurements, notes, and `checked`, set to true once an entry has been checked by hand).
+Everything outside the `ctx` field is copied from llmfit, except `context_length`, which is read from
+the model file Ollama downloads (llmfit's value was wrong for 26 models and is kept as
+`llmfit_context_length`). `ctx` is ours: runner, sizes, KV layout, measurements, notes, and `checked`.
+`checked` is meant to be set to true once an entry has been reviewed by hand; **so far no entry has
+been**, so treat every entry as read automatically. Measured data exists only where `measured` or
+`mlx_measured` is filled in.
+
+Known issue: for some models the HuggingFace name (and so llmfit's score, license and release date)
+belongs to an older release than the one Ollama now serves under that name (e.g. `command-r`).
 
 ## How it works
 
@@ -124,8 +133,8 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
   full-attention layers grow with every token, sliding-window layers stop growing at their window,
   and linear / recurrent layers keep a fixed-size state.
   `KV(T) = bytes per value x (FULL x T + SWA x min(T, window))`
-- **Fits** means the KV cache fits in 90% of the GPU memory left after the model weights and a
-  0.5 GB runtime allowance.
+- **Fits** means the KV cache fits in 90% of the GPU memory left after the model (weights plus the
+  vision part, if any) and a 0.5 GB runtime allowance.
 - **llama.cpp vs MLX.** llama.cpp (GGUF) reserves memory for the whole `num_ctx` when the model loads;
   MLX grows memory with the tokens actually in the conversation, whatever `num_ctx` is.
 - **Speed test**: `num_ctx` is fixed for the whole test so the model loads once and only the input
@@ -133,12 +142,20 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 
 ## Limitations
 
-- Memory figures are estimates. Real use can differ by roughly 10%, more for unusual architectures.
+- **Memory figures are estimates, checked on two llama.cpp models only** (llama3.2:3b and
+  deepseek-r1:14b, num_ctx 2K to 32K, one Mac). The predicted total was 1% to 20% *above* the measured
+  memory, so on the safe side, mostly because of the fixed 0.5 GB allowance. But memory grew faster per
+  token than the formula: 6% faster for llama3.2:3b, 22% for deepseek-r1:14b, and about 36% faster
+  between 16K and 32K for deepseek-r1:14b. So the safety margin shrinks at long contexts, and the
+  runtime allowance is in reality not fixed but grows with num_ctx. Data: `experiments/calibration/`.
 - **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models (measured on gemma4:12b,
   qwen3.5:4b, qwen3.5:9b) memory followed the formula up to about 8K tokens of input, but between 8K
-  and 16K it grew 1.2 to 3.6 times faster, so no memory figures are shown for MLX: page 1 lists an MLX
-  build when the model itself fits and shows its context as "Not predicted", page 2 shows no memory
-  table, and the speed test runs every chosen length and shows the measured memory.
+  and 16K it grew 1.2 to 3.6 times faster (the 3.6 is gemma4:12b; some of its runs had swap activity,
+  although repeats with and without it gave the same memory), so no predicted memory is shown for MLX.
+  Page 1 lists an MLX build when the model itself fits and shows the memory we measured ourselves
+  (for these three models, from `ctx.mlx_measured`), or "No data". Page 2 shows that measured table,
+  and the speed test runs every chosen length and shows the measured memory. The measurements come
+  from one M4 with 16 GB and are memory right after the request, not the peak while the input is read.
 - **Ollama's MLX engine ignores num_ctx** (measured: a ~4,000-token input sent with num_ctx 2048 was
   read whole by all three models). So for MLX models ctx_tool recommends no num_ctx; only the input
   length controls memory.
@@ -150,7 +167,35 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
   warning at the top).
 - For MLX models only the f16 KV cache is shown: Ollama's KV cache setting has no effect on MLX models
   (measured: with `OLLAMA_KV_CACHE_TYPE` set to q8_0 or q4_0, qwen3.5:9b used exactly the same memory as with f16).
-- The vision part of multimodal models is not included in the memory figures.
+- The vision part of multimodal models is counted as part of the model (Ollama loads it onto the GPU
+  too), but the extra memory it uses while reading an image is not.
+- Below the shortest tested length, the wait-time advice extends the line through the two shortest
+  results (fixed part + time per token); it is a rough estimate and is labelled as one.
+
+## Assumptions
+
+The memory figures assume Ollama's default settings. If you changed them, the figures do not apply:
+
+- **`OLLAMA_NUM_PARALLEL=1`** (Ollama's default): one request at a time. With a higher value, Ollama
+  keeps a KV cache for each parallel request, so KV memory is multiplied by that number.
+- **One model loaded at a time.** A second loaded model takes memory away from the first.
+- **KV cache type f16** unless you start Ollama with `OLLAMA_FLASH_ATTENTION=1` and
+  `OLLAMA_KV_CACHE_TYPE=q8_0` or `q4_0` (llama.cpp models only; no effect on MLX models, measured).
+- **The KV cache only.** The formula counts the KV cache layer by layer. Smaller runtime details are
+  not modelled: llama.cpp's compute buffers (which grow with num_ctx), possible rounding of the context
+  size, and extra room it may keep for sliding-window layers. These are covered only by the 0.5 GB
+  allowance and the 10% spare, which our calibration shows is not always enough at long contexts.
+- **The GPU limit is read, not estimated**: Metal's `recommendedMaxWorkingSetSize`, read with a
+  one-line Swift program (needs Apple's command line tools, `xcode-select --install`), or else the
+  value in Ollama's log (`library=Metal ... total=`). If neither can be read, ctx_tool stops and says
+  so instead of guessing. On a 16 GB M4 (2026-12-10) both gave 11.84 GiB, 74% of memory, and
+  deepseek-r1:14b with num_ctx 14,336 (the largest ctx_tool now predicts) ran 100% on the GPU. An
+  earlier version used 68%, which was about 1 GiB too low on this Mac.
+
+## Experiments
+
+The raw data and scripts behind every "measured" statement are in [`experiments/`](experiments/),
+with a README that lists what each experiment tested, on which model, and its limits.
 
 ## Files
 
@@ -170,6 +215,7 @@ measurements, notes, and `checked`, set to true once an entry has been checked b
 | `ollama_local.py` | Reads downloaded models from Ollama's model folder |
 | `ollama_registry.py` | Reads models from the Ollama registry |
 | `probe_manifests.py` | Lists downloaded models |
+| `experiments/` | Raw data and scripts of our measurements |
 
 ## Credits
 

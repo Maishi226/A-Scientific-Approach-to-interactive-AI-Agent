@@ -1,0 +1,8 @@
+model,runner,mode,n_points,x_min,x_max,ps_kib_per_token,sys_kib_per_token,pred_kib_per_token,ps_over_pred,weights_gib,fit_overhead_gib,mean_abs_error_pct
+llama3.2:3b,llamacpp,ctx,5,2048,32768,118.3,116.6,112.0,1.06,1.88,0.06,12.7
+qwen3.5:4b,mlx,prompt,5,797,32757,36.9,85.4,,,3.7,0.06,
+qwen3.5:9b,mlx,prompt,5,797,32757,42.8,96.5,,,7.12,0.08,
+hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M,llamacpp,ctx,5,2048,32768,35.8,-25.5,128.0,0.28,6.15,-1.74,68.4
+gemma4:12b,mlx,prompt,5,803,32751,49.8,99.6,,,7.18,0.4,
+hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,llamacpp,ctx,5,2048,32768,11.4,20.6,656.0,0.02,6.8,-6.1,1661.9
+deepseek-r1:14b,llamacpp,ctx,5,2048,32768,235.0,74.1,192.0,1.22,8.37,-1.13,12.5
