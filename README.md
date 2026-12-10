@@ -187,6 +187,11 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   and the speed test runs every chosen length and shows the memory Ollama reports. The measurements come
   from one M4 with 16 GB and are memory right after the request, not the peak while the input is read;
   the table shows the highest run at each length.
+- **q8_0 / q4_0 KV cache figures are not measured.** They follow llama.cpp's storage format (1.0625
+  and 0.5625 bytes per value instead of 2 for f16), so the KV cache itself should be right, but whether
+  Ollama uses extra memory with these settings (it also needs Flash Attention) has not been tested.
+  The website and `run_plan.py` recommend them only when the default f16 does not fit, and always say
+  that Ollama must be restarted with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=...`.
 - **Ollama's MLX engine ignores num_ctx** (measured: a ~4,000-token input sent with num_ctx 2048 was
   read whole by all three models). So for MLX models ctx_tool recommends no num_ctx; only the input
   length controls memory.

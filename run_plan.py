@@ -223,6 +223,15 @@ def calculate(args, spec, runner, label, info=None):
     needed = args.need
     if args.prompt_tokens is not None:
         needed = args.prompt_tokens + (args.output_tokens or 0)
+    f16_plan = recommended
+    if runner == "llamacpp" and needed is not None and not recommended.fits:
+        # Same as the website: if the default f16 KV cache is not enough, recommend the first
+        # smaller KV cache type that fits, and say clearly that Ollama must be restarted for it.
+        for kv in ("q8_0", "q4_0"):
+            other = plan_ctx(hw.gpu_limit_gb, args.overhead, spec, runner, args.need, kv_type=kv)
+            if other.fits:
+                recommended = other
+                break
 
     print(f"Chip: {hw.chip} | Unified memory: {hw.ram_total_gb:.0f} GiB | "
           f"GPU memory budget: {hw.gpu_limit_gb:.1f} GiB")
@@ -244,14 +253,15 @@ def calculate(args, spec, runner, label, info=None):
     elif fits_task:
         size = recommended.ctx
         print(f"Recommended num_ctx: {size}")
-    print(f"Estimated context capacity: {recommended.max_ctx_by_memory:,} tokens "
-          f"({recommended.kv_type}, 10% KV budget margin; the same number the website shows)")
+    print(f"Estimated context capacity: {f16_plan.max_ctx_by_memory:,} tokens "
+          f"({f16_plan.kv_type}, 10% KV budget margin; the same number the website shows)")
     print(f"Estimated maximum: {maximum.max_ctx_by_memory:,} tokens "
           f"({maximum.kv_type}, no KV budget margin)")
     for kv in ("q8_0", "q4_0"):         # only with Ollama started with these settings
         other = plan_ctx(hw.gpu_limit_gb, args.overhead, spec, runner, kv_type=kv)
         print(f"  With a {kv} KV cache (only if Ollama is started with OLLAMA_FLASH_ATTENTION=1 "
               f"OLLAMA_KV_CACHE_TYPE={kv}): {other.max_ctx_by_memory:,} tokens")
+    print("  Note: the q8_0 / q4_0 figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value) but have not been checked by measurement yet.")
     print(f"Estimated KV cache: {recommended.kv_gb_at_ctx:.2f} GiB ({recommended.kv_type}) | "
           f"Estimated total memory: {recommended.total_gb:.1f} GiB")
     print(recommended.note)
@@ -259,10 +269,18 @@ def calculate(args, spec, runner, label, info=None):
         print("KV grows with processed tokens; mixed attention is estimated as full history.")
     if not recommended.fits:
         if needed is not None and recommended.max_ctx_by_memory > 0:
-            raise ValueError(f"No num_ctx fits {needed:,} tokens: with the default f16 KV cache the limit is "
-                             f"{recommended.max_ctx_by_memory:,} tokens. Shorten the task, use a smaller model, "
-                             "or start Ollama with a q8_0 / q4_0 KV cache (see above).")
+            raise ValueError(f"No num_ctx fits {needed:,} tokens on this Mac, not even with a q4_0 KV cache "
+                             f"(f16: up to {f16_plan.max_ctx_by_memory:,} tokens). Shorten the task or use a "
+                             "smaller model.")
         raise ValueError("Insufficient capacity within the planning budget")
+    if needed is not None and recommended.kv_type != "f16":
+        print(f"\nWith the default f16 KV cache, {needed:,} tokens do not fit (limit {f16_plan.max_ctx_by_memory:,}).")
+        print(f"They fit with a {recommended.kv_type} KV cache, which stores the KV cache in less memory but may")
+        print("lower answer quality on long inputs. Ollama uses it only after a restart with these settings:")
+        print(f"  1. Quit Ollama, then start it with:")
+        print(f"       OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE={recommended.kv_type} ollama serve")
+        print("     (This applies to every model until Ollama is started normally again.)")
+        print("  Note: the q8_0 / q4_0 figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value) but have not been checked by measurement yet.")
     if runner == "mlx":
         if needed is None:
             print("For a request memory estimate, supply --need INPUT_PLUS_OUTPUT.")
@@ -273,7 +291,7 @@ def calculate(args, spec, runner, label, info=None):
     if not fits_task:
         raise ValueError(f"No recommended context fits {needed:,} tokens within the planning budget")
 
-    print("\nHow to apply the setting:")
+    print("\nHow to apply the setting" + (" (after the restart above):" if recommended.kv_type != "f16" else ":"))
     print(f"  1. Interactive session: run `ollama run {args.model}`, then enter:")
     print(f"       /set parameter num_ctx {size}")
     print("  2. Modelfile: add the following lines, then run `ollama create`:")
@@ -281,8 +299,6 @@ def calculate(args, spec, runner, label, info=None):
     print(f"       PARAMETER num_ctx {size}")
     print("  3. API: include this field in the request body:")
     print(f'       "options": {{"num_ctx": {size}}}')
-    if runner == "llamacpp" and recommended.kv_type != "f16":
-        print(f"Requires OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE={recommended.kv_type}")
 
 
 if __name__ == "__main__":

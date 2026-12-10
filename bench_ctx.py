@@ -216,11 +216,6 @@ def explain_fit(args, hw, model_levels, skipped, caps, layout, weights_gb, shown
             print(f"  {line}")
         print(f"  This test assumes Ollama's KV cache is {kv}"
               f"{' (the default)' if kv == 'f16' else ''}: about {capacity:,} tokens fit on this Mac.")
-        if shown and shown.max_ctx_by_memory and shown.kv_type != kv and shown.kv_type != "f16":
-            print(f"  The plan above shows {shown.max_ctx_by_memory:,} tokens because it assumes a "
-                  f"{shown.kv_type} KV cache,")
-            print(f"  which stores the notes in less space. Ollama only uses {shown.kv_type} when started with")
-            print(f"  OLLAMA_KV_CACHE_TYPE={shown.kv_type}, so that larger number does not apply to this test.")
     print(f"  Testing: {', '.join(fmt_k(x) for x in model_levels)}.")
     if skipped:
         for lv in skipped:

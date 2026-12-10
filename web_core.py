@@ -276,7 +276,8 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
     else:
         notes.append("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when "
                      "started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower "
-                     "answer quality on long inputs.")
+                     "answer quality on long inputs. Their memory figures follow llama.cpp's storage format "
+                     "(1.0625 and 0.5625 bytes per value instead of 2) but have not been checked by measurement yet.")
     if projector_gb:
         notes.append(f"The vision part of this model ({projector_gb:.2f} GiB) is included in the model size: "
                      "Ollama loads it onto the GPU together with the model.")
@@ -307,7 +308,9 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
                                "reserves the whole window when the model loads, so every extra token of num_ctx "
                                "costs memory even if you never use it.")
                 else:
-                    message = (f"Set num_ctx to {num_ctx:,} with a {kv} KV cache: with the default f16 cache it "
+                    message = (f"Set num_ctx to {num_ctx:,} with a {kv} KV cache (the {kv} memory figures follow "
+                               "llama.cpp's storage format but have not been checked by measurement yet): with "
+                               "the default f16 cache it "
                                "would not fit.")
                 recommendation = {
                     "need": need, "fits": True, "num_ctx": num_ctx, "kv_type": kv,
