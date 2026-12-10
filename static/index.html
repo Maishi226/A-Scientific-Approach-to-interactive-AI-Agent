@@ -38,6 +38,8 @@
                        background: #fff; width: 100%; max-width: 360px; }
   .fl td { vertical-align: middle; }
   .fl .mname { font-weight: 600; }
+  .tag-mlx { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600;
+             background: var(--accent-soft); color: var(--accent); cursor: help; }
   .fl .copy { padding: 4px 10px; font-size: 13px; margin-left: 6px; }
   .fl code { white-space: nowrap; }
   .tag-ok { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok);
@@ -362,8 +364,8 @@
   <!-- 3. Memory -->
   <section class="card hidden" id="plan-card">
     <h2><span class="step">4</span>Memory by context length</h2>
-    <div class="facts plan-facts" id="plan-sub"></div>
     <div class="engine" id="plan-engine"></div>
+    <div class="facts plan-facts" id="plan-sub"></div>
     <div class="notice hidden" id="plan-nomem"></div>
     <div class="hidden" id="plan-measured"></div>
     <div id="plan-mem">
@@ -639,7 +641,7 @@ function renderFitList() {
       : `<code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">Copy</button>`;
     html += `<tr><td><div class="mname">${esc(m.hf_name || m.name)}</div>` +
             (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") +
-            `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? " (MLX build)" : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · llmfit: " + esc(m.use_case) : ""}</div></td>` +
+            `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? ' <span class="tag-mlx" title="MLX version: no num_ctx to set; the longer the input, the more memory it uses.">MLX</span>' : ""} · ${esc(m.parameter_count || "")}${m.use_case ? " · llmfit: " + esc(m.use_case) : ""}</div></td>` +
             `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
             `<td class="num">${ctx}</td>` +
             (l.ok ? `<td class="num">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
@@ -788,13 +790,19 @@ function renderPlan(p) {
   }
   renderMeasured(predicted ? null : p);
   $("plan-engine").innerHTML = mlx
-    ? `<strong class="big">MLX: memory follows the tokens in the conversation</strong>
-       MLX does not reserve memory up front. The KV cache grows as the conversation grows (your input plus
-       the answer so far), whatever num_ctx is set to.`
-    : `<strong class="big">llama.cpp (GGUF): memory follows the num_ctx you set</strong>
-       llama.cpp reserves the whole window when the model loads. Set num_ctx to 32K and it takes the 32K row's
-       memory whether your input is 0 tokens or 10,000. So set num_ctx just big enough for your task.`;
-  $("plan-engine").innerHTML += layoutHtml;
+    ? `<strong class="big">This model does not need num_ctx, and setting it does nothing.</strong>
+       It reads your whole input, and the longer the input, the more memory it uses. To use less memory,
+       keep the input shorter.
+       <div class="small" style="margin-top:6px">Measured: with nothing set, Gemma 4 12B (MLX) read a 20,664-token
+       document and answered correctly.</div>`
+    : `<strong class="big">This model needs num_ctx.</strong>
+       It takes the memory for the whole num_ctx as soon as it loads, however short your input is. So set
+       num_ctx just big enough for your task: this page tells you how much.
+       <div class="small" style="margin-top:6px">If you don't set it, Ollama uses 4,096 tokens and refuses longer
+       inputs with an error (measured with Gemma 4 12B on a 16 GB Mac; the default may differ with other Ollama
+       versions or Macs).</div>`;
+  if (layoutHtml) $("plan-engine").innerHTML +=
+    `<details class="more"><summary>Model details</summary>${layoutHtml}</details>`;
   $("legend-fit").textContent = mlx ? "Enough memory for a conversation this long" : "Fits in GPU memory";
   $("legend-no").textContent = mlx ? "Memory runs out before the conversation gets this long"
                                    : "Does not fit on this Mac";

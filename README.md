@@ -2,9 +2,9 @@
 
 **Find a local model that fits your Mac, then set the right context length for it.**
 
-Local models are often run with a context length that is either too small (the input gets cut off
-without warning) or far too large (wasted memory, slow answers, and part of the model pushed onto
-the CPU). ctx_tool reads your Mac and your models, and shows you what each context length really
+Local models are often run with a context length that is either too small (Ollama's default for
+llama.cpp models is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
+large (wasted memory, slow answers, and part of the model pushed onto the CPU). ctx_tool reads your Mac and your models, and shows you what each context length really
 costs, so you can pick one that is big enough for your task and no bigger.
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
@@ -192,6 +192,11 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   Ollama uses extra memory with these settings (it also needs Flash Attention) has not been tested.
   The website and `run_plan.py` recommend them only when the default f16 does not fit, and always say
   that Ollama must be restarted with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=...`.
+- **Default settings were tested on one model only** (Gemma 4 12B, 16 GB Mac, 2026-12-03): with nothing
+  set, the Ollama llama.cpp build used num_ctx 4,096 and refused ~6,900- and ~20,700-token inputs with
+  an error; with num_ctx 32,768 it answered all questions correctly; the MLX build answered all of them
+  with nothing set. The default may differ with other Ollama versions or Macs. Data:
+  `experiments/week4_runner_defaults_gemma4-12b/`.
 - **Ollama's MLX engine ignores num_ctx** (measured: a ~4,000-token input sent with num_ctx 2048 was
   read whole by all three models). So for MLX models ctx_tool recommends no num_ctx; only the input
   length controls memory.
