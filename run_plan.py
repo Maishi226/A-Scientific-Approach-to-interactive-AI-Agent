@@ -181,9 +181,9 @@ def calculate_mlx(args, spec, label, hw, info):
           f"<= {hw.gpu_limit_gb:.1f} GiB budget")
     if info and info.notes:
         print(f"Architecture notes: {info.notes}")
-    print("No num_ctx to set: Ollama's MLX engine ignores num_ctx (measured). It reads the whole input, and")
-    print("memory grows with the tokens actually in the conversation. The only way to limit memory is to")
-    print("keep the input short. Memory is not predicted for MLX models.")
+    print("With this model you don't need to worry about num_ctx: Ollama's MLX engine does not use it")
+    print("(measured). It reads the whole input and uses memory only for the text actually in the")
+    print("conversation. Memory is not predicted for MLX models.")
     if needed is not None and spec.native_ctx and needed > spec.native_ctx:
         print(f"Note: the task needs {needed:,} tokens, more than this model supports ({spec.native_ctx:,}).")
     measured = None

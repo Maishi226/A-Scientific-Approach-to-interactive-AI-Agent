@@ -5,22 +5,15 @@ Everything is reused from the existing ctx_tool modules:
   hw_fit_mac.py      chip, memory, GPU memory limit (read from macOS / Metal, as Ollama does)
   ollama_local.py    model details from the files Ollama downloaded (registry as fallback)
   ctx_planner.py     per-layer KV cache formula (full / sliding-window / fixed-state layers)
-  bench_ctx.py       the speed test (requests, calibration, GPU share)
   probe_manifests.py the list of downloaded models
   catalog.py         our curated model list (data/models.json)
   llmfit_bridge.py   llmfit's ranking of models for this computer
-  whichllm_bridge.py whichllm's ranking (benchmark results), the other choice of ranking
 """
 import math
-import random
-import statistics
-import threading
 from typing import Optional
 
-import bench_ctx
 import catalog
 import llmfit_bridge
-import whichllm_bridge
 import probe_manifests
 from ctx_planner import GB, KV_TYPES, describe_layout, kv_bytes, layout_from_config, layout_from_gguf, \
     max_tokens, round_down, round_up
@@ -29,11 +22,8 @@ from ollama_local import get_model_info
 from ollama_registry import RegistryError
 
 TABLE_LENGTHS = [4096, 8192, 16384, 32768, 65536, 131072]   # memory table: 4K to 128K
-DEFAULT_LEVELS = [4096, 8192, 16384]                         # speed test default
 HEADROOM = 0.9                                               # 10% of the KV budget kept spare
 LLMFIT_URL = "https://github.com/AlexsJones/llmfit"
-
-_bench_lock = threading.Lock()
 
 
 class UserError(Exception):
@@ -52,7 +42,8 @@ def _clean(value):
 
 
 def fmt_k(tokens: int) -> str:
-    return bench_ctx.fmt_k(int(tokens))
+    """4096 -> "4K", 6144 -> "6K", 1536 -> "1.5K"."""
+    return f"{int(tokens) / 1024:.1f}K".replace(".0K", "K")
 
 
 # ---------------- this Mac ----------------
@@ -108,24 +99,17 @@ def list_models() -> dict:
 MIN_USEFUL_CTX = 4096          # a model must hold at least this many tokens fully on the GPU to be recommended
 
 
-RANKERS = ("llmfit", "whichllm")
-WHICHLLM_URL = "https://github.com/Andyyyy64/whichllm"
-
-
-def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
-    """Models from our curated list that fit this Mac's GPU, ranked by llmfit or whichllm.
+def recommend(overhead: float = 0.5) -> dict:
+    """Models from our curated list that fit this Mac's GPU, ranked by llmfit.
 
     Fit is decided by our own algorithm: exact download size (weights, from the Ollama registry)
     + runtime overhead + our KV estimate must stay within the GPU memory limit read from macOS
     (Metal, the value Ollama uses), for at least MIN_USEFUL_CTX tokens with the default f16 cache.
-    The ranker only supplies the order (its score); models it did not score come last, by size.
+    llmfit only supplies the order (its score); models it did not score come last, by size.
     """
-    if ranker not in RANKERS:
-        raise UserError(f"Unknown ranking {ranker!r}: choose llmfit or whichllm.")
     hw = _hardware()
     downloaded = {catalog.normalize(n) for n in _downloaded()}
-    bridge = llmfit_bridge if ranker == "llmfit" else whichllm_bridge
-    rank = bridge.ranking()
+    rank = llmfit_bridge.ranking()
     ranked = rank.get("ranked", {})
     bpe = dict(KV_TYPES)["f16"]
 
@@ -173,18 +157,13 @@ def recommend(overhead: float = 0.5, ranker: str = "llmfit") -> dict:
     fits.sort(key=lambda x: (x["score"] is None, -(x["score"] or 0), -(x["download_gb"] or 0)))
     fit_total = len(fits)
     scored = sum(1 for x in fits if x["score"] is not None)
-    if ranker == "whichllm" and rank.get("ok"):
-        # whichllm only scores models it has benchmark results for: show only those (decided by Maishi)
-        fits = [x for x in fits if x["score"] is not None]
     return _clean({
         "models": fits, "fit_total": fit_total, "too_big": too_big, "catalog_size": len(catalog.models()),
         "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
         "min_ctx": MIN_USEFUL_CTX,
-        "ranker": {"name": ranker, "ok": rank.get("ok", False), "installed": rank.get("installed", False),
+        "ranker": {"name": "llmfit", "ok": rank.get("ok", False), "installed": rank.get("installed", False),
                    "error": rank.get("error"), "version": rank.get("version"),
-                   "scored": scored, "only_scored": ranker == "whichllm" and bool(rank.get("ok")),
-                   "install": bridge.INSTALL_HINT,
-                   "url": LLMFIT_URL if ranker == "llmfit" else WHICHLLM_URL},
+                   "scored": scored, "install": llmfit_bridge.INSTALL_HINT, "url": LLMFIT_URL},
         "catalog_version": catalog.load().get("version"),
     })
 
@@ -341,12 +320,11 @@ def plan(model: str, need: Optional[int] = None, overhead: float = 0.5) -> dict:
 MLX_NOT_PREDICTED = ("MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) "
                      "it followed the formula up to about 8K tokens of input. Above 8K it no longer did: qwen3.5 grew 1.2 to 1.3 times faster than the formula, and gemma4:12b jumped in steps of 0.3125 GiB (320 MiB): repeats at the same length sometimes landed on different steps, e.g. 7.90 vs 8.22 GiB at about 9,760 tokens; between the steps it grew about as the formula says. We have not pinned down why, so we show no predicted "
                      "figures rather than wrong ones. Where we measured a model ourselves, the measurements are shown "
-                     "below. Run the speed test below to see the real memory use on your Mac.")
+                     "below.")
 
 
-MLX_NUM_CTX = ("Ollama's MLX engine ignores num_ctx (measured): sent a ~4,000-token input with num_ctx 2048, "
-               "gemma4:12b, qwen3.5:4b and qwen3.5:9b read the whole input (3,844 to 3,898 tokens). num_ctx neither "
-               "cuts the input nor changes the memory, so the only way to limit memory is to keep the input short.")
+MLX_NUM_CTX = ("Why num_ctx is not needed (measured): with num_ctx 2048, gemma4:12b, qwen3.5:4b and qwen3.5:9b "
+               "still read a ~4,000-token input whole, and their memory did not change with num_ctx.")
 
 
 def _measured_top(ctx: dict) -> Optional[dict]:
@@ -375,10 +353,8 @@ def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> di
         else:
             recommendation = {
                 "need": need, "fits": True, "mlx": True, "num_ctx": None,
-                "message": (f"Ollama's MLX engine ignores num_ctx (measured), so a {need:,}-token "
-                            "input is read whole whatever num_ctx is. Memory grows with the tokens actually in the "
-                            "conversation and cannot be predicted yet: run the speed test below at your input length "
-                            "to see the real memory and waiting time."),
+                "message": (f"Ollama's MLX engine reads your whole {need:,}-token input. "
+                            "There is nothing to set."),
             }
     entry = catalog.by_ollama(model)
     return _clean({
@@ -395,223 +371,3 @@ def _plan_mlx(model, source, info, layout, hw, weights_gb, overhead, need) -> di
         "kv_types": ["f16"], "capacity": {}, "table": [],
         "notes": notes, "recommendation": recommendation,
     })
-
-
-# ---------------- speed test ----------------
-def _secs(x: float) -> str:
-    return f"{x:.1f}s" if x < 10 else f"{x:.0f}s"
-
-
-def _summary(rows: list) -> list:
-    """Plain-language findings, same as the WHAT THIS MEANS block of bench_ctx.py."""
-    lines = []
-    first, last = rows[0], rows[-1]
-    if len(rows) > 1 and first["tokens"] > 0 and first["ttft"] and first["ttft"] > 0:
-        lines.append(f"Input {last['tokens'] / first['tokens']:.1f}x longer ({fmt_k(first['tokens'])} -> "
-                     f"{fmt_k(last['tokens'])}) made the wait {last['ttft'] / first['ttft']:.1f}x longer "
-                     f"({_secs(first['ttft'])} -> {_secs(last['ttft'])}).")
-        if first["decode"] and last["decode"]:
-            drop = 100 * (1 - last["decode"] / first["decode"])
-            if drop >= 5:
-                lines.append(f"Writing speed fell {drop:.0f}% ({first['decode']:.1f} -> {last['decode']:.1f} tok/s) "
-                             "as the input grew.")
-            else:
-                lines.append(f"Writing speed stayed about the same ({first['decode']:.1f} -> "
-                             f"{last['decode']:.1f} tok/s).")
-    if last["ttft"] is not None:
-        lines.append(f"At {fmt_k(last['tokens'])} input you wait about {_secs(last['ttft'])} before the first word appears.")
-    partial = [r for r in rows if r["gpu"] is not None and r["gpu"] < 99.5]
-    if partial:
-        lines.append(f"Warning: from {fmt_k(partial[0]['tokens'])} only {partial[0]['gpu']:.0f}% of the model is on "
-                     "the GPU; the rest runs on the CPU and is much slower.")
-    elif all(r["gpu"] is not None for r in rows):
-        lines.append("The model stayed fully on the GPU at every length.")
-    lines.append("Keep the input as short as the task allows: every extra token costs waiting time.")
-    return lines
-
-
-ANSWER_ROOM = 1024     # tokens kept for the answer when suggesting num_ctx from a wait limit
-
-
-def wait_advice(rows: list, budget: Optional[float], limit: Optional[int],
-                limit_is_memory: bool = True, mlx: bool = False) -> Optional[dict]:
-    """Advice for a user who said how long they accept to wait for the first token.
-
-    Uses only the measured rows: inside the tested range it interpolates linearly between the
-    two lengths around the limit; below the shortest length it extends the line through the two
-    shortest lengths (waiting time = fixed part + time per token), because simply scaling the
-    shortest row down ignores the fixed part and overestimates the input that fits; the smaller of
-    the two is used, and it is labelled as a rough estimate. Above the longest it does not extrapolate.
-    """
-    if not budget or budget <= 0:
-        return None
-    pts = [(r["tokens"], r["ttft"], r["label"]) for r in rows if r.get("ttft") is not None and r["tokens"] > 0]
-    if not pts:
-        return None
-    over = next((i for i, (_, s, _) in enumerate(pts) if s > budget), None)
-    lines = []
-    if over is None:
-        t, s, label = pts[-1]
-        kind, max_input = "all", t
-        lines.append(f"Every tested length starts answering within {budget:g}s; the longest, {label}, "
-                     f"took {s:.1f}s. Test longer lengths to see how far you can go.")
-    elif over == 0:
-        t, s, label = pts[0]
-        estimate = t * budget / s                    # proportional: ignores the fixed part, so too high
-        if len(pts) >= 2 and pts[1][0] > t and pts[1][1] > s:
-            per_token = (pts[1][1] - s) / (pts[1][0] - t)
-            fixed = s - per_token * t                # waiting time that does not depend on the input
-            estimate = min(estimate, (budget - fixed) / per_token)
-        kind, max_input = "below", int(max(0, estimate))
-        if max_input < 256:
-            kind = "none"
-            lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s, and the results suggest that "
-                         f"even a very short input may take longer than {budget:g}s with this model. "
-                         "Try a smaller model, or accept a longer wait.")
-        else:
-            lines.append(f"Even the shortest tested input ({label}) took {s:.1f}s. To wait at most {budget:g}s, "
-                         f"keep the input under roughly {max_input // 256 * 256:,} tokens (a rough estimate, "
-                         "below the tested range).")
-    else:
-        (t0, s0, l0), (t1, s1, l1) = pts[over - 1], pts[over]
-        max_input = int(t0 + (budget - s0) * (t1 - t0) / (s1 - s0)) if s1 > s0 else t0
-        kind = "between"
-        lines.append(f"Inputs up to about {max(256, max_input // 256 * 256):,} tokens should start answering within "
-                     f"{budget:g}s (estimated between the {l0} result, {s0:.1f}s, and the {l1} result, {s1:.1f}s).")
-    if kind == "none":              # no input length fits the limit: suggest no setting
-        return _clean({"budget": budget, "kind": kind, "max_input": 0, "num_ctx": None, "capped": False,
-                       "mlx": mlx, "none": True,
-                       "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
-                       "lines": lines})
-    max_input = max(256, max_input // 256 * 256)
-    if mlx:                         # Ollama's MLX engine ignores num_ctx: only the input length matters
-        lines.append("Ollama's MLX engine ignores num_ctx, so there is no num_ctx to set: keep the input "
-                     f"{'within the tested lengths' if kind == 'all' else f'under about {max_input:,} tokens'} instead.")
-        if kind != "all":
-            lines.append("If your task needs a longer input than this, shorten it (summarise, split it, or retrieve "
-                         "only the relevant parts) or accept a longer wait.")
-        return _clean({"budget": budget, "kind": kind, "max_input": max_input, "num_ctx": None, "capped": False,
-                       "mlx": True,
-                       "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
-                       "lines": lines})
-    num_ctx = round_up(max_input + ANSWER_ROOM)
-    capped = bool(limit and num_ctx >= limit)
-    if capped:
-        num_ctx = round_down(limit)
-        what = "the most this Mac's memory holds for this model" if limit_is_memory else "the most this model supports"
-        lines.append(f"Suggested num_ctx: {num_ctx:,}, {what} "
-                     f"(including room for an answer of about {ANSWER_ROOM:,} tokens).")
-    else:
-        lines.append(f"Suggested num_ctx: {'at least ' if kind == 'all' else ''}{num_ctx:,} (that input plus room for "
-                     f"an answer of about {ANSWER_ROOM:,} tokens).")
-    if kind != "all":
-        lines.append("If your task needs a longer input than this, shorten it (summarise, split it, or retrieve only "
-                     "the relevant parts) or accept a longer wait.")
-    return _clean({"budget": budget, "kind": kind, "max_input": max_input, "num_ctx": num_ctx, "capped": capped,
-                   "within": {r["label"]: (r.get("ttft") is not None and r["ttft"] <= budget) for r in rows},
-                   "lines": lines})
-
-
-def bench_events(model: str, levels=None, runs: int = 1, kv_cache: str = "f16",
-                 output_tokens: int = 128, overhead: float = 0.5, seed: Optional[int] = None,
-                 max_wait: Optional[float] = None):
-    """Run the speed test and yield progress events (dicts) for the page to show live."""
-    levels = sorted(set(levels or DEFAULT_LEVELS))
-    if kv_cache not in dict(KV_TYPES):
-        yield {"type": "error", "message": f"Unknown KV cache type {kv_cache}."}
-        return
-    if max_wait is not None and (not math.isfinite(max_wait) or max_wait <= 0):
-        yield {"type": "error", "message": "The longest acceptable wait must be a positive number of seconds."}
-        return
-    if not 1 <= runs <= 5 or not 16 <= output_tokens <= 1024 or any(lv < 256 or lv > 1_048_576 for lv in levels):
-        yield {"type": "error", "message": "Runs must be 1-5, output 16-1024 tokens, lengths 256 to 1M tokens."}
-        return
-    if not _bench_lock.acquire(blocking=False):
-        yield {"type": "error", "message": "A speed test is already running. Wait for it to finish."}
-        return
-    try:
-        yield {"type": "status", "message": "Checking Ollama..."}
-        try:
-            bench_ctx.check_server(model)
-        except SystemExit as error:
-            yield {"type": "error", "message": str(error)}
-            return
-        try:
-            hw = _hardware()
-        except UserError as error:
-            yield {"type": "error", "message": str(error)}
-            return
-
-        caps, layout, weights_gb, shown = bench_ctx.memory_capacity(model, overhead, hw, None)
-        try:
-            is_mlx = get_model_info(model)[0].runner == "mlx"
-        except (RegistryError, ValueError, OSError, KeyError):
-            is_mlx = False
-        if is_mlx:                                # MLX memory cannot be predicted yet: test every length
-            caps = {}
-        capacity = caps.get(kv_cache)
-        native = layout.native if layout else None
-        margin = output_tokens + 512
-        limit = min(x for x in (capacity, native) if x) if (capacity or native) else None
-        skipped = [lv for lv in levels if limit and round_up(lv + margin) > limit]
-        testing = [lv for lv in levels if lv not in skipped]
-
-        suggestion = None
-        if skipped and capacity is not None:
-            names = [n for n, _ in KV_TYPES]
-            need = round_up(max(skipped) + margin)
-            fits = next((n for n in names[names.index(kv_cache) + 1:] if caps[n] >= need), None)
-            if fits:
-                suggestion = {"kv_type": fits, "capacity": caps[fits],
-                              "command": f"OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE={fits} ollama serve"}
-        yield _clean({
-            "type": "fit", "kv_cache": kv_cache, "capacity": capacity, "limit": limit,
-            "layout": describe_layout(layout, dict(KV_TYPES)[kv_cache], kv_cache) if layout and not is_mlx else [],
-            "mlx": is_mlx,
-            "gpu_limit_gb": round(hw.gpu_limit_gb, 1), "gpu_source": _gpu_source(hw),
-            "weights_gb": round(weights_gb, 2) if weights_gb else None,
-            "testing": [fmt_k(x) for x in testing],
-            "skipped": [{"label": fmt_k(lv), "needs": fmt_k(round_up(lv + margin))} for lv in skipped],
-            "suggestion": suggestion,
-        })
-        if not testing:
-            yield {"type": "error", "message": f"No length fits the estimated limit of {limit:,} tokens."}
-            return
-
-        num_ctx = round_up(max(testing) + margin)
-        rng = random.Random(seed)
-        yield {"type": "status", "message": f"Loading {model} and calibrating (num_ctx {num_ctx:,})..."}
-        try:
-            a, b = bench_ctx.calibrate(model, num_ctx, rng, None)
-        except Exception as error:                                # Ollama errors come as many types
-            yield {"type": "error", "message": f"Ollama could not run {model}: {error}"}
-            return
-
-        rows = []
-        for level in testing:
-            results = []
-            for i in range(runs):
-                yield {"type": "progress", "level": fmt_k(level), "run": i + 1, "runs": runs,
-                       "done": len(rows), "total": len(testing)}
-                try:
-                    results.append(bench_ctx.generate(model, bench_ctx.make_prompt(bench_ctx.words_for(level, a, b), rng),
-                                                      num_ctx, output_tokens, None))
-                except Exception as error:
-                    yield {"type": "error", "message": f"The {fmt_k(level)} run failed: {error}"}
-                    return
-            gpu, size_gib, _ = bench_ctx.gpu_share(model)
-            med = lambda key: statistics.median(r[key] for r in results)
-            row = _clean({"tokens": int(med("prompt_tokens")), "label": fmt_k(int(med("prompt_tokens"))),
-                          "ttft": med("ttft"), "prefill": med("prefill"), "decode": med("decode"),
-                          "gpu": gpu, "memory_gb": size_gib})
-            rows.append(row)
-            base = rows[0]["ttft"]
-            row["times"] = round(row["ttft"] / base, 1) if base and row["ttft"] is not None else None
-            yield {"type": "row", "row": row}
-
-        yield _clean({"type": "done", "model": model, "chip": hw.chip, "memory_gb": round(hw.ram_total_gb),
-                      "num_ctx": num_ctx, "runs": runs, "rows": rows, "summary": _summary(rows),
-                      "wait_advice": wait_advice(rows, max_wait, limit, mlx=is_mlx,
-                                                limit_is_memory=capacity is not None and not (native and native < capacity))})
-    finally:
-        _bench_lock.release()
