@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m3-pro-36gb",
+  "match": {
+    "gpu_name_contains": "Apple M3 Pro"
+  },
+  "hardware": {
+    "total_ram_gb": 36.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 150.0,
+    "ddr_bandwidth_gbps": 150.0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m5-max-40gpu-48gb",
+  "match": {
+    "gpu_name_contains": "Apple M5 Max"
+  },
+  "hardware": {
+    "total_ram_gb": 48.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 614.0,
+    "ddr_bandwidth_gbps": 614.0
+  }
+}

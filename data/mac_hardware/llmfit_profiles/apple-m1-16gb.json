@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m1-16gb",
+  "match": {
+    "gpu_name_contains": "Apple M1"
+  },
+  "hardware": {
+    "total_ram_gb": 16.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 68.25,
+    "ddr_bandwidth_gbps": 68.25
+  }
+}

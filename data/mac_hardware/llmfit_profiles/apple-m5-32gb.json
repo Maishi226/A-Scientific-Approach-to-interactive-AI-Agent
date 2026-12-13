@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m5-32gb",
+  "match": {
+    "gpu_name_contains": "Apple M5"
+  },
+  "hardware": {
+    "total_ram_gb": 32.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 153.0,
+    "ddr_bandwidth_gbps": 153.0
+  }
+}

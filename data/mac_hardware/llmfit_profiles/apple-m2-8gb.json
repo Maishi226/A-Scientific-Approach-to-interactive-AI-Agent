@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m2-8gb",
+  "match": {
+    "gpu_name_contains": "Apple M2"
+  },
+  "hardware": {
+    "total_ram_gb": 8.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 100.0,
+    "ddr_bandwidth_gbps": 100.0
+  }
+}

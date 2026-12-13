@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m2-ultra-192gb",
+  "match": {
+    "gpu_name_contains": "Apple M2 Ultra"
+  },
+  "hardware": {
+    "total_ram_gb": 192.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 800.0,
+    "ddr_bandwidth_gbps": 800.0
+  }
+}

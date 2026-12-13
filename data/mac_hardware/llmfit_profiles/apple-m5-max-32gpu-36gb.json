@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m5-max-32gpu-36gb",
+  "match": {
+    "gpu_name_contains": "Apple M5 Max"
+  },
+  "hardware": {
+    "total_ram_gb": 36.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 460.0,
+    "ddr_bandwidth_gbps": 460.0
+  }
+}

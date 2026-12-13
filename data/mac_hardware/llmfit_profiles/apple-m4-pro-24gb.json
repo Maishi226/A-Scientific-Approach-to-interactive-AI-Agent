@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "apple-m4-pro-24gb",
+  "match": {
+    "gpu_name_contains": "Apple M4 Pro"
+  },
+  "hardware": {
+    "total_ram_gb": 24.0,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 273.0,
+    "ddr_bandwidth_gbps": 273.0
+  }
+}
