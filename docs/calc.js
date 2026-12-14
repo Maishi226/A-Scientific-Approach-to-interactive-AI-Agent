@@ -158,7 +158,7 @@
     "to q8_0 or q4_0, qwen3.5:9b (MLX) used exactly the same memory as with the default 16-bit cache.";
 
   function tooLong(numCtx, native) {
-    return { fits: false, message: `The task needs about ${fmtK(numCtx)} tokens, but this model supports at most ` +
+    return { fits: false, reason: "too_long", num_ctx: numCtx, native, message: `The task needs about ${fmtK(numCtx)} tokens, but this model supports at most ` +
       `${num(native)}. Shorten the input (split it, summarise it, or retrieve only the relevant parts).` };
   }
 
@@ -176,13 +176,14 @@
         const numCtx = roundUp(need);
         rec = layout.native && numCtx > layout.native
           ? Object.assign({ need }, tooLong(numCtx, layout.native))
-          : { need, fits: true, mlx: true, num_ctx: null,
+          : { need, fits: true, mlx: true, num_ctx: null, reason: "mlx",
               message: `Ollama's MLX engine takes your whole ${num(need)}-token request (input + output). There is nothing to set.` };
       }
       return Object.assign(base, {
         weights_gb: weightsGb, projector_gb: 0, memory_predicted: false, mlx_measured: c.mlx_measured || null,
         layout_lines: [], kv_types: ["f16"], capacity: {}, table: [],
-        notes: [MLX_NOT_PREDICTED, MLX_NUM_CTX, MLX_KV], recommendation: rec,
+        notes: [MLX_NOT_PREDICTED, MLX_NUM_CTX, MLX_KV],
+        note_ids: [{ id: "mlx_not_predicted" }, { id: "mlx_num_ctx" }, { id: "mlx_kv" }], recommendation: rec,
       });
     }
 
@@ -202,7 +203,11 @@
       return { tokens, label: fmtK(tokens), beyond_native: Boolean(layout.native && tokens > layout.native), cells };
     });
 
-    const notes = [];
+    const notes = [], noteIds = [];
+    if (kvBudget <= 0) noteIds.push({ id: "model_too_big" });
+    if (layout.native && layout.native < TABLE_LENGTHS[TABLE_LENGTHS.length - 1]) noteIds.push({ id: "native", native: layout.native });
+    noteIds.push({ id: "kv_quant" });
+    if (projectorGb) noteIds.push({ id: "vision", gb: projectorGb });
     if (kvBudget <= 0) notes.push("The model itself does not fit in the GPU memory budget, so no context length " +
                                   "fits. Pick a smaller or more compressed model.");
     if (layout.native && layout.native < TABLE_LENGTHS[TABLE_LENGTHS.length - 1]) {
@@ -224,7 +229,8 @@
       } else {
         const kv = kvNames.find((k) => capacity[k] >= numCtx);
         if (kv == null) {
-          rec = { need, fits: false, message: `The task needs about ${fmtK(numCtx)} tokens, more than this Mac can ` +
+          rec = { need, fits: false, reason: "too_big", num_ctx: numCtx, max: Math.max(...Object.values(capacity)),
+                  message: `The task needs about ${fmtK(numCtx)} tokens, more than this Mac can ` +
                   `hold for this model (at most ${num(Math.max(...Object.values(capacity)))} tokens). Shorten the ` +
                   "input or use a smaller model." };
         } else {
@@ -236,7 +242,7 @@
             : `Set num_ctx to ${num(numCtx)} with a ${kv} KV cache (the ${kv} memory figures follow llama.cpp's ` +
               "storage format but have not been checked by measurement yet): with the default f16 cache it would " +
               "not fit.";
-          rec = { need, fits: true, num_ctx: numCtx, kv_type: kv, kv_gb: kvGb, total_gb: modelGb + OVERHEAD + kvGb,
+          rec = { need, fits: true, reason: kv === "f16" ? "f16" : "quant", num_ctx: numCtx, kv_type: kv, kv_gb: kvGb, total_gb: modelGb + OVERHEAD + kvGb,
                   message, steps: applySteps(model.ollama_name, numCtx, kv) };
         }
       }
@@ -244,8 +250,11 @@
     return Object.assign(base, {
       weights_gb: weightsGb, projector_gb: projectorGb, memory_predicted: true,
       layout_lines: describeLayout(layout, BPE.f16, "f16"),
+      layout: { n_full: layout.n_full, n_swa: layout.n_swa, n_fixed: layout.n_fixed, window: layout.window,
+                kib_per_token: roundHalfEven(BPE.f16 * layout.full / 1024),
+                window_unknown: (layout.note || "").includes("overestimates"), note: layout.note },
       kv_budget_gb: Math.max(0, kvBudget / GB),
-      kv_types: kvNames, capacity, table, notes, recommendation: rec,
+      kv_types: kvNames, capacity, table, notes, note_ids: noteIds, recommendation: rec,
     });
   }
 

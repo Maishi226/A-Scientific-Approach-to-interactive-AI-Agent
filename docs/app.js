@@ -1,13 +1,33 @@
 // Local Model Config Helper website: page code. All calculations are in calc.js; all data is in data/*.json.
+// Two languages: English and Chinese. Fixed texts are in index.html (class "en" / "zh"); texts made here use L().
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { models: [], macs: null, rankings: null, config: null, fit: null, flAll: false };
+const state = { models: [], macs: null, rankings: null, config: null, fit: null, flAll: false, need: null,
+                lang: "en" };
+
+// ---------- language ----------
+function L(en, zh) { return state.lang === "zh-CN" ? zh : en; }
+function setLang(lang) {
+  state.lang = lang === "zh-CN" ? "zh-CN" : "en";
+  document.documentElement.lang = state.lang;
+  store("ctx_tool_lang", state.lang);
+  for (const b of document.querySelectorAll(".langs button")) b.classList.toggle("active", b.dataset.lang === state.lang);
+  document.title = L("Local Model Config Helper · Find a local model for your Mac and set its context length",
+                     "本地模型配置助手 · 找到适合你 Mac 的本地模型并设置上下文长度");
+  $("fl-filter").placeholder = L("Filter, e.g. qwen, coding, 8b", "筛选，例如 qwen、coding、8b");
+  $("need").placeholder = L("input + output, e.g. 6000", "输入 + 输出，例如 6000");
+  if (state.macs) { setupMacPicker(true); renderAll(); }
+}
+function zhBins(s) {
+  return s.replace(/(\d+)- or (\d+)-core/g, "$1 或 $2 核").replace(/(\d+)-core/g, "$1 核").replace(/, /g, "，");
+}
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) =>
     ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 }
 function kLabel(tokens) { const k = tokens / 1024; return (Number.isInteger(k) ? k : k.toFixed(1)) + "K"; }
+const num = (n) => Math.round(n).toLocaleString("en-US");
 // Memory figures are binary GiB (1 GiB = 1.074 GB). Only download sizes are decimal GB, as `ollama list` shows.
 function gb(x) { return x == null ? "?" : (x >= 10 ? x.toFixed(1) : x.toFixed(2)) + " GiB"; }
 function showError(id, message) { const el = $(id); el.textContent = message || ""; el.classList.toggle("hidden", !message); }
@@ -20,26 +40,42 @@ async function getJSON(url, optional) {
   return res.json();
 }
 
-// ---------- 1. Your Mac ----------
-function chipLabel(c) { return `${c.chip} (${c.bins})`; }
+function renderAll() {
+  renderMac();
+  renderFitList();
+  fillModelSelect();
+}
 
-function setupMacPicker() {
-  const chips = state.macs.chips;
-  $("chip").innerHTML = '<option value="">Choose your chip...</option>' +
-    chips.map((c) => `<option value="${esc(c.id)}">${esc(chipLabel(c))}</option>`).join("");
+// ---------- 1. Your Mac ----------
+function chipLabel(c) { return `${c.chip} (${L(c.bins, zhBins(c.bins))})`; }
+
+function setupMacPicker(keepSelection) {
+  const chip = keepSelection ? $("chip").value : null;
+  const mem = keepSelection ? $("memory").value : null;
+  $("chip").innerHTML = `<option value="">${L("Choose your chip...", "选择芯片…")}</option>` +
+    state.macs.chips.map((c) => `<option value="${esc(c.id)}">${esc(chipLabel(c))}</option>`).join("");
+  if (keepSelection) {
+    $("chip").value = chip || "";
+    fillMemoryOptions(mem);
+    return;
+  }
   const last = recall("ctx_tool_mac");
   const cfg = last && state.macs.configs.find((x) => x.profile === last);
   if (cfg) { $("chip").value = cfg.chip_id; fillMemory(cfg.profile); }
+  else fillMemoryOptions(null);
 }
 
-function fillMemory(selected) {
-  const chipId = $("chip").value;
-  const configs = state.macs.configs.filter((x) => x.chip_id === chipId);
+function fillMemoryOptions(selected) {
+  const configs = state.macs.configs.filter((x) => x.chip_id === $("chip").value);
   $("memory").disabled = !configs.length;
   $("memory").innerHTML = configs.length
     ? configs.map((x) => `<option value="${esc(x.profile)}">${x.memory_gb} GB</option>`).join("")
-    : '<option value="">Choose a chip first</option>';
+    : `<option value="">${L("Choose a chip first", "请先选择芯片")}</option>`;
   if (selected) $("memory").value = selected;
+}
+
+function fillMemory(selected) {
+  fillMemoryOptions(selected);
   chooseMac($("memory").value || null);
 }
 
@@ -47,9 +83,7 @@ function chooseMac(profile) {
   state.config = profile ? state.macs.configs.find((x) => x.profile === profile) : null;
   state.flAll = false;
   if (state.config) store("ctx_tool_mac", profile);
-  renderMac();
-  renderFitList();
-  fillModelSelect();
+  renderAll();
 }
 
 function renderMac() {
@@ -62,21 +96,26 @@ function renderMac() {
   const pct = Math.round(u.fraction * 100);
   const fact = (k, v, s) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div>` +
                              (s ? `<div class="s">${s}</div>` : "") + `</div>`;
+  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
   $("mac-facts").innerHTML =
-    fact("Memory", `${cfg.memory_gb} GB`, `<a href="${esc(chip.memory_source)}" target="_blank" rel="noopener">Apple Tech Specs</a>`) +
-    fact("GPU can use (about)", gb(cfg.gpu_usable_gb),
+    fact(L("Memory", "内存"), `${cfg.memory_gb} GB`, link(chip.memory_source, L("Apple Tech Specs", "Apple 技术规格"))) +
+    fact(L("GPU can use (about)", "GPU 可用（约）"), gb(cfg.gpu_usable_gb),
          cfg.gpu_usable_measured
-           ? `<span class="tag-ok">Measured</span> on this Mac type (${pct}%)`
-           : `<span class="tag-untested">Not tested</span> ${pct}% of memory, suggested`) +
-    fact("Memory bandwidth", `${cfg.bandwidth_gbps} GB/s`,
+           ? `<span class="tag-ok">${L("Measured", "实测")}</span> ${L(`on this Mac type (${pct}%)`, `在这种 Mac 上（${pct}%）`)}`
+           : `<span class="tag-untested">${L("Not tested", "未测试")}</span> ${L(`${pct}% of memory, suggested`, `按内存的 ${pct}% 估计`)}`) +
+    fact(L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`,
          chip.bandwidth_official
-           ? `<a href="${esc(chip.bandwidth_source)}" target="_blank" rel="noopener">Apple</a>; sets how fast the model writes`
-           : `Not published by Apple; <a href="${esc(chip.bandwidth_source)}" target="_blank" rel="noopener">AnandTech's figure</a>`);
+           ? `${link(chip.bandwidth_source, "Apple")}${L("; sets how fast the model writes", "；决定模型生成的速度")}`
+           : L(`Not published by Apple; ${link(chip.bandwidth_source, "AnandTech's figure")}`,
+               `Apple 没有公布；${link(chip.bandwidth_source, "AnandTech 的数据")}`));
   const m = u.measured;
-  $("usable-note").innerHTML = `<strong>Your Mac's memory is not all usable by the GPU.</strong>
-    macOS lets the GPU use only part of it. We measured one Mac: on an ${esc(m.chip)} with ${m.memory_gb} GB, the GPU
-    could use ${gb(m.memory_gb * u.fraction)} (${pct}%), the same limit Ollama uses. We have not tested other Macs, so for them we
-    suggest counting on about ${pct}% of the memory; the real value may be a little higher or lower.`;
+  const measured = gb(m.memory_gb * u.fraction);
+  $("usable-note").innerHTML = L(
+    `<strong>Your Mac's memory is not all usable by the GPU.</strong> macOS lets the GPU use only part of it. We
+     measured one Mac: on an ${esc(m.chip)} with ${m.memory_gb} GB, the GPU could use ${measured} (${pct}%), the same
+     limit Ollama uses. We have not tested other Macs, so for them we suggest counting on about ${pct}% of the memory;
+     the real value may be a little higher or lower.`,
+    `<strong>Mac 的内存并不是全部都能给 GPU 用。</strong>macOS 只让 GPU 使用其中一部分。我们实测了一台 Mac：${m.memory_gb} GB 的 ${esc(m.chip)}，GPU 可以用 ${measured}（${pct}%），和 Ollama 使用的上限相同。其他 Mac 我们没有测过，所以建议按内存的约 ${pct}% 估计；实际值可能略高或略低。`);
 }
 
 // ---------- 2. Models that fit ----------
@@ -95,16 +134,23 @@ function renderFitList() {
   const ranking = rankingFor(cfg.profile);
   state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, ranking ? ranking.models : null);
   const d = state.fit;
+  const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
-  let status = `${d.models.length} of the ${state.models.length} models in our list fit on this Mac's GPU ` +
-    `(about ${gb(cfg.gpu_usable_gb)}): llama.cpp models with at least ${kLabel(Calc.MIN_USEFUL_CTX)} of context; ` +
-    `for MLX builds only the model itself is checked, since MLX memory cannot be predicted yet.`;
+  let status = L(
+    `${n} of the ${total} models in our list fit on this Mac's GPU (about ${gb(cfg.gpu_usable_gb)}): llama.cpp models
+     with at least ${minK} of context; for MLX builds only the model itself is checked, since MLX memory cannot be
+     predicted yet.`,
+    `我们列表里的 ${total} 个模型中，有 ${n} 个装得下这台 Mac 的 GPU（约 ${gb(cfg.gpu_usable_gb)}）：llama.cpp 模型要求至少放得下${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`);
   if (!ranking) {
-    status += `<div class="notice"><strong>No llmfit ranking for this Mac yet.</strong> Models are listed by size.</div>`;
+    status += `<div class="notice">${L("<strong>No llmfit ranking for this Mac yet.</strong> Models are listed by size.",
+                                      "<strong>这台 Mac 还没有 llmfit 排名。</strong>模型按大小排列。")}</div>`;
   } else {
-    status += ` Ordered by llmfit's score (${esc(state.rankings.llmfit_version)}, computed ` +
-      `${esc(state.rankings.created)} for this Mac): it scored ${d.scored} of them` +
-      (d.scored < d.models.length ? "; the rest are listed after, by size." : ".");
+    const v = esc(state.rankings.llmfit_version), c = esc(state.rankings.created);
+    status += L(
+      ` Ordered by llmfit's score (${v}, computed ${c} for this Mac): it scored ${d.scored} of them` +
+        (d.scored < n ? "; the rest are listed after, by size." : "."),
+      ` 按 llmfit 的评分排序（${v}，${c} 针对这台 Mac 计算）：其中 ${d.scored} 个有评分` +
+        (d.scored < n ? "，其余的排在后面，按大小排列。" : "。"));
   }
   $("fl-status").innerHTML = status;
 
@@ -114,31 +160,38 @@ function renderFitList() {
   const shown = (state.flAll || q) ? rows : rows.slice(0, FL_SHOW);
   const more = $("fl-more");
   more.classList.toggle("hidden", !!q || rows.length <= FL_SHOW);
-  more.textContent = state.flAll ? "Show fewer" : `Show all ${rows.length}`;
+  more.textContent = state.flAll ? L("Show fewer", "收起") : L(`Show all ${rows.length}`, `显示全部 ${rows.length} 个`);
   if (!rows.length) {
-    $("fl-table").innerHTML = `<tbody><tr><td class="muted">${q ? "No model matches this filter." :
-      "No model in our list fits this Mac."}</td></tr></tbody>`;
+    $("fl-table").innerHTML = `<tbody><tr><td class="muted">${q ? L("No model matches this filter.", "没有符合筛选条件的模型。") :
+      L("No model in our list fits this Mac.", "我们列表里没有装得下这台 Mac 的模型。")}</td></tr></tbody>`;
     return;
   }
-  let html = `<thead><tr><th>Model</th><th class="num">Download</th><th class="num">Longest context on GPU</th>` +
-             (ranking ? `<th class="num">llmfit score</th>` : "") + `<th>Get it</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th>${L("Model", "模型")}</th><th class="num">${L("Download", "下载大小")}</th>` +
+             `<th class="num">${L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
+             (ranking ? `<th class="num">${L("llmfit score", "llmfit 评分")}</th>` : "") +
+             `<th>${L("Get it", "下载")}</th></tr></thead><tbody>`;
   for (const m of shown) {
     const mt = m.mlx_measured_top;
     const ctx = m.max_ctx == null
-      ? (mt ? `<span class="small">Measured: ${Number(mt.max_gib).toFixed(1)} GiB at ${Number(mt.input_tokens).toLocaleString("en-US")} tokens</span>` +
+      ? (mt ? `<span class="small">${L(`Measured: ${Number(mt.max_gib).toFixed(1)} GiB at ${num(mt.input_tokens)} tokens`,
+                                       `实测：${num(mt.input_tokens)} tokens 时 ${Number(mt.max_gib).toFixed(1)} GiB`)}</span>` +
               `<div class="small muted">${esc(mt.device || "")}</div>`
-            : '<span class="small muted">No data</span>')
+            : `<span class="small muted">${L("No data", "无数据")}</span>`)
       : (m.max_ctx_is_low_estimate ? "&ge; " : "") + kLabel(m.max_ctx) +
-        (m.native_ctx && m.max_ctx >= m.native_ctx ? ' <span class="small muted">(model max)</span>' : "");
+        (m.native_ctx && m.max_ctx >= m.native_ctx ? ` <span class="small muted">${L("(model max)", "（模型上限）")}</span>` : "");
+    const mlxTags = m.runner === "mlx"
+      ? ` <span class="tag-mlx" title="${esc(L("MLX version: the longer the input, the more memory it uses.",
+                                              "MLX 版本：输入越长，占用内存越多。"))}">MLX</span>` +
+        ` <span class="tag-easy">${L("No num_ctx needed", "无需设置 num_ctx")}</span>` : "";
     html += `<tr><td><div class="mname">${esc(m.hf_name || m.name)}</div>` +
       (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") +
-      `<div class="small muted">${esc(m.ollama_name)}${m.runner === "mlx" ? ' <span class="tag-mlx" title="MLX version: the longer the input, the more memory it uses.">MLX</span> <span class="tag-easy">No num_ctx needed</span>' : ""}` +
+      `<div class="small muted">${esc(m.ollama_name)}${mlxTags}` +
       ` · ${esc(m.parameter_count || "")}${m.use_case ? " · llmfit: " + esc(m.use_case) : ""}</div></td>` +
       `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
       `<td class="num">${ctx}</td>` +
       (ranking ? `<td class="num">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
-      `<td><code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">Copy</button>` +
-      `<button type="button" class="secondary copy" data-use="${esc(m.name)}">Set num_ctx &rarr;</button></td></tr>`;
+      `<td><code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">${L("Copy", "复制")}</button>` +
+      `<button type="button" class="secondary copy" data-use="${esc(m.name)}">${L("Set num_ctx &rarr;", "设置 num_ctx &rarr;")}</button></td></tr>`;
   }
   $("fl-table").innerHTML = html + "</tbody>";
 }
@@ -147,12 +200,12 @@ $("fl-table").addEventListener("click", async (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   if (btn.dataset.copy) {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
-    catch (err) { btn.textContent = "Select and copy"; }
-    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = L("Copied", "已复制"); }
+    catch (err) { btn.textContent = L("Select and copy", "请手动复制"); }
+    setTimeout(() => { btn.textContent = L("Copy", "复制"); }, 1500);
   } else if (btn.dataset.use) {
     $("model").value = btn.dataset.use;
-    $("rec").innerHTML = ""; $("need").value = "";
+    state.need = null; $("need").value = "";
     renderPlan();
     location.hash = "#tune";
   }
@@ -175,16 +228,84 @@ function fillModelSelect() {
   const fits = state.fit ? state.fit.models : [];
   $("model-nomac").classList.toggle("hidden", !!state.config);
   select.disabled = !fits.length;
-  select.innerHTML = !state.config ? '<option value="">Choose your Mac on page 1 first</option>'
-    : '<option value="">Choose a model...</option>' +
+  select.innerHTML = !state.config ? `<option value="">${L("Choose your Mac on page 1 first", "请先在第 1 页选择你的 Mac")}</option>`
+    : `<option value="">${L("Choose a model...", "选择模型…")}</option>` +
       fits.map((m) => `<option value="${esc(m.name)}">${esc(m.ollama_name)} — ${esc(m.hf_name)}</option>`).join("");
   if (keep && fits.some((m) => m.name === keep)) select.value = keep;
-  renderPlan();
+  renderPlan(state.need);
 }
 
 function selectedModel() {
   const name = $("model").value;
   return name ? state.models.find((m) => m.name === name) : null;
+}
+
+// ---------- 4. Memory by context length: texts ----------
+function layoutLines(lay) {
+  const total = lay.n_full + lay.n_swa + lay.n_fixed;
+  const lines = [];
+  if (lay.n_swa || lay.n_fixed) {
+    const parts = [L(`${lay.n_full} of ${total} layers keep notes for every input token`,
+                     `${total} 层中有 ${lay.n_full} 层为每个输入 token 都记一份`)];
+    if (lay.n_swa) parts.push(L(`${lay.n_swa} keep notes only for the last ${num(lay.window)} tokens`,
+                                `${lay.n_swa} 层只记最近 ${num(lay.window)} 个 token`));
+    if (lay.n_fixed) parts.push(L(`${lay.n_fixed} keep a fixed-size state that does not grow`,
+                                  `${lay.n_fixed} 层保存固定大小的状态，不会增长`));
+    lines.push(parts.join(L("; ", "；")) + L(".", "。"));
+  } else {
+    lines.push(L(`All ${total} layers keep notes for every input token.`, `全部 ${total} 层都为每个输入 token 记一份。`));
+  }
+  lines.push(L(`Each extra token costs about ${num(lay.kib_per_token)} KiB (f16 KV cache) once the input is long.`,
+               `输入较长时，每多一个 token 约多占 ${num(lay.kib_per_token)} KiB（f16 KV 缓存）。`));
+  if (lay.note) lines.push(lay.window_unknown
+    ? L(lay.note, `模型有 ${num(lay.window)} token 的滑动窗口，但文件没写清哪些层使用它，所以按全部层都是全注意力计算（会高估内存）。`)
+    : lay.note);
+  return lines;
+}
+
+function noteText(n) {
+  switch (n.id) {
+    case "model_too_big": return L("The model itself does not fit in the GPU memory budget, so no context length fits. Pick a smaller or more compressed model.",
+                                   "模型本身就放不进 GPU 内存预算，所以任何上下文长度都放不下。请换一个更小或压缩程度更高的模型。");
+    case "native": return L(`This model supports up to ${num(n.native)} tokens. Longer rows are shown for memory only; the model cannot use that much input.`,
+                            `这个模型最多支持 ${num(n.native)} 个 token。更长的行只是列出内存供参考，模型用不了那么长的输入。`);
+    case "kv_quant": return L("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower answer quality on long inputs. Their memory figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value instead of 2) but have not been checked by measurement yet.",
+                              "q8_0 和 q4_0 用更少的内存存 KV 缓存，但只有用 OLLAMA_FLASH_ATTENTION=1 和 OLLAMA_KV_CACHE_TYPE 启动 Ollama 时才会生效，长输入时可能降低回答质量。它们的内存数字按 llama.cpp 的存储格式计算（每个值 1.0625 和 0.5625 字节，f16 是 2 字节），还没有实测验证。");
+    case "vision": return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size: Ollama loads it onto the GPU together with the model.`,
+                            `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小：Ollama 会把它和模型一起加载到 GPU 上。`);
+    case "mlx_not_predicted": return L(
+      "MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) it followed the formula up to about 8K tokens of input. Above 8K it no longer did: qwen3.5 grew 1.2 to 1.3 times faster than the formula, and gemma4:12b jumped in steps of 0.3125 GiB (320 MiB): repeats at the same length sometimes landed on different steps, e.g. 7.90 vs 8.22 GiB at about 9,760 tokens; between the steps it grew about as the formula says. We have not pinned down why, so we show no predicted figures rather than wrong ones. Where we measured a model ourselves, the measurements are shown below.",
+      "MLX 的内存目前无法预测。我们的实测（gemma4:12b、qwen3.5:4b、qwen3.5:9b）显示，输入在大约 8K token 以内时符合公式；超过 8K 就不符合了：qwen3.5 比公式长得快 1.2 到 1.3 倍，gemma4:12b 按 0.3125 GiB（320 MiB）一级一级地跳：同样长度重复测试，有时落在不同的台阶上，例如约 9,760 token 时 7.90 和 8.22 GiB；台阶之间则大致符合公式。原因还没查清，所以我们宁可不给预测，也不给错误的数字。我们亲自测过的模型，实测数据列在下面。");
+    case "mlx_num_ctx": return L("Why num_ctx is not needed (measured): with num_ctx 2048, gemma4:12b, qwen3.5:4b and qwen3.5:9b still read a ~4,000-token input whole, and their memory did not change with num_ctx.",
+                                 "为什么不需要 num_ctx（实测）：num_ctx 设为 2048 时，gemma4:12b、qwen3.5:4b 和 qwen3.5:9b 依然把约 4,000 token 的输入完整读完，内存也不随 num_ctx 变化。");
+    case "mlx_kv": return L("Ollama's KV cache setting has no effect on MLX models (measured): with OLLAMA_KV_CACHE_TYPE set to q8_0 or q4_0, qwen3.5:9b (MLX) used exactly the same memory as with the default 16-bit cache.",
+                            "Ollama 的 KV 缓存设置对 MLX 模型无效（实测）：OLLAMA_KV_CACHE_TYPE 设为 q8_0 或 q4_0 时，qwen3.5:9b（MLX）占用的内存和默认 16 位缓存完全一样。");
+    default: return "";
+  }
+}
+
+function recText(r) {
+  switch (r.reason) {
+    case "too_long": return L(`The task needs about ${kLabel(r.num_ctx)} tokens, but this model supports at most ${num(r.native)}. Shorten the input (split it, summarise it, or retrieve only the relevant parts).`,
+                              `这个任务需要约 ${kLabel(r.num_ctx)} 个 token，但这个模型最多支持 ${num(r.native)} 个。请缩短输入（拆分、先总结，或只检索相关部分）。`);
+    case "too_big": return L(`The task needs about ${kLabel(r.num_ctx)} tokens, more than this Mac can hold for this model (at most ${num(r.max)} tokens). Shorten the input or use a smaller model.`,
+                             `这个任务需要约 ${kLabel(r.num_ctx)} 个 token，超过了这台 Mac 为这个模型能装下的上限（最多 ${num(r.max)} 个）。请缩短输入或换一个更小的模型。`);
+    case "mlx": return L(`Ollama's MLX engine takes your whole ${num(r.need)}-token request (input + output). There is nothing to set.`,
+                         `Ollama 的 MLX 引擎会完整处理你这次 ${num(r.need)} token 的请求（输入 + 输出），什么都不用设置。`);
+    case "f16": return L(`Set num_ctx to ${num(r.num_ctx)}: enough for ${num(r.need)} tokens, and no bigger. llama.cpp reserves the whole window when the model loads, so every extra token of num_ctx costs memory even if you never use it.`,
+                         `把 num_ctx 设为 ${num(r.num_ctx)}：够 ${num(r.need)} 个 token 用，而且不多。llama.cpp 加载模型时就会为整个窗口预留内存，所以 num_ctx 每多一个 token 都要占内存，用不用都一样。`);
+    case "quant": return L(`Set num_ctx to ${num(r.num_ctx)} with a ${r.kv_type} KV cache (the ${r.kv_type} memory figures follow llama.cpp's storage format but have not been checked by measurement yet): with the default f16 cache it would not fit.`,
+                           `把 num_ctx 设为 ${num(r.num_ctx)}，并使用 ${r.kv_type} KV 缓存（${r.kv_type} 的内存数字按 llama.cpp 的存储格式计算，还没有实测验证）：用默认的 f16 缓存放不下。`);
+    default: return r.message;
+  }
+}
+
+function stepTitle(t) {
+  const zh = { "In an interactive session": "在交互式会话里", "In a Modelfile (then run ollama create)": "写进 Modelfile（然后运行 ollama create）",
+               "In an API request body": "在 API 请求里" };
+  if (zh[t]) return L(t, zh[t]);
+  const m = t.match(/^First, restart Ollama with a (\S+) KV cache$/);
+  return m ? L(t, `先用 ${m[1]} KV 缓存重启 Ollama`) : t;
 }
 
 // ---------- 4. Memory by context length ----------
@@ -193,116 +314,132 @@ function renderMeasured(m) {
   box.classList.toggle("hidden", !m);
   if (!m) { box.innerHTML = ""; return; }
   const rows = m.rows.slice().sort((a, b) => a.input_tokens - b.input_tokens);
+  const top = num(rows[rows.length - 1].input_tokens);
   box.innerHTML =
-    `<h3 style="margin:14px 0 6px">Measured memory (not a prediction)</h3>` +
+    `<h3 style="margin:14px 0 6px">${L("Measured memory (not a prediction)", "实测内存（不是预测）")}</h3>` +
     `<div style="overflow-x:auto"><table aria-label="Measured memory of this MLX model"><thead><tr>` +
-    `<th class="num">Input tokens</th><th class="num">Memory (highest run)</th><th class="num">Runs</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td class="num">${Number(r.input_tokens).toLocaleString("en-US")}</td>` +
+    `<th class="num">${L("Input tokens", "输入 token 数")}</th><th class="num">${L("Memory (highest run)", "内存（取最高一次）")}</th>` +
+    `<th class="num">${L("Runs", "次数")}</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td class="num">${num(r.input_tokens)}</td>` +
                     `<td class="num">${Number(r.max_gib).toFixed(2)} GiB</td><td class="num">${r.runs}</td></tr>`).join("") +
     `</tbody></table></div><ul class="small muted" style="margin-top:8px">` +
-    `<li>Measured on one Mac only (${esc(m.device)}, ${esc(m.date)}). Other Macs may give different numbers.</li>` +
-    `<li>This is memory right after the request finished, not the peak while the input was being read, which may be higher.</li>` +
+    `<li>${L(`Measured on one Mac only (${esc(m.device)}, ${esc(m.date)}). Other Macs may give different numbers.`,
+             `只在一台 Mac 上测过（${esc(m.device)}，${esc(m.date)}）。其他 Mac 的结果可能不同。`)}</li>` +
+    `<li>${L("This is memory right after the request finished, not the peak while the input was being read, which may be higher.",
+             "这是请求结束后马上测的内存，不是读取输入时的峰值，峰值可能更高。")}</li>` +
     (m.swap_note ? `<li>${esc(m.swap_note)}</li>` : "") +
-    `<li>Lengths we did not test are not shown. Above ${Number(rows[rows.length - 1].input_tokens).toLocaleString("en-US")} tokens we have no data.</li></ul>`;
+    `<li>${L(`Lengths we did not test are not shown. Above ${top} tokens we have no data.`,
+             `没测过的长度不列出。超过 ${top} 个 token 我们没有数据。`)}</li></ul>`;
 }
 
 function renderPlan(need) {
   const model = selectedModel();
   showError("plan-error", "");
   $("plan-card").classList.toggle("hidden", !model || !state.config);
-  if (!model || !state.config) return;
+  if (!model || !state.config) { $("rec").innerHTML = ""; return; }
   store("ctx_tool_model", model.name);
-  const p = Calc.plan(model, state.config.gpu_usable_gb, need == null ? null : need);
+  state.need = need == null ? null : need;
+  const p = Calc.plan(model, state.config.gpu_usable_gb, state.need);
   const mlx = p.runner === "mlx";
   const fact = (k, v, s, cls) => `<div class="fact ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>` +
                                  (s ? `<div class="s">${s}</div>` : "") + `</div>`;
+  const pct = Math.round(state.macs.gpu_usable.fraction * 100);
   $("plan-sub").innerHTML =
-    fact("Model", esc(p.model), esc(p.hf_name), "wide") +
-    fact("Engine", mlx ? "MLX" : "GGUF / llama.cpp") +
-    fact("Model size", gb(p.weights_gb + (p.projector_gb || 0)),
-         (p.projector_gb ? `incl. vision part ${gb(p.projector_gb)} · ` : "") + `+ runtime ${gb(p.overhead_gb)}`) +
-    fact("Supports up to", `${p.native_ctx ? p.native_ctx.toLocaleString("en-US") : "?"} tokens`) +
-    fact("The GPU can use", gb(p.gpu_limit_gb),
-         state.config.gpu_usable_measured ? "measured on this Mac type" : `about ${Math.round(state.macs.gpu_usable.fraction * 100)}%, not tested`);
+    fact(L("Model", "模型"), esc(p.model), esc(p.hf_name), "wide") +
+    fact(L("Engine", "运行方式"), mlx ? "MLX" : "GGUF / llama.cpp") +
+    fact(L("Model size", "模型大小"), gb(p.weights_gb + (p.projector_gb || 0)),
+         (p.projector_gb ? L(`incl. vision part ${gb(p.projector_gb)} · `, `含视觉部分 ${gb(p.projector_gb)} · `) : "") +
+         L(`+ runtime ${gb(p.overhead_gb)}`, `+ 运行开销 ${gb(p.overhead_gb)}`)) +
+    fact(L("Supports up to", "最多支持"), `${p.native_ctx ? num(p.native_ctx) : "?"} tokens`) +
+    fact(L("The GPU can use", "GPU 可用"), gb(p.gpu_limit_gb),
+         state.config.gpu_usable_measured ? L("measured on this Mac type", "在这种 Mac 上实测")
+                                          : L(`about ${pct}%, not tested`, `约 ${pct}%，未测试`));
 
   $("plan-engine").innerHTML = mlx
-    ? `<strong class="big">With this model you don't need to worry about num_ctx.</strong>
-       It reads your whole input and uses memory only for the text actually in the conversation.
-       <div class="small" style="margin-top:6px">Measured: with nothing set, Gemma 4 12B (MLX) read a 20,664-token
-       document and answered correctly.</div>`
-    : `<strong class="big">This model needs num_ctx.</strong>
-       It takes the memory for the whole num_ctx as soon as it loads, however short your input is. So set
-       num_ctx just big enough for your task: this page tells you how much.
-       <div class="small" style="margin-top:6px">If you don't set it, Ollama uses 4,096 tokens and refuses longer
-       inputs with an error (measured with Gemma 4 12B on a 16 GB Mac; the default may differ with other Ollama
-       versions or Macs).</div>`;
-  if (p.layout_lines.length) $("plan-engine").innerHTML +=
-    `<details class="more"><summary>Model details</summary><ul class="layout small">` +
-    p.layout_lines.map((l) => `<li>${esc(l)}</li>`).join("") + `</ul></details>`;
+    ? L(`<strong class="big">With this model you don't need to worry about num_ctx.</strong>
+         It reads your whole input and uses memory only for the text actually in the conversation.
+         <div class="small" style="margin-top:6px">Measured: with nothing set, Gemma 4 12B (MLX) read a 20,664-token
+         document and answered correctly.</div>`,
+        `<strong class="big">这个模型不需要操心 num_ctx。</strong>它会完整读取你的输入，内存只随对话里实际的内容增长。<div class="small" style="margin-top:6px">实测：什么都不设，Gemma 4 12B（MLX）读完了 20,664 token 的文档，并回答正确。</div>`)
+    : L(`<strong class="big">This model needs num_ctx.</strong>
+         It takes the memory for the whole num_ctx as soon as it loads, however short your input is. So set
+         num_ctx just big enough for your task: this page tells you how much.
+         <div class="small" style="margin-top:6px">If you don't set it, Ollama uses 4,096 tokens and refuses longer
+         inputs with an error (measured with Gemma 4 12B on a 16 GB Mac; the default may differ with other Ollama
+         versions or Macs).</div>`,
+        `<strong class="big">这个模型需要设置 num_ctx。</strong>它一加载就按整个 num_ctx 占用内存，不管你的输入有多短。所以 num_ctx 要设得刚好够你的任务用：这一页会告诉你设多少。<div class="small" style="margin-top:6px">如果不设置，Ollama 默认用 4,096 个 token，更长的输入会直接报错（在 16 GB 的 Mac 上用 Gemma 4 12B 实测；其他 Ollama 版本或 Mac 上默认值可能不同）。</div>`);
+  if (p.layout) $("plan-engine").innerHTML +=
+    `<details class="more"><summary>${L("Model details", "模型结构")}</summary><ul class="layout small">` +
+    layoutLines(p.layout).map((l) => `<li>${esc(l)}</li>`).join("") + `</ul></details>`;
 
   const predicted = p.memory_predicted;
   $("plan-mem").classList.toggle("hidden", !predicted);
   $("plan-nomem").classList.toggle("hidden", predicted);
   renderMeasured(predicted ? null : p.mlx_measured);
+  const notes = p.note_ids.map(noteText);
   if (!predicted) {
-    $("plan-nomem").innerHTML = `<strong>Memory not predicted for MLX models yet.</strong> ${esc(p.notes[0])}`;
-    $("plan-notes").innerHTML = p.notes.slice(1).map((n) => `<li>${esc(n)}</li>`).join("");
+    $("plan-nomem").innerHTML = `<strong>${L("Memory not predicted for MLX models yet.", "MLX 模型的内存暂不预测。")}</strong> ${esc(notes[0])}`;
+    $("plan-notes").innerHTML = notes.slice(1).map((n) => `<li>${esc(n)}</li>`).join("");
   } else {
-    const kvLabel = { f16: "f16 (default)", q8_0: "q8_0", q4_0: "q4_0" };
-    let html = `<thead><tr><th>num_ctx (window you set)</th>` +
+    const kvLabel = { f16: L("f16 (default)", "f16（默认）"), q8_0: "q8_0", q4_0: "q4_0" };
+    let html = `<thead><tr><th>${L("num_ctx (window you set)", "num_ctx（你设置的窗口）")}</th>` +
       p.kv_types.map((k) => `<th>${kvLabel[k]}</th>`).join("") + "</tr></thead><tbody>";
     for (const row of p.table) {
-      html += `<tr><td><strong>${esc(row.label)}</strong><span class="tok">${row.tokens.toLocaleString("en-US")} tokens</span></td>`;
+      html += `<tr><td><strong>${esc(row.label)}</strong><span class="tok">${num(row.tokens)} tokens</span></td>`;
       for (const k of p.kv_types) {
         const c = row.cells[k];
         const cls = row.beyond_native ? "beyond" : (c.fits ? "fit" : "nofit");
-        const pct = Math.min(100, 100 * c.total_gb / p.gpu_limit_gb);
+        const pctBar = Math.min(100, 100 * c.total_gb / p.gpu_limit_gb);
         html += `<td><div class="cell ${cls}"><div class="t">${gb(c.total_gb)}</div>` +
-                `<div class="d">KV cache ${gb(c.kv_gb)}</div><div class="bar"><i style="width:${pct.toFixed(0)}%"></i></div></div></td>`;
+                `<div class="d">${L("KV cache", "KV 缓存")} ${gb(c.kv_gb)}</div><div class="bar"><i style="width:${pctBar.toFixed(0)}%"></i></div></div></td>`;
       }
       html += "</tr>";
     }
     $("plan-table").innerHTML = html + "</tbody>";
-    $("plan-capacity").innerHTML = `<div class="cap-title">Largest num_ctx that fits</div><div class="cap-row">` +
+    $("plan-capacity").innerHTML = `<div class="cap-title">${L("Largest num_ctx that fits", "放得下的最大 num_ctx")}</div><div class="cap-row">` +
       p.kv_types.map((k) => `<div class="cap ${p.capacity[k] ? "" : "none"}"><div class="k">${kvLabel[k]}</div>` +
-        `<div class="v">${p.capacity[k] ? p.capacity[k].toLocaleString("en-US") + " tokens" : "none"}</div></div>`).join("") +
+        `<div class="v">${p.capacity[k] ? num(p.capacity[k]) + " tokens" : L("none", "放不下")}</div></div>`).join("") +
       "</div>";
-    $("plan-notes").innerHTML = p.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+    $("plan-notes").innerHTML = notes.map((n) => `<li>${esc(n)}</li>`).join("");
     const anyRed = p.table.some((row) => !row.beyond_native && p.kv_types.some((k) => !row.cells[k].fits));
     $("offload-warning").classList.toggle("hidden", !anyRed);
   }
-  if (need != null) renderRecommendation(p.recommendation);
+  renderRecommendation(p.recommendation);
 }
 
 function renderRecommendation(r) {
   if (!r) { $("rec").innerHTML = ""; return; }
   if (!r.fits) {
-    $("rec").innerHTML = `<div class="rec no"><strong>No setting fits.</strong> ${esc(r.message)}</div>`;
+    $("rec").innerHTML = `<div class="rec no"><strong>${L("No setting fits.", "没有能放下的设置。")}</strong> ${esc(recText(r))}</div>`;
     return;
   }
   if (r.mlx) {
-    $("rec").innerHTML = `<div class="rec ok"><div class="big">No num_ctx needed</div>
-      <p style="margin:4px 0 0">${esc(r.message)}</p></div>`;
+    $("rec").innerHTML = `<div class="rec ok"><div class="big">${L("No num_ctx needed", "无需设置 num_ctx")}</div>
+      <p style="margin:4px 0 0">${esc(recText(r))}</p></div>`;
     return;
   }
-  const steps = r.steps.map((s) => `<h4>${esc(s.title)}</h4><pre>${esc(s.code)}</pre>`).join("");
-  $("rec").innerHTML = `<div class="rec ok"><div class="small muted">Recommended</div>
-      <div class="big">num_ctx = ${r.num_ctx.toLocaleString("en-US")}</div>
-      <p style="margin:4px 0 0">${esc(r.message)} Memory: about ${gb(r.total_gb)} in total
-         (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).</p>
-      <details><summary>How to set it</summary><div class="steps">${steps}</div></details></div>`;
+  const steps = r.steps.map((s) => `<h4>${esc(stepTitle(s.title))}</h4><pre>${esc(s.code)}</pre>`).join("");
+  $("rec").innerHTML = `<div class="rec ok"><div class="small muted">${L("Recommended", "推荐")}</div>
+      <div class="big">num_ctx = ${num(r.num_ctx)}</div>
+      <p style="margin:4px 0 0">${esc(recText(r))} ${L(`Memory: about ${gb(r.total_gb)} in total (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).`,
+                                                     `内存：总共约 ${gb(r.total_gb)}（KV 缓存 ${gb(r.kv_gb)}，${esc(r.kv_type)}）。`)}</p>
+      <details><summary>${L("How to set it", "怎么设置")}</summary><div class="steps">${steps}</div></details></div>`;
 }
 
 // ---------- wiring ----------
 window.addEventListener("hashchange", showPage);
+for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => setLang(b.dataset.lang));
 $("chip").addEventListener("change", () => fillMemory());
 $("memory").addEventListener("change", () => chooseMac($("memory").value || null));
 $("fl-filter").addEventListener("input", renderFitList);
 $("fl-more").addEventListener("click", () => { state.flAll = !state.flAll; renderFitList(); });
-$("model").addEventListener("change", () => { $("rec").innerHTML = ""; renderPlan(); });
+$("model").addEventListener("change", () => renderPlan());
 $("recommend").addEventListener("click", () => {
   const need = parseInt($("need").value, 10);
-  if (!need || need <= 0) { showError("plan-error", "Enter how many tokens one request needs, e.g. 6000."); return; }
+  if (!need || need <= 0) {
+    showError("plan-error", L("Enter how many tokens one request needs, e.g. 6000.", "请输入一次请求需要多少 token，例如 6000。"));
+    return;
+  }
   renderPlan(need);
 });
 for (const btn of document.querySelectorAll(".preset")) {
@@ -311,6 +448,8 @@ for (const btn of document.querySelectorAll(".preset")) {
 $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recommend").click(); });
 
 (async function start() {
+  const saved = recall("ctx_tool_lang");
+  setLang(saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh-CN" : "en"));
   showPage();
   try {
     const [models, macs, rankings] = await Promise.all([
@@ -318,10 +457,11 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
     state.models = models.models;
     state.macs = macs;
     state.rankings = rankings;
-    setupMacPicker();
-    if (!state.config) { renderMac(); renderFitList(); fillModelSelect(); }
+    setupMacPicker(false);
+    if (!state.config) renderAll();
   } catch (e) {
-    showError("load-error", `${e.message}. If you opened this file directly from disk, serve the folder instead ` +
-              "(python3 -m http.server -d docs) or open the GitHub Pages address.");
+    showError("load-error", `${e.message}. ` + L("If you opened this file directly from disk, serve the folder instead " +
+              "(python3 -m http.server -d docs) or open the GitHub Pages address.",
+              "如果你是直接双击打开的文件，请改用本地服务器打开（python3 -m http.server -d docs），或打开 GitHub Pages 网址。"));
   }
 })();

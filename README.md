@@ -1,3 +1,5 @@
+English | [中文](README.zh-CN.md)
+
 # Local Model Config Helper
 
 **Find a local model that fits your Mac, then set the right context length for it.**
@@ -25,7 +27,7 @@ enough for your task and no bigger.
 ## Use it
 
 - **Online:** <https://maishi226.github.io/A-Scientific-Approach-to-interactive-AI-Agent/> (GitHub Pages,
-  served from the `docs/` folder of the `main` branch).
+  served from the `docs/` folder of the `main` branch). English and Chinese: switch at the top right of the page.
 - **On your computer:** `python3 -m http.server -d docs 8000`, then open `http://localhost:8000`.
   (Opening `docs/index.html` directly from disk does not work: the browser blocks loading the data files.)
 
@@ -72,7 +74,7 @@ measurement: [`experiments/`](experiments/).
 
 | File | What it does |
 |---|---|
-| `docs/index.html`, `docs/app.js` | The website (two pages) |
+| `docs/index.html`, `docs/app.js` | The website (two pages, English and Chinese) |
 | `docs/calc.js` | The website's calculations: which models fit, memory by context length, num_ctx |
 | `docs/data/` | Copies of the data for the website (made by `tools/build_site.py`; do not edit) |
 | `data/models.json` | Our curated model list |
@@ -84,6 +86,7 @@ measurement: [`experiments/`](experiments/).
 | `ctx_planner.py` | Memory and KV cache formulas (Python reference) |
 | `catalog.py`, `ollama_registry.py` | Read `data/models.json` / the Ollama registry (used to build the model list) |
 | `experiments/` | Raw data and scripts of our measurements |
+| `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notice for material from llmfit |
 

@@ -1,0 +1,69 @@
+[English](README.md) | 中文
+
+# 本地模型配置助手（Local Model Config Helper）
+
+**找到适合你 Mac 的本地模型，再为它设置合适的上下文长度。**
+
+本地模型的上下文长度常常设得不对：要么太小（Ollama 对 llama.cpp 模型默认只有 4,096 个 token，我们测试时更长的输入直接报错），要么太大（浪费内存、回答变慢，还会有一部分模型被挤到 CPU 上运行）。本工具告诉你哪些模型装得下你的 Mac，以及每种上下文长度实际要花多少内存，让你选一个刚好够任务用、又不浪费的设置。
+
+**它是一个网页：不用安装，也不会读取你电脑上的任何信息。** 你选择自己的 Mac（芯片和内存），其余数据都来自我们的数据文件。
+
+> **不要直接把 num_ctx 设成 128K。** 模型宣传的上下文长度，并不是它真正用得好的长度。NVIDIA 的[RULER 测试](https://github.com/NVIDIA/RULER)用合成任务（比如在长文本里找某个事实）测试模型，把得分仍高于 85.6%（Llama-2-7B 在 4K 时的得分）的最长长度叫作*有效长度*。在它的结果表里（2026-12-10 查看，最长测到 128K），44 个模型中6 个达到了宣传的长度，5 个因为宣传长度超过 128K、而在 128K 时仍然通过，所以无法判断，**33 个没达到**。例如**InternLM2.5 7B** 宣传 1M token，有效长度只有 **4K**；**Llama 3.1 8B** 宣传 128K，有效长度是 **32K**。（这两个模型是在 [RULER 论文](https://arxiv.org/abs/2404.06654)发表后加入结果表的。）合成任务不等于你的任务，但设得太大还会多占内存、让每次回答都变慢。num_ctx 设得刚好够你的任务用就好。
+
+## 怎么用
+
+- **在线：** <https://maishi226.github.io/A-Scientific-Approach-to-interactive-AI-Agent/>（GitHub Pages，来自 `main` 分支的 `docs/` 文件夹）。网页右上角可以切换中文和英文。
+- **在自己电脑上：** 运行 `python3 -m http.server -d docs 8000`，然后打开 `http://localhost:8000`。（直接双击打开 `docs/index.html` 不行：浏览器会阻止它读取数据文件。）
+
+## 两个页面
+
+**第 1 页 · 找模型**
+
+1. **你的 Mac**：选择芯片和内存大小（屏幕左上角苹果菜单 › 关于本机 可以看到）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
+2. **这台 Mac 装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台 Mac 的 GPU 上、并至少放得下 4K token 的上下文，按 [llmfit](https://github.com/AlexsJones/llmfit)针对这台 Mac 的评分排序。每一行显示精确的下载大小、最长能放的上下文，以及 `ollama pull` 下载命令。**下载哪个由你决定**；本工具自己从不下载模型。
+
+**第 2 页 · 设置上下文长度**
+
+3. **选择模型**：只列出第 1 页所选 Mac 装得下的模型。
+4. **各上下文长度需要的内存**：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及这台 Mac 放不放得下。然后填一次请求需要多少 token（输入 + 输出），或选一个任务类型，就会得到推荐的 `num_ctx` 和在 Ollama 里设置它的具体命令。MLX 模型什么都不用设：不需要操心 num_ctx（见 [METHODOLOGY.md](METHODOLOGY.md#limitations)，英文）。
+
+## 主要局限
+
+- **按 Mac 内存的约 74% 估计 GPU 可用内存。** 只在一台 Mac（M4，16 GB）上实测过；其他 Mac 都是未经测试的建议值，页面上也会注明。
+- **只对 llama.cpp（GGUF）模型预测内存。** MLX 模型显示我们自己的实测数据（一台 16 GB 的 M4），有数据的才显示；超过约 8K token 后，MLX 的内存就不再符合公式。
+- **公式只在两个 llama.cpp 模型上核对过**，对比的是 Ollama 报告的大小，每个设置只测了一次。
+- **排序来自 llmfit**（1.1.22，为每种 Mac 预先算好）。它只决定顺序，从不决定模型装不装得下；llmfit 偏爱小模型，估算时用的量化版本也比 Ollama 下载的更高。
+- **只看内存，不看回答质量**：模型能放下 128K token，不代表在这个长度下还答得好。
+
+细节、数据来源和全部假设见 [METHODOLOGY.md](METHODOLOGY.md)（英文）。每项测量的原始数据和脚本在[`experiments/`](experiments/)（英文）。
+
+## 文件
+
+| 文件 | 作用 |
+|---|---|
+| `docs/index.html`、`docs/app.js` | 网页（两个页面，中英文） |
+| `docs/calc.js` | 网页的计算：哪些模型装得下、各上下文长度的内存、num_ctx |
+| `docs/data/` | 网页用的数据副本（由 `tools/build_site.py` 生成，不要手动改） |
+| `data/models.json` | 我们整理的模型列表 |
+| `data/mac_hardware/` | 每种 Apple 芯片 Mac 配置的数据（附来源），以及对应的 llmfit 说明书 |
+| `data/llmfit_rankings.json` | 每种 Mac 配置的 llmfit 评分（由 `tools/rank_all_macs.py --merge` 从 `llmfit_rankings_llamacpp.json` 和 `llmfit_rankings_mlx.json` 合并而成） |
+| `tools/rank_all_macs.py` | 为每种 Mac 配置运行一次 llmfit |
+| `tools/build_site.py` | 把 `data/` 复制到 `docs/data/` |
+| `tools/check_calc.py` | 检查 `docs/calc.js` 和 Python 公式的结果是否完全一致 |
+| `ctx_planner.py` | 内存和 KV 缓存公式（Python 参考实现） |
+| `catalog.py`、`ollama_registry.py` | 读取 `data/models.json` / Ollama 官方仓库（用于生成模型列表） |
+| `experiments/` | 实验的原始数据和脚本 |
+| `METHODOLOGY.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设（英文） |
+| `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 相关内容的版权声明 |
+
+早先的本地版（一个读取 Mac 硬件和已下载模型的 Python 服务器，以及一个命令行工具）已于 2026-12-14 删除；在 git 历史中，提交 504e172 及之前的版本都还能找到。
+
+## 致谢
+
+- [llmfit](https://github.com/AlexsJones/llmfit)（MIT）：模型排序和模型名称。
+- [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology)：逐层计算 KV 缓存的方法。
+- [RULER](https://github.com/NVIDIA/RULER)：有效上下文长度的测试结果。
+
+## 协议
+
+[MIT](LICENSE)，© 2026 James M Huang。来自 llmfit（MIT）的内容见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
