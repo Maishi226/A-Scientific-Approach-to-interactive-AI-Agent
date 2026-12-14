@@ -404,9 +404,10 @@
 
     <div class="task">
     <h3>Your task: get a num_ctx</h3>
-    <p class="sub small">num_ctx must hold everything in one request: your input, any earlier messages, documents
-       or code you paste in, plus the longest answer you expect. The best setting is just big enough for that,
-       and no bigger. Not sure? Pick the task closest to yours:</p>
+    <p class="sub small"><strong>num_ctx = input + output.</strong> It must hold everything in one request: what the
+       model reads (your message, earlier messages, documents or code you paste in) plus what it writes (the longest
+       answer you expect). The best setting is just big enough for that, and no bigger. Our suggestions are based on
+       the kind of task: pick the task closest to yours.</p>
     <div class="presets" id="presets">
       <button type="button" class="preset" data-need="4096">
         <div class="range">2K – 4K tokens</div>
@@ -437,10 +438,10 @@
         <span class="use">Use 131,072 &rarr;</span>
       </button>
     </div>
-    <p class="small muted" style="margin:0 0 8px">Or enter your own number. Rough guide: 1,000 tokens is about
+    <p class="small muted" style="margin:0 0 8px">Or enter your own number: input + output tokens together. Rough guide: 1,000 tokens is about
        750 English words; code and other languages usually take more tokens per word.</p>
     <div class="row">
-      <input type="number" id="need" min="1" step="1" placeholder="e.g. 6000" aria-label="Tokens needed">
+      <input type="number" id="need" min="1" step="1" placeholder="input + output, e.g. 6000" aria-label="Tokens needed (input + output)">
       <button id="recommend" type="button">Recommend num_ctx</button>
     </div>
     <div id="rec"></div>

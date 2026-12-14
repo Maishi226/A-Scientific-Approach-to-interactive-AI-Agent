@@ -77,7 +77,7 @@ def py_plan(m, usable, need):
                     f"model supports at most {layout.native:,}. Shorten the input (split it, summarise it, or "
                     "retrieve only the relevant parts)."}
         return {"mlx": True, "fits": True,
-                "message": f"Ollama's MLX engine reads your whole {need:,}-token input. There is nothing to set."}
+                "message": f"Ollama's MLX engine takes your whole {need:,}-token request (input + output). There is nothing to set."}
     model_gb = c["weights_gib"] + (c.get("projector_gib") or 0.0)
     kv_budget = (usable - model_gb - OVERHEAD) * HEADROOM * GB
     bpe = dict(KV_TYPES)

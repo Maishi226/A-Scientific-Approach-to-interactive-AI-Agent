@@ -3,7 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 backup_*/
 *.csv
-calibrate_ctx.py
 
 # experiment data is published (see experiments/README.md)
 !experiments/**/*.csv

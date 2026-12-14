@@ -177,7 +177,7 @@
         rec = layout.native && numCtx > layout.native
           ? Object.assign({ need }, tooLong(numCtx, layout.native))
           : { need, fits: true, mlx: true, num_ctx: null,
-              message: `Ollama's MLX engine reads your whole ${num(need)}-token input. There is nothing to set.` };
+              message: `Ollama's MLX engine takes your whole ${num(need)}-token request (input + output). There is nothing to set.` };
       }
       return Object.assign(base, {
         weights_gb: weightsGb, projector_gb: 0, memory_predicted: false, mlx_measured: c.mlx_measured || null,

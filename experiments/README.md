@@ -38,7 +38,10 @@ not as general results.
 - The two `hf.co/unsloth/...` GGUF models gave readings that cannot be right (e.g. 0.65 GB for a 12B
   model), probably a measuring problem; they are not used anywhere.
 - deepseek-r1:14b at 16K and 32K was partly on the CPU (94% and 73% GPU).
-- Script: `calibrate_ctx.py` in the project folder. It is not published yet (listed in `.gitignore`).
+- Script: `calibrate_ctx.py` (published 2026-12-14; comments in Chinese). Run on a Mac with Ollama:
+  `python3 calibrate_ctx.py --models llama3.2:3b` writes `ctx_calibration.csv` and `ctx_calibration_summary.csv`
+  in the current folder. It loads each model, records the size Ollama reports (`/api/ps`) and the change in
+  macOS used memory, and compares them with the formula.
 
 ### `mlx_memory/`
 - `mlx_mem_experiment.py`: lengths in random order, model unloaded before every request, records
