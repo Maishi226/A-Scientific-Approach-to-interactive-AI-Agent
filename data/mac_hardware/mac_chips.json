@@ -5,9 +5,23 @@
   "rules": [
     "Bandwidth and memory sizes come from Apple's own pages (support.apple.com Tech Specs, apple.com specs, Apple Newsroom). The only exception is M1 bandwidth, which Apple never published (marked bandwidth_official: false).",
     "A chip is split into bins only where Apple lists a different bandwidth for a bin (M3 Max, M4 Max, M5 Max). Bins with the same bandwidth are one entry.",
-    "memory_gb is every size Apple offered with that chip in any Mac, including build-to-order options.",
-    "GPU memory limit (Metal recommendedMaxWorkingSetSize) is NOT in this file: Apple does not publish it."
+    "memory_gb is every size Apple offered with that chip in any Mac, including build-to-order options."
   ],
+  "gpu_usable": {
+    "fraction": 0.74,
+    "decided": "2026-12-14 (Maishi): use 74% of memory as GPU-usable for every Mac; measured only on M4 16GB, all other configurations are untested and use the same 74% as a suggestion.",
+    "measured": {
+      "chip": "Apple M4",
+      "memory_gb": 16,
+      "date": "2026-12-10",
+      "value": "Metal recommendedMaxWorkingSetSize = 12,713,115,648 bytes = 11.84 GiB (74% of 16 GiB)",
+      "how": "read with swift (MTLCreateSystemDefaultDevice().recommendedMaxWorkingSetSize) on Maishi's Mac; Ollama's log showed the same 11.8 GiB"
+    },
+    "used_for": [
+      "llmfit profiles: total_ram_gb = memory_gb x 0.74, so llmfit scores models against GPU-usable memory instead of all memory",
+      "the web version's own fit check (not built yet)"
+    ]
+  },
   "chips": [
     {
       "id": "m1",

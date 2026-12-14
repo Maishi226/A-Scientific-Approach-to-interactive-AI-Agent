@@ -5,7 +5,7 @@
     "gpu_name_contains": "Apple M6"
   },
   "hardware": {
-    "total_ram_gb": 16.0,
+    "total_ram_gb": 11.84,
     "unified_memory": true,
     "gpu_memory_bandwidth_gbps": 153.0,
     "ddr_bandwidth_gbps": 153.0

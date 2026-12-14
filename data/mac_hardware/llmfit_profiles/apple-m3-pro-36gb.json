@@ -5,7 +5,7 @@
     "gpu_name_contains": "Apple M3 Pro"
   },
   "hardware": {
-    "total_ram_gb": 36.0,
+    "total_ram_gb": 26.64,
     "unified_memory": true,
     "gpu_memory_bandwidth_gbps": 150.0,
     "ddr_bandwidth_gbps": 150.0

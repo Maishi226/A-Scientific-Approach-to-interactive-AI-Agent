@@ -5,7 +5,7 @@
     "gpu_name_contains": "Apple M5 Ultra"
   },
   "hardware": {
-    "total_ram_gb": 96.0,
+    "total_ram_gb": 71.04,
     "unified_memory": true,
     "gpu_memory_bandwidth_gbps": 1200.0,
     "ddr_bandwidth_gbps": 1200.0

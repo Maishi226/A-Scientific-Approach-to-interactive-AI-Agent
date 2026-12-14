@@ -5,7 +5,12 @@
 
 Each profile follows llmfit's hardware profile format (schema_version 1, see
 llmfit-core/data/hardware/README.md in https://github.com/AlexsJones/llmfit):
-  - total_ram_gb        the memory size Apple lists (e.g. 16 for "16GB")
+  - total_ram_gb        GPU-usable memory = Apple's memory size x 0.74 (e.g. 11.84 for "16GB").
+                        Not the whole memory: macOS lets the GPU use only part of it, and llmfit
+                        otherwise scores models as if all of it were usable. 74% was measured on
+                        an M4 with 16GB only; every other configuration uses it untested
+                        (see "gpu_usable" in mac_chips.json). llmfit then also treats this as the
+                        system RAM, which only matters for its CPU-only path, not used here.
   - unified_memory      true (all Apple silicon Macs)
   - gpu_memory_bandwidth_gbps and ddr_bandwidth_gbps
                         Apple's memory bandwidth; both the same, because CPU and GPU share one
@@ -30,6 +35,9 @@ def profile_name(chip_id: str, gb: int) -> str:
 
 def build() -> list:
     data = json.loads((HERE / "mac_chips.json").read_text(encoding="utf-8"))
+    usable = data["gpu_usable"]
+    fraction = usable["fraction"]
+    measured = (usable["measured"]["chip"], usable["measured"]["memory_gb"])
     OUT.mkdir(exist_ok=True)
     index = []
     for chip in data["chips"]:
@@ -38,12 +46,13 @@ def build() -> list:
             if bw is None:
                 bw = chip["bandwidth_by_memory_gb"][str(gb)]
             name = profile_name(chip["id"], gb)
+            usable_gb = round(gb * fraction, 2)
             profile = {
                 "schema_version": 1,
                 "name": name,
                 "match": {"gpu_name_contains": chip["chip"]},
                 "hardware": {
-                    "total_ram_gb": float(gb),
+                    "total_ram_gb": usable_gb,
                     "unified_memory": True,
                     "gpu_memory_bandwidth_gbps": float(bw),
                     "ddr_bandwidth_gbps": float(bw),
@@ -51,7 +60,9 @@ def build() -> list:
             }
             (OUT / f"{name}.json").write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
             index.append({"profile": name, "chip_id": chip["id"], "chip": chip["chip"], "bins": chip["bins"],
-                          "memory_gb": gb, "bandwidth_gbps": bw,
+                          "memory_gb": gb, "gpu_usable_gb": usable_gb,
+                          "gpu_usable_measured": (chip["chip"], gb) == measured,
+                          "bandwidth_gbps": bw,
                           "bandwidth_official": chip["bandwidth_official"]})
     (HERE / "profiles_index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     return index

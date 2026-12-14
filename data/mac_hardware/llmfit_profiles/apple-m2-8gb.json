@@ -5,7 +5,7 @@
     "gpu_name_contains": "Apple M2"
   },
   "hardware": {
-    "total_ram_gb": 8.0,
+    "total_ram_gb": 5.92,
     "unified_memory": true,
     "gpu_memory_bandwidth_gbps": 100.0,
     "ddr_bandwidth_gbps": 100.0
