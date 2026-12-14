@@ -30,7 +30,7 @@ from typing import Optional
 REGISTRY = os.environ.get("OLLAMA_REGISTRY", "https://registry.ollama.ai").rstrip("/")
 MANIFEST_ACCEPT = ("application/vnd.ollama.manifest.list.v2+json, "
                    "application/vnd.docker.distribution.manifest.v2+json")
-DEBUG = False                  # set to True (run_plan.py --debug) to print what the registry returned
+DEBUG = False                  # set to True to print what the registry returned
 MIB = 1024 ** 2
 FIRST_CHUNK = 8 * MIB          # first piece of the GGUF file to download
 MAX_HEADER = 128 * MIB         # give up if the GGUF header is larger than this

@@ -44,6 +44,8 @@ not as general results.
 - `mlx_mem_experiment.py`: lengths in random order, model unloaded before every request, records
   `ollama ps` size, the macOS footprint of all Ollama processes, swap and free memory after each request;
   fits a line with a 95% confidence interval; checks once whether num_ctx cuts the input.
+  It imports `ollama_local.py` and `probe_manifests.py`, which were removed from the main folder on
+  2026-12-14 (the website no longer reads the computer); to run it again, take them from commit 504e172.
 - `mlx_mem_raw.csv`: 58 requests in two rounds (round 1: all three models, 1K to 16K, 2 repeats; round 2:
   gemma4:12b and qwen3.5:4b, 8K to 24K, 2 repeats).
 - Memory is measured **after** each request, not the peak while the input is read.

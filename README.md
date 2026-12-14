@@ -4,8 +4,12 @@
 
 Local models are often run with a context length that is either too small (Ollama's default for
 llama.cpp models is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
-large (wasted memory, slow answers, and part of the model pushed onto the CPU). ctx_tool reads your Mac and your models, and shows you what each context length really
-costs, so you can pick one that is big enough for your task and no bigger.
+large (wasted memory, slow answers, and part of the model pushed onto the CPU). ctx_tool shows you
+which models fit your Mac and what each context length really costs, so you can pick one that is big
+enough for your task and no bigger.
+
+**It is a website: nothing to install, and nothing is read from your computer.** You choose your Mac
+(chip and memory); everything else comes from our data files.
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
 > use. NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER) tests models with synthetic tasks
@@ -22,65 +26,93 @@ costs, so you can pick one that is big enough for your task and no bigger.
 
 **Page 1 · Find a model**
 
-1. **Your Mac**: chip, unified memory, and how much of it the GPU can use, read from macOS
-   (Metal's `recommendedMaxWorkingSetSize`, the same number Ollama uses to decide whether a model
-   fits on the GPU).
+1. **Your Mac**: choose the chip and the memory size (Apple menu › About This Mac shows both). The page
+   shows the memory, how much of it the GPU can use (about 74%, see below) and the memory bandwidth,
+   each with its source.
 2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
-   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit). Each row shows the exact download
-   size and the longest context that fits. Models you have already downloaded are marked; for the
-   others the page gives the `ollama pull` command. **You decide what to download**; ctx_tool never
-   downloads models itself.
+   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) for this Mac. Each row shows the
+   exact download size, the longest context that fits and the `ollama pull` command. **You decide what
+   to download**; ctx_tool never downloads models itself.
 
 **Page 2 · Set the context length**
 
-3. **Choose a downloaded model**: the models Ollama has downloaded on this Mac.
+3. **Choose a model**: only the models that fit the Mac chosen on page 1.
 4. **Memory by context length**: for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total memory
    (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache, and whether it fits on this Mac.
    Then enter how many tokens one request needs (or pick a task preset) and get a recommended
    `num_ctx` plus the exact commands to set it in Ollama. For MLX models there is nothing to set:
    you don't need to worry about num_ctx (see Limitations).
 
-## Requirements
+## How much memory the GPU can use: about 74%
 
-- A Mac with Apple Silicon (M1 or later)
-- Python 3.9 or later
-- [Ollama](https://ollama.com)
-- Optional, for the ranking on page 1:
-  [llmfit](https://github.com/AlexsJones/llmfit): `brew install AlexsJones/llmfit/llmfit`.
-  Without it, page 1 still lists the models that fit, sorted by size.
+A Mac's memory is not all usable by the GPU: macOS lets the GPU use only part of it (Metal's
+`recommendedMaxWorkingSetSize`, the same limit Ollama uses to decide whether a model fits on the GPU).
+**We measured one Mac only:** an M4 with 16 GB, where the limit was 12,713,115,648 bytes = **11.84 GiB,
+74%** (2026-12-10). With num_ctx 14,336, the largest ctx_tool predicts for deepseek-r1:14b on that Mac,
+the model ran 100% on the GPU. **Other Macs are untested**: for them the website assumes the same 74%
+and says so. The real value may be a little higher or lower, especially for 8 GB Macs and very large
+ones.
 
 ## Ranking: llmfit
 
-[llmfit](https://github.com/AlexsJones/llmfit) gives each model a score for this Mac (quality,
-estimated speed, fit and context length) and uses HuggingFace names, the same as our list. It only
-sets the order. Whether a model fits is always decided by ctx_tool's own algorithm, and models
-outside our list are never shown.
+[llmfit](https://github.com/AlexsJones/llmfit) gives each model a score (quality, estimated speed, fit
+and context length) and uses HuggingFace names, the same as our list. ctx_tool uses only the order.
+Whether a model fits is always decided by ctx_tool's own formula, and models outside our list are never
+shown.
 
-## Run the website
+**llmfit is optimistic about a Mac's memory.** It counts all of the memory as usable by the GPU: on a
+16 GB M4 it judges fit against 16 GB, although the GPU can use 11.84 GiB (llmfit's own report of the
+same Mac reads `gpu_available_gb` 11.84). Its fit score gives full marks up to 70% of that memory, so
+models close to the real limit look comfortable to it (a 10 GB model is 62% of 16 GB, but 84% of
+11.84 GiB). ctx_tool therefore runs llmfit with each Mac's **GPU-usable** memory (74%), not the whole
+memory, and still never uses llmfit's own fit judgement.
 
-```bash
-git clone https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent.git
-cd A-Scientific-Approach-to-interactive-AI-Agent
-pip install -r requirements-web.txt
-python3 app.py
-```
+The website does not run llmfit. `tools/rank_all_macs.py` runs it once for every Mac configuration and
+stores the scores in `data/llmfit_rankings.json`, with the llmfit version and date (see "Updating the
+data"). llmfit's own table of Apple memory bandwidths is wrong for several chips, so each run gets a
+hardware profile with Apple's figures (`data/mac_hardware/`).
 
-Your browser opens at `http://127.0.0.1:8765`. Use `--port 9000` for another port or
-`--no-browser` to skip opening the browser.
+**Each model is scored the way Ollama runs it on a Mac.** llmfit chooses the runtime from the computer
+it runs on (on macOS: MLX; on Linux: llama.cpp) and does not allow `--force-runtime` together with
+`--profile` (llmfit 1.1.22: "--profile cannot be combined with --force-runtime yet"). So the ranking is
+made in two parts with the same llmfit version: the llama.cpp models are scored on Linux, the 12 MLX
+models (Qwen3.5, Gemma 4, Qwen3.8) on a Mac, and the two are merged. With a profile, llmfit takes the
+memory bandwidth from the profile on either system.
 
-Everything runs on your Mac. The page talks only to this small Python server, which reads your
-hardware and Ollama's model folder and calls llmfit if it is installed. Ollama does not need to be
-running.
+Current ranking: llmfit 1.1.22, 2026-12-14, 58 of 58 Mac configurations. Never scored by llmfit in any
+configuration: Llama 4 Scout and Llama 4 Maverick (listed after the scored models, by size). llmfit
+sizes models at the best quantization that fits (often Q8_0), not at what `ollama pull` downloads
+(usually Q4_K_M), and it ranks small models high; its score is only used for the order.
 
-After changing `data/models.json` or any `.py` file, restart `app.py`; it reads them once at start.
+## The Mac data: `data/mac_hardware/`
 
-## Command-line tools
+Every Apple silicon chip sold in a Mac (M1 to M6, including Pro, Max and Ultra): 23 chip entries, 58
+configurations (chip + memory size). Memory sizes and bandwidths come from Apple's Tech Specs pages and
+Newsroom, with the page and its wording for every figure; the only exception is M1's bandwidth, which
+Apple never published (AnandTech's figure, marked). Details in
+[`data/mac_hardware/README.md`](data/mac_hardware/README.md).
 
-```bash
-python3 run_plan.py llama3.2:3b               # memory plan and largest context that fits
-python3 run_plan.py llama3.2:3b --need 6000   # recommended num_ctx for a 6,000-token task
-```
+## Open the website
+
+- **Online:** GitHub Pages serves the `docs/` folder (repository Settings › Pages › Branch `main`,
+  folder `/docs`).
+- **On your computer:** `python3 -m http.server -d docs 8000`, then open `http://localhost:8000`.
+  (Opening `docs/index.html` directly from disk does not work: the browser blocks loading the data files.)
+
+## Updating the data
+
+The website code does not change when the data changes. Edit the files in `data/`, then:
+
+| What changed | Run |
+|---|---|
+| A new Mac (`data/mac_hardware/mac_chips.json`) | `python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`, then the two lines below |
+| New or changed models (`data/models.json`), or a new llmfit version | `python3 tools/rank_all_macs.py` once on Linux and once on a Mac (same llmfit version), then `python3 tools/rank_all_macs.py --merge`, then the line below |
+| Always, last | `python3 tools/build_site.py` (copies `data/` into `docs/data/`) |
+
+After a change to the formulas, run `python3 tools/check_calc.py`: it checks that the website's
+calculations (`docs/calc.js`) give exactly the same results as the Python formulas (`ctx_planner.py`)
+for every Mac configuration and model. Commit and push; GitHub Pages updates the website.
 
 ## The model list: `data/models.json`
 
@@ -134,10 +166,9 @@ Known issue: where llmfit's `name` belongs to an older release than the one Olla
 ## How it works
 
 - **Who decides what.** llmfit only ranks the models (its score). Whether a model fits is decided by
-  ctx_tool's own algorithm, which is stricter than llmfit's on a Mac: llmfit counts all unified
-  memory as GPU memory, while macOS lets the GPU use only part of it.
-- **Model details** for downloaded models are read from the files Ollama downloaded
-  (`~/.ollama/models`, or `OLLAMA_MODELS`), so `hf.co/...` models work too.
+  ctx_tool's own formula, against the GPU-usable memory (about 74% of the Mac's memory).
+- **Model details** (size, layers, maximum context) come from `data/models.json`, read from the files
+  Ollama serves. Models outside that list (e.g. `hf.co/...`) are not covered.
 - **KV cache** is counted layer by layer, the same way as
   [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology):
   full-attention layers grow with every token, sliding-window layers stop growing at their window,
@@ -175,7 +206,7 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
 - **q8_0 / q4_0 KV cache figures are not measured.** They follow llama.cpp's storage format (1.0625
   and 0.5625 bytes per value instead of 2 for f16), so the KV cache itself should be right, but whether
   Ollama uses extra memory with these settings (it also needs Flash Attention) has not been tested.
-  The website and `run_plan.py` recommend them only when the default f16 does not fit, and always say
+  The website recommends them only when the default f16 does not fit, and always says
   that Ollama must be restarted with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=...`.
 - **Default settings were tested on one model only** (Gemma 4 12B, 16 GB Mac, 2026-12-03): with nothing
   set, the Ollama llama.cpp build used num_ctx 4,096 and refused ~6,900- and ~20,700-token inputs with
@@ -208,12 +239,9 @@ The memory figures assume Ollama's default settings. If you changed them, the fi
   not modelled: llama.cpp's compute buffers (which grow with num_ctx), possible rounding of the context
   size, and extra room it may keep for sliding-window layers. These are covered only by the 0.5 GiB
   allowance and the 10% spare, which our calibration shows is not always enough at long contexts.
-- **The GPU limit is read, not estimated**: Metal's `recommendedMaxWorkingSetSize`, read with a
-  one-line Swift program (needs Apple's command line tools, `xcode-select --install`), or else the
-  value in Ollama's log (`library=Metal ... total=`). If neither can be read, ctx_tool stops and says
-  so instead of guessing. On a 16 GB M4 (2026-12-10) both gave 11.84 GiB, 74% of memory, and
-  deepseek-r1:14b with num_ctx 14,336 (the largest ctx_tool now predicts) ran 100% on the GPU. An
-  earlier version used 68%, which was about 1 GiB too low on this Mac.
+- **The GPU can use about 74% of the memory**: measured on a 16 GB M4 only (see "How much memory the
+  GPU can use"). For other Macs this is an untested suggestion. If you raised the limit yourself
+  (`sudo sysctl iogpu.wired_limit_mb=...`), more fits than the website shows.
 
 ## Experiments
 
@@ -224,19 +252,21 @@ with a README that lists what each experiment tested, on which model, and its li
 
 | File | What it does |
 |---|---|
-| `app.py` | FastAPI server for the website |
-| `web_core.py` | The logic behind the website |
-| `static/index.html` | The web page (two pages in one file) |
+| `docs/index.html`, `docs/app.js` | The website (two pages) |
+| `docs/calc.js` | The website's calculations: which models fit, memory by context length, num_ctx |
+| `docs/data/` | Copies of the data for the website (made by `tools/build_site.py`; do not edit) |
 | `data/models.json` | Our curated model list |
-| `catalog.py` | Reads `data/models.json` and matches Ollama names to llmfit names |
-| `llmfit_bridge.py` | Asks llmfit for its ranking (optional) |
-| `run_plan.py` | Command-line memory plan and num_ctx recommendation |
-| `ctx_planner.py` | Memory and KV cache formulas |
-| `hw_fit_mac.py` | Reads the Mac's chip, memory and GPU memory limit |
-| `ollama_local.py` | Reads downloaded models from Ollama's model folder |
-| `ollama_registry.py` | Reads models from the Ollama registry |
-| `probe_manifests.py` | Lists downloaded models |
+| `data/mac_hardware/` | Every Apple silicon Mac configuration, with sources, and its llmfit profile |
+| `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
+| `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
+| `tools/build_site.py` | Copies `data/` into `docs/data/` |
+| `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |
+| `ctx_planner.py` | Memory and KV cache formulas (Python reference) |
+| `catalog.py`, `ollama_registry.py` | Read `data/models.json` / the Ollama registry (used to build the model list) |
 | `experiments/` | Raw data and scripts of our measurements |
+
+The earlier local version (a Python server that read the Mac's hardware and downloaded models, and a
+command-line tool) was removed on 2026-12-14; it is in the git history up to commit 504e172.
 
 ## Credits
 

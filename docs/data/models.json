@@ -1,0 +1,5863 @@
+{
+ "version": "2026-12-09",
+ "description": "Curated list of models from major publishers that are available in Ollama. 'name' is llmfit's name (used only to match llmfit's ranking). Which release a model is comes from the Ollama file (what a user downloads); its official facts come from HuggingFace: 'hf_name' (official name), 'provider' (the HuggingFace account that published it) and 'parameter_count' (exact count from HuggingFace; for 3 models HuggingFace has none and Ollama's size is used, see 'parameter_count_source'). All 128 checked on 2026-12-10 with experiments/models_json_build/verify_models.py (report: verify_report.csv). 'family' and 'gguf_sources' come from llmfit 1.1.22 and are used only for search and for matching whichllm's names. Removed on 2026-12-10 because they could not be checked or were wrong: release_date, license, is_moe, params_b, use_case. context_length, download_gb and everything in 'ctx' are ours: read from the Ollama registry, measured, or written by hand (see 'sources').",
+ "sources": {
+  "llmfit": "llmfit 1.1.22 `llmfit list --json` + `llmfit info <name> --json` (ollama_name, gguf_sources)",
+  "manual": "Ollama names added or corrected by hand, checked on ollama.com/library on 2026-12-09",
+  "ollama_registry": "download size (weights + vision projector) and KV layout read from registry.ollama.ai with ctx_tool/ollama_registry.py on 2026-12-09",
+  "ollama_registry_mlx": "For the 12 names that have both a GGUF and an MLX build, both were read on 2026-12-09 (experiments/models_json_build/ollama_sizes_mlx.py). Top-level download_gb, ctx.runner, ctx.kv_layout use the MLX build, because that is what Ollama downloads on a Mac; download_gb for MLX = all layers, as `ollama list` shows.",
+  "build_scripts": "experiments/models_json_build/ (scripts and their outputs)",
+  "hf_name": "HuggingFace API (huggingface.co/api/models); hf_name, provider and parameter_count checked for all 128 models on 2026-12-10 with experiments/models_json_build/verify_models.py (128 of 128 passed); 3 names corrected by hand to the release Ollama serves (see hf_name_note)"
+ },
+ "count": 128,
+ "models": [
+  {
+   "name": "CohereForAI/c4ai-command-r-v01",
+   "hf_name": "CohereLabs/c4ai-command-r-08-2024",
+   "hf_name_note": "Ollama file has 32.3B parameters: the 08-2024 release, not v01 (35B)",
+   "provider": "CohereLabs",
+   "family": "command",
+   "parameter_count": "32.30B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "command-r",
+   "gguf_sources": [
+    "bartowski/c4ai-command-r-v01-GGUF",
+    "mradermacher/c4ai-command-r-v01-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 17.43,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 18.7
+  },
+  {
+   "name": "CohereLabs/c4ai-command-r-plus-08-2024",
+   "hf_name": "CohereLabs/c4ai-command-r-plus-08-2024",
+   "provider": "CohereLabs",
+   "family": "command",
+   "parameter_count": "103.81B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "command-r-plus",
+   "gguf_sources": [
+    "bartowski/c4ai-command-r-plus-08-2024-GGUF",
+    "mradermacher/c4ai-command-r-plus-08-2024-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 55.15,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 59.2
+  },
+  {
+   "name": "CohereForAI/c4ai-command-a-03-2025",
+   "hf_name": "CohereLabs/c4ai-command-a-03-2025",
+   "provider": "CohereLabs",
+   "family": "command",
+   "parameter_count": "111.06B",
+   "parameter_count_source": "huggingface",
+   "context_length": 16384,
+   "ollama_name": "command-a",
+   "gguf_sources": [
+    "unsloth/c4ai-command-a-03-2025-GGUF",
+    "mradermacher/c4ai-command-a-03-2025-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 16384,
+     "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 62.52,
+    "projector_gib": 0.0,
+    "native_context": 16384,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 67.1
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "1.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:1.5b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.04,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1 into Qwen2.5-Math-1.5B"
+   },
+   "download_gb": 1.1
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "7.62B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:7b",
+   "gguf_sources": [
+    "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 28672,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.36,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1 into Qwen2.5-Math-7B"
+   },
+   "download_gb": 4.7
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "8.19B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:8b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+    "mradermacher/DeepSeek-R1-0528-Qwen3-8B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 73728,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.87,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1-0528 into Qwen3-8B"
+   },
+   "download_gb": 5.2
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "14.77B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:14b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+    "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-14B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.37,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1 into Qwen2.5-14B"
+   },
+   "download_gb": 9.0
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+   "hf_name": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "15.71B",
+   "parameter_count_source": "huggingface",
+   "context_length": 163840,
+   "ollama_name": "deepseek-coder-v2:16b",
+   "gguf_sources": [
+    "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
+    "mradermacher/DeepSeek-Coder-V2-Lite-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 138240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 27,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 163840,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.29,
+    "projector_gib": 0.0,
+    "native_context": 163840,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 8.9
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "32.76B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:32b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+    "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+    "mradermacher/DeepSeek-R1-Distill-Qwen-32B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.49,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1 into Qwen2.5-32B"
+   },
+   "download_gb": 19.9
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+   "hf_name": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "70.55B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "deepseek-r1:70b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF",
+    "bartowski/DeepSeek-R1-Distill-Llama-70B-GGUF",
+    "mradermacher/DeepSeek-R1-Distill-Llama-70B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 39.6,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Distilled from DeepSeek-R1 into Llama-3.3-70B-Instruct"
+   },
+   "download_gb": 42.5
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-R1-0528",
+   "hf_name": "deepseek-ai/DeepSeek-R1-0528",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "684.49B",
+   "parameter_count_source": "huggingface",
+   "context_length": 163840,
+   "ollama_name": "deepseek-r1:671b",
+   "gguf_sources": [
+    "unsloth/DeepSeek-R1-0528-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit_fixed",
+    "kv_layout": {
+     "full": 2498560,
+     "swa": 0,
+     "window": 0,
+     "n_full": 61,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 163840,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 376.65,
+    "projector_gib": 0.0,
+    "native_context": 163840,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 404.4
+  },
+  {
+   "name": "deepseek-ai/DeepSeek-V3",
+   "hf_name": "deepseek-ai/DeepSeek-V3",
+   "provider": "deepseek-ai",
+   "family": "deepseek",
+   "parameter_count": "684.49B",
+   "parameter_count_source": "huggingface",
+   "context_length": 163840,
+   "ollama_name": "deepseek-v3",
+   "gguf_sources": [
+    "unsloth/DeepSeek-V3-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 2498560,
+     "swa": 0,
+     "window": 0,
+     "n_full": 61,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 163840,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 376.65,
+    "projector_gib": 0.0,
+    "native_context": 163840,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 404.4
+  },
+  {
+   "name": "LGAI-EXAONE/EXAONE-Deep-7.8B",
+   "hf_name": "LGAI-EXAONE/EXAONE-Deep-7.8B",
+   "provider": "LGAI-EXAONE",
+   "family": "exaone",
+   "parameter_count": "7.82B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "exaone-deep:7.8b",
+   "gguf_sources": [
+    "mradermacher/EXAONE-Deep-7.8B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.44,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.8
+  },
+  {
+   "name": "LGAI-EXAONE/EXAONE-Deep-32B",
+   "hf_name": "LGAI-EXAONE/EXAONE-Deep-32B",
+   "provider": "LGAI-EXAONE",
+   "family": "exaone",
+   "parameter_count": "32.00B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "exaone-deep:32b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.02,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.3
+  },
+  {
+   "name": "tiiuae/Falcon3-1B-Instruct",
+   "hf_name": "tiiuae/Falcon3-1B-Instruct",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "1.67B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "falcon3:1b",
+   "gguf_sources": [
+    "bartowski/Falcon3-1B-Instruct-GGUF",
+    "mradermacher/Falcon3-1B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 36864,
+     "swa": 0,
+     "window": 0,
+     "n_full": 18,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.66,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.8
+  },
+  {
+   "name": "tiiuae/Falcon3-3B-Instruct",
+   "hf_name": "tiiuae/Falcon3-3B-Instruct",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "3.23B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "falcon3:3b",
+   "gguf_sources": [
+    "bartowski/Falcon3-3B-Instruct-GGUF",
+    "mradermacher/Falcon3-3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 45056,
+     "swa": 0,
+     "window": 0,
+     "n_full": 22,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.87,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.0
+  },
+  {
+   "name": "tiiuae/falcon-7b-instruct",
+   "hf_name": "tiiuae/falcon-7b-instruct",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "7.22B",
+   "parameter_count_source": "huggingface",
+   "context_length": 2048,
+   "ollama_name": "falcon:7b",
+   "gguf_sources": [
+    "mradermacher/falcon-7b-instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 4096,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 2048,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.92,
+    "projector_gib": 0.0,
+    "native_context": 2048,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.2
+  },
+  {
+   "name": "tiiuae/Falcon3-7B-Instruct",
+   "hf_name": "tiiuae/Falcon3-7B-Instruct",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "7.46B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "falcon3:7b",
+   "gguf_sources": [
+    "bartowski/Falcon3-7B-Instruct-GGUF",
+    "mradermacher/Falcon3-7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 57344,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.26,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.6
+  },
+  {
+   "name": "tiiuae/falcon-40b-instruct",
+   "hf_name": "tiiuae/falcon-40b-instruct",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "40B",
+   "parameter_count_source": "ollama",
+   "context_length": 2048,
+   "ollama_name": "falcon:40b",
+   "gguf_sources": [
+    "mradermacher/falcon-40b-instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 61440,
+     "swa": 0,
+     "window": 0,
+     "n_full": 60,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 2048,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 22.17,
+    "projector_gib": 0.0,
+    "native_context": 2048,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 23.8
+  },
+  {
+   "name": "tiiuae/falcon-180B-chat",
+   "hf_name": "tiiuae/falcon-180B-chat",
+   "provider": "tiiuae",
+   "family": "falcon",
+   "parameter_count": "179.52B",
+   "parameter_count_source": "huggingface",
+   "context_length": 2048,
+   "ollama_name": "falcon:180b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 2048,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 94.51,
+    "projector_gib": 0.0,
+    "native_context": 2048,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 101.5
+  },
+  {
+   "name": "google/gemma-3-270m",
+   "hf_name": "google/gemma-3-270m",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "268M",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "gemma3:270m",
+   "gguf_sources": [
+    "ggml-org/gemma-3-270m-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 9216,
+     "swa": 0,
+     "window": 0,
+     "n_full": 18,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": "The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.27,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.3
+  },
+  {
+   "name": "google/gemma-3-1b-it",
+   "hf_name": "google/gemma-3-1b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "1000M",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "gemma3:1b",
+   "gguf_sources": [
+    "unsloth/gemma-3-1b-it-GGUF",
+    "ggml-org/gemma-3-1b-it-GGUF",
+    "mradermacher/gemma-3-1b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 13312,
+     "swa": 0,
+     "window": 0,
+     "n_full": 26,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": "The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 512-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.75,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.8
+  },
+  {
+   "name": "google/gemma-2-2b-it",
+   "hf_name": "google/gemma-2-2b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "2.61B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "gemma2:2b",
+   "gguf_sources": [
+    "bartowski/gemma-2-2b-it-GGUF",
+    "mradermacher/gemma-2-2b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 53248,
+     "swa": 0,
+     "window": 0,
+     "n_full": 26,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.52,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.6
+  },
+  {
+   "name": "google/gemma-3-4b-it",
+   "hf_name": "google/gemma-3-4b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "4.30B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma3:4b",
+   "gguf_sources": [
+    "unsloth/gemma-3-4b-it-GGUF",
+    "ggml-org/gemma-3-4b-it-GGUF",
+    "mradermacher/gemma-3-4b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 69632,
+     "swa": 0,
+     "window": 0,
+     "n_full": 34,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.33,
+    "projector_gib": 0.79,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.4
+  },
+  {
+   "name": "google/gemma-4-E2B-it",
+   "hf_name": "google/gemma-4-E2B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "5.12B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma4:e2b",
+   "gguf_sources": [
+    "unsloth/gemma-4-E2B-it-GGUF",
+    "ggml-org/gemma-4-E2B-it-GGUF",
+    "mradermacher/gemma-4-E2B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 7168,
+     "swa": 14336,
+     "window": 512,
+     "n_full": 7,
+     "n_swa": 28,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 6.9,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 7.48,
+      "weights_gib": 6.9,
+      "projector_gib": 0.0,
+      "native_context": 131072,
+      "kv_layout": {
+       "full": 7168,
+       "swa": 14336,
+       "window": 512,
+       "n_full": 7,
+       "n_swa": 28,
+       "n_fixed": 0,
+       "native": 131072,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 4.59,
+      "weights_gib": 3.26,
+      "projector_gib": 0.92,
+      "native_context": 131072,
+      "kv_layout": {
+       "full": 7168,
+       "swa": 28672,
+       "window": 512,
+       "n_full": 7,
+       "n_swa": 28,
+       "n_fixed": 0,
+       "native": 131072,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 7.5
+  },
+  {
+   "name": "google/gemma-3n-E2B-it",
+   "hf_name": "google/gemma-3n-E2B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "5.44B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "gemma3n:e2b",
+   "gguf_sources": [
+    "ggml-org/gemma-3n-E2B-it-GGUF",
+    "unsloth/gemma-3n-E2B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 24576,
+     "window": 512,
+     "n_full": 6,
+     "n_swa": 24,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.3,
+    "projector_gib": 1.99,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 7.8
+  },
+  {
+   "name": "google/gemma-4-E4B-it",
+   "hf_name": "google/gemma-4-E4B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "8.00B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma4:e4b",
+   "gguf_sources": [
+    "unsloth/gemma-4-E4B-it-GGUF",
+    "ggml-org/gemma-4-E4B-it-GGUF",
+    "mradermacher/gemma-4-E4B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 35840,
+     "window": 512,
+     "n_full": 7,
+     "n_swa": 35,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 8.75,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 9.46,
+      "weights_gib": 8.75,
+      "projector_gib": 0.0,
+      "native_context": 131072,
+      "kv_layout": {
+       "full": 14336,
+       "swa": 35840,
+       "window": 512,
+       "n_full": 7,
+       "n_swa": 35,
+       "n_fixed": 0,
+       "native": 131072,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 6.58,
+      "weights_gib": 5.12,
+      "projector_gib": 0.92,
+      "native_context": 131072,
+      "kv_layout": {
+       "full": 14336,
+       "swa": 71680,
+       "window": 512,
+       "n_full": 7,
+       "n_swa": 35,
+       "n_fixed": 0,
+       "native": 131072,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 9.5
+  },
+  {
+   "name": "google/gemma-2-9b-it",
+   "hf_name": "google/gemma-2-9b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "9.24B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "gemma2:9b",
+   "gguf_sources": [
+    "bartowski/gemma-2-9b-it-GGUF",
+    "mradermacher/gemma-2-9b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 172032,
+     "swa": 0,
+     "window": 0,
+     "n_full": 42,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.07,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 5.4
+  },
+  {
+   "name": "google/gemma-4-12B-it",
+   "hf_name": "google/gemma-4-12B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "11.96B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:12b",
+   "gguf_sources": [
+    "unsloth/gemma-4-12B-it-GGUF",
+    "bartowski/gemma-4-12B-it-GGUF",
+    "ggml-org/gemma-4-12B-it-GGUF",
+    "mradermacher/gemma-4-12B-it-GGUF",
+    "unsloth/gemma-4-12b-it-GGUF",
+    "bartowski/gemma-4-12b-it-GGUF",
+    "ggml-org/gemma-4-12b-it-GGUF",
+    "mradermacher/gemma-4-12b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 8192,
+     "swa": 163840,
+     "window": 1024,
+     "n_full": 8,
+     "n_swa": 40,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 7.12,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 7.71,
+      "weights_gib": 7.12,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 8192,
+       "swa": 163840,
+       "window": 1024,
+       "n_full": 8,
+       "n_swa": 40,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 8.02,
+      "weights_gib": 6.87,
+      "projector_gib": 0.16,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 8192,
+       "swa": 327680,
+       "window": 1024,
+       "n_full": 8,
+       "n_swa": 40,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": "In some runs macOS swap grew during the request (16 GB is tight for this model), so these figures may be a little low.",
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1024,
+       "runs": 2,
+       "max_gb": 8.58,
+       "max_gib": 7.99,
+       "runs_with_swap_growth": 1
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 1993,
+       "runs": 2,
+       "max_gb": 8.62,
+       "max_gib": 8.02,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3934,
+       "runs": 2,
+       "max_gb": 8.65,
+       "max_gib": 8.06,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7819,
+       "runs": 4,
+       "max_gb": 8.72,
+       "max_gib": 8.12,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 10240,
+       "input_tokens": 9764,
+       "runs": 2,
+       "max_gb": 9.01,
+       "max_gib": 8.39,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 12288,
+       "input_tokens": 11703,
+       "runs": 2,
+       "max_gb": 9.05,
+       "max_gib": 8.43,
+       "runs_with_swap_growth": 1
+      },
+      {
+       "target_tokens": 14336,
+       "input_tokens": 13643,
+       "runs": 2,
+       "max_gb": 9.09,
+       "max_gib": 8.46,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15585,
+       "runs": 4,
+       "max_gb": 9.12,
+       "max_gib": 8.5,
+       "runs_with_swap_growth": 3
+      },
+      {
+       "target_tokens": 20480,
+       "input_tokens": 19468,
+       "runs": 2,
+       "max_gb": 9.51,
+       "max_gib": 8.86,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 24576,
+       "input_tokens": 23351,
+       "runs": 2,
+       "max_gb": 9.57,
+       "max_gib": 8.92,
+       "runs_with_swap_growth": 2
+      }
+     ]
+    }
+   },
+   "download_gb": 7.7
+  },
+  {
+   "name": "google/gemma-3-12b-it",
+   "hf_name": "google/gemma-3-12b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "12.19B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma3:12b",
+   "gguf_sources": [
+    "unsloth/gemma-3-12b-it-GGUF",
+    "ggml-org/gemma-3-12b-it-GGUF",
+    "mradermacher/gemma-3-12b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 196608,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 6.81,
+    "projector_gib": 0.8,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 8.2
+  },
+  {
+   "name": "google/gemma-4-26B-A4B-it",
+   "hf_name": "google/gemma-4-26B-A4B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "25.81B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:26b",
+   "gguf_sources": [
+    "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "ggml-org/gemma-4-26B-A4B-it-GGUF",
+    "mradermacher/gemma-4-26B-A4B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 102400,
+     "window": 1024,
+     "n_full": 5,
+     "n_swa": 25,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 14.98,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 16.15,
+      "weights_gib": 14.98,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 102400,
+       "window": 1024,
+       "n_full": 5,
+       "n_swa": 25,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 18.73,
+      "weights_gib": 15.9,
+      "projector_gib": 1.11,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 204800,
+       "window": 1024,
+       "n_full": 5,
+       "n_swa": 25,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 16.1
+  },
+  {
+   "name": "google/gemma-2-27b-it",
+   "hf_name": "google/gemma-2-27b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "27.23B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "gemma2:27b",
+   "gguf_sources": [
+    "bartowski/gemma-2-27b-it-GGUF",
+    "mradermacher/gemma-2-27b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 188416,
+     "swa": 0,
+     "window": 0,
+     "n_full": 46,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": "The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 4,096-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 14.56,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 15.6
+  },
+  {
+   "name": "google/gemma-3-27b-it",
+   "hf_name": "google/gemma-3-27b-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "27.43B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma3:27b",
+   "gguf_sources": [
+    "unsloth/gemma-3-27b-it-GGUF",
+    "ggml-org/gemma-3-27b-it-GGUF",
+    "mradermacher/gemma-3-27b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 253952,
+     "swa": 0,
+     "window": 0,
+     "n_full": 62,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Gemma 2/3/4 use sliding-window layers: KV must be read from the model file. KV: The model has a 1,024-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 15.42,
+    "projector_gib": 0.8,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 17.4
+  },
+  {
+   "name": "google/gemma-4-31B-it",
+   "hf_name": "google/gemma-4-31B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "31.27B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:31b",
+   "gguf_sources": [
+    "ggml-org/gemma-4-31B-it-GGUF",
+    "unsloth/gemma-4-31B-it-GGUF",
+    "mradermacher/gemma-4-31B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 40960,
+     "swa": 409600,
+     "window": 1024,
+     "n_full": 10,
+     "n_swa": 50,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 18.03,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 19.42,
+      "weights_gib": 18.03,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 40960,
+       "swa": 409600,
+       "window": 1024,
+       "n_full": 10,
+       "n_swa": 50,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 20.39,
+      "weights_gib": 17.39,
+      "projector_gib": 1.12,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 40960,
+       "swa": 819200,
+       "window": 1024,
+       "n_full": 10,
+       "n_swa": 50,
+       "n_fixed": 0,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 19.4
+  },
+  {
+   "name": "THUDM/glm-4-9b-chat",
+   "hf_name": "zai-org/glm-4-9b-chat",
+   "provider": "zai-org",
+   "family": "glm",
+   "parameter_count": "9.40B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "glm4:9b",
+   "gguf_sources": [
+    "bartowski/glm-4-9b-chat-GGUF",
+    "mradermacher/glm-4-9b-chat-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 20480,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.08,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 5.5
+  },
+  {
+   "name": "openai/gpt-oss-20b",
+   "hf_name": "openai/gpt-oss-20b",
+   "provider": "openai",
+   "family": "gpt-oss",
+   "parameter_count": "20.91B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gpt-oss:20b",
+   "gguf_sources": [
+    "unsloth/gpt-oss-20b-GGUF",
+    "ggml-org/gpt-oss-20b-GGUF",
+    "mradermacher/gpt-oss-20b-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 24576,
+     "swa": 0,
+     "window": 0,
+     "n_full": 24,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Sliding-window layers: KV must be read from the model file, not from llmfit_arch. KV: The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 12.85,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 13.8
+  },
+  {
+   "name": "openai/gpt-oss-120b",
+   "hf_name": "openai/gpt-oss-120b",
+   "provider": "openai",
+   "family": "gpt-oss",
+   "parameter_count": "116.83B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gpt-oss:120b",
+   "gguf_sources": [
+    "unsloth/gpt-oss-120b-GGUF",
+    "ggml-org/gpt-oss-120b-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 36864,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Sliding-window layers: KV must be read from the model file, not from llmfit_arch. KV: The model has a 128-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 60.88,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 65.4
+  },
+  {
+   "name": "ibm-granite/granite-4.0-h-350m",
+   "hf_name": "ibm-granite/granite-4.0-h-350m",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "340M",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "granite4:350m-h",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 2048,
+     "swa": 0,
+     "window": 0,
+     "n_full": 4,
+     "n_swa": 0,
+     "n_fixed": 28,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.34,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.4
+  },
+  {
+   "name": "ibm-granite/granite-4.0-350m",
+   "hf_name": "ibm-granite/granite-4.0-350m",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "352M",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "granite4:350m",
+   "gguf_sources": [
+    "unsloth/granite-4.0-350m-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.66,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.7
+  },
+  {
+   "name": "ibm-granite/granite-4.0-h-1b",
+   "hf_name": "ibm-granite/granite-4.0-h-1b",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "1.46B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "granite4:1b-h",
+   "gguf_sources": [
+    "unsloth/granite-4.0-h-1b-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 4096,
+     "swa": 0,
+     "window": 0,
+     "n_full": 4,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.45,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.6
+  },
+  {
+   "name": "ibm-granite/granite-4.0-1b",
+   "hf_name": "ibm-granite/granite-4.0-1b",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "1.63B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "granite4:1b",
+   "gguf_sources": [
+    "unsloth/granite-4.0-1b-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 40960,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.04,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.3
+  },
+  {
+   "name": "ibm-granite/granite-4.0-h-micro",
+   "hf_name": "ibm-granite/granite-4.0-h-micro",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "3.19B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "granite4:micro-h",
+   "gguf_sources": [
+    "unsloth/granite-4.0-h-micro-GGUF",
+    "mradermacher/granite-4.0-h-micro-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 4096,
+     "swa": 0,
+     "window": 0,
+     "n_full": 4,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.81,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.9
+  },
+  {
+   "name": "ibm-granite/granite-4.0-micro",
+   "hf_name": "ibm-granite/granite-4.0-micro",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "3.40B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "granite4:micro",
+   "gguf_sources": [
+    "unsloth/granite-4.0-micro-GGUF",
+    "mradermacher/granite-4.0-micro-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 40960,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.96,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.1
+  },
+  {
+   "name": "ibm-granite/granite-4.2-3b",
+   "hf_name": "ibm-granite/granite-4.2-3b",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "3.66B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "granite4.2:3b",
+   "gguf_sources": [
+    "bartowski/granite-4.2-3b-GGUF",
+    "mradermacher/granite-4.2-3b-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 40960,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.09,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.2
+  },
+  {
+   "name": "ibm-granite/granite-4.0-h-tiny",
+   "hf_name": "ibm-granite/granite-4.0-h-tiny",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "6.94B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "granite4:tiny-h",
+   "gguf_sources": [
+    "unsloth/granite-4.0-h-tiny-GGUF",
+    "mradermacher/granite-4.0-h-tiny-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 4096,
+     "swa": 0,
+     "window": 0,
+     "n_full": 4,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.94,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.2
+  },
+  {
+   "name": "ibm-granite/granite-4.2-8b",
+   "hf_name": "ibm-granite/granite-4.2-8b",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "8.79B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "granite4.2:8b",
+   "gguf_sources": [
+    "bartowski/granite-4.2-8b-GGUF",
+    "mradermacher/granite-4.2-8b-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.98,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 5.3
+  },
+  {
+   "name": "ibm-granite/granite-4.2-30b",
+   "hf_name": "ibm-granite/granite-4.2-30b",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "29.28B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "granite4.2:30b",
+   "gguf_sources": [
+    "bartowski/granite-4.2-30b-GGUF",
+    "mradermacher/granite-4.2-30b-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 16.5,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 17.7
+  },
+  {
+   "name": "ibm-granite/granite-4.0-h-small",
+   "hf_name": "ibm-granite/granite-4.0-h-small",
+   "provider": "ibm-granite",
+   "family": "granite",
+   "parameter_count": "32.21B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "granite4:small-h",
+   "gguf_sources": [
+    "unsloth/granite-4.0-h-small-GGUF",
+    "mradermacher/granite-4.0-h-small-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 8192,
+     "swa": 0,
+     "window": 0,
+     "n_full": 4,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "The -h variants are hybrid (Mamba + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.14,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.5
+  },
+  {
+   "name": "LiquidAI/LFM2.5-1.2B-Thinking",
+   "hf_name": "LiquidAI/LFM2.5-1.2B-Thinking",
+   "provider": "LiquidAI",
+   "family": "lfm",
+   "parameter_count": "1.17B",
+   "parameter_count_source": "huggingface",
+   "context_length": 128000,
+   "ollama_name": "lfm2.5-thinking:1.2b",
+   "gguf_sources": [
+    "unsloth/LFM2.5-1.2B-Thinking-GGUF",
+    "mradermacher/LFM2.5-1.2B-Thinking-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 6,
+     "n_swa": 0,
+     "n_fixed": 10,
+     "native": 128000,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "LFM2 is hybrid (conv + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.68,
+    "projector_gib": 0.0,
+    "native_context": 128000,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.7
+  },
+  {
+   "name": "LiquidAI/LFM2-24B-A2B",
+   "hf_name": "LiquidAI/LFM2-24B-A2B",
+   "provider": "LiquidAI",
+   "family": "lfm",
+   "parameter_count": "23.84B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "lfm2:24b",
+   "gguf_sources": [
+    "mradermacher/LFM2-24B-A2B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 10,
+     "n_swa": 0,
+     "n_fixed": 30,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "LFM2 is hybrid (conv + attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 13.43,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 14.4
+  },
+  {
+   "name": "meta-llama/Llama-3.2-1B-Instruct",
+   "hf_name": "meta-llama/Llama-3.2-1B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "1.24B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.2:1b",
+   "gguf_sources": [
+    "bartowski/Llama-3.2-1B-Instruct-GGUF",
+    "unsloth/Llama-3.2-1B-Instruct-GGUF",
+    "mradermacher/Llama-3.2-1B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 16384,
+     "swa": 0,
+     "window": 0,
+     "n_full": 16,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.23,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.3
+  },
+  {
+   "name": "meta-llama/Llama-3.2-3B-Instruct",
+   "hf_name": "meta-llama/Llama-3.2-3B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "3.21B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.2:3b",
+   "gguf_sources": [
+    "unsloth/Llama-3.2-3B-Instruct-GGUF",
+    "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "mradermacher/Llama-3.2-3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 57344,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.88,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.0
+  },
+  {
+   "name": "meta-llama/Llama-2-7b-chat-hf",
+   "hf_name": "meta-llama/Llama-2-7b-chat-hf",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "6.74B",
+   "parameter_count_source": "huggingface",
+   "context_length": 4096,
+   "ollama_name": "llama2:7b",
+   "gguf_sources": [
+    "mradermacher/Llama-2-7b-chat-hf-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 262144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.56,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.8
+  },
+  {
+   "name": "meta-llama/Llama-3.1-8B-Instruct",
+   "hf_name": "meta-llama/Llama-3.1-8B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "8.03B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.1:8b",
+   "gguf_sources": [
+    "unsloth/Llama-3.1-8B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.58,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.9
+  },
+  {
+   "name": "meta-llama/Meta-Llama-3-8B-Instruct",
+   "hf_name": "meta-llama/Meta-Llama-3-8B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "8.03B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "llama3:8b",
+   "gguf_sources": [
+    "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+    "mradermacher/Meta-Llama-3-8B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.34,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.7
+  },
+  {
+   "name": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+   "hf_name": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "10.67B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.2-vision:11b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 7.28,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 7.8
+  },
+  {
+   "name": "meta-llama/Llama-3.1-70B-Instruct",
+   "hf_name": "meta-llama/Llama-3.1-70B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "70.55B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.1:70b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 39.6,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 42.5
+  },
+  {
+   "name": "meta-llama/Llama-3.3-70B-Instruct",
+   "hf_name": "meta-llama/Llama-3.3-70B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "70.55B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.3:70b",
+   "gguf_sources": [
+    "unsloth/Llama-3.3-70B-Instruct-GGUF",
+    "bartowski/Llama-3.3-70B-Instruct-GGUF",
+    "mradermacher/Llama-3.3-70B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 39.6,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 42.5
+  },
+  {
+   "name": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "hf_name": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "108.64B",
+   "parameter_count_source": "huggingface",
+   "context_length": 10485760,
+   "ollama_name": "llama4:scout",
+   "gguf_sources": [
+    "mradermacher/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "ggml-org/Llama-4-Scout-17B-16E-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 10485760,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 62.81,
+    "projector_gib": 0.0,
+    "native_context": 10485760,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 67.4
+  },
+  {
+   "name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+   "hf_name": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "401.58B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "llama4:maverick",
+   "gguf_sources": [
+    "unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF",
+    "mradermacher/Llama-4-Maverick-17B-128E-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 228.03,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 244.8
+  },
+  {
+   "name": "meta-llama/Llama-3.1-405B-Instruct",
+   "hf_name": "meta-llama/Llama-3.1-405B-Instruct",
+   "provider": "meta-llama",
+   "family": "llama",
+   "parameter_count": "405.85B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "llama3.1:405b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 258048,
+     "swa": 0,
+     "window": 0,
+     "n_full": 126,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 226.38,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 243.1
+  },
+  {
+   "name": "mistralai/Mistral-7B-Instruct-v0.3",
+   "hf_name": "mistralai/Mistral-7B-Instruct-v0.3",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "7.25B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "mistral:7b",
+   "gguf_sources": [
+    "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+    "mradermacher/Mistral-7B-Instruct-v0.3-GGUF",
+    "bartowski/mistral-7b-instruct-v0.3-GGUF",
+    "mradermacher/mistral-7b-instruct-v0.3-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.07,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.4
+  },
+  {
+   "name": "mistralai/Mistral-Nemo-Instruct-2407",
+   "hf_name": "mistralai/Mistral-Nemo-Instruct-2407",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "12.25B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1024000,
+   "ollama_name": "mistral-nemo",
+   "gguf_sources": [
+    "unsloth/Mistral-Nemo-Instruct-2407-GGUF",
+    "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+    "mradermacher/Mistral-Nemo-Instruct-2407-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 1024000,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 6.59,
+    "projector_gib": 0.0,
+    "native_context": 1024000,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 7.1
+  },
+  {
+   "name": "mistralai/Devstral-Small-2505",
+   "hf_name": "mistralai/Devstral-Small-2505",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "23.57B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "devstral",
+   "gguf_sources": [
+    "unsloth/Devstral-Small-2505-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 13.35,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 14.3
+  },
+  {
+   "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+   "hf_name": "mistralai/Mistral-Small-24B-Instruct-2501",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "23.57B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "mistral-small:24b",
+   "gguf_sources": [
+    "unsloth/Mistral-Small-24B-Instruct-2501-GGUF",
+    "bartowski/Mistral-Small-24B-Instruct-2501-GGUF",
+    "mradermacher/Mistral-Small-24B-Instruct-2501-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 13.35,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 14.3
+  },
+  {
+   "name": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "hf_name": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "24.01B",
+   "parameter_count_source": "huggingface",
+   "context_length": 393216,
+   "ollama_name": "devstral-small-2:24b",
+   "gguf_sources": [
+    "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+    "ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 393216,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 14.14,
+    "projector_gib": 0.0,
+    "native_context": 393216,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 15.2
+  },
+  {
+   "name": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "hf_name": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "24.01B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "mistral-small3.1",
+   "gguf_sources": [
+    "unsloth/Mistral-Small-3.1-24B-Instruct-2503-GGUF",
+    "ggml-org/Mistral-Small-3.1-24B-Instruct-2503-GGUF",
+    "mradermacher/Mistral-Small-3.1-24B-Instruct-2503-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 14.42,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 15.5
+  },
+  {
+   "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+   "hf_name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "46.70B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "mixtral:8x7b",
+   "gguf_sources": [
+    "TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF",
+    "mradermacher/Mixtral-8x7B-Instruct-v0.1-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 24.63,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 26.4
+  },
+  {
+   "name": "mistralai/Mistral-Large-Instruct-2407",
+   "hf_name": "mistralai/Mistral-Large-Instruct-2407",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "122.61B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "mistral-large",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 180224,
+     "swa": 0,
+     "window": 0,
+     "n_full": 88,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 68.19,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 73.2
+  },
+  {
+   "name": "mistralai/Mistral-Medium-3.5-128B",
+   "hf_name": "mistralai/Mistral-Medium-3.5-128B",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "127.70B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "mistral-medium-3.5:128b",
+   "gguf_sources": [
+    "unsloth/Mistral-Medium-3.5-128B-GGUF",
+    "mradermacher/Mistral-Medium-3.5-128B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 180224,
+     "swa": 0,
+     "window": 0,
+     "n_full": 88,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 74.73,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 80.2
+  },
+  {
+   "name": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+   "hf_name": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+   "provider": "mistralai",
+   "family": "mistral",
+   "parameter_count": "140.63B",
+   "parameter_count_source": "huggingface",
+   "context_length": 65536,
+   "ollama_name": "mixtral:8x22b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 114688,
+     "swa": 0,
+     "window": 0,
+     "n_full": 56,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 65536,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 74.06,
+    "projector_gib": 0.0,
+    "native_context": 65536,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 79.5
+  },
+  {
+   "name": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+   "hf_name": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+   "provider": "nvidia",
+   "family": "nemotron",
+   "parameter_count": "70.55B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "nemotron:70b",
+   "gguf_sources": [
+    "bartowski/Llama-3.1-Nemotron-70B-Instruct-HF-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 39.6,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "NVIDIA fine-tune of Llama-3.1-70B-Instruct"
+   },
+   "download_gb": 42.5
+  },
+  {
+   "name": "allenai/OLMo-2-1124-7B-Instruct",
+   "hf_name": "allenai/OLMo-2-1124-7B-Instruct",
+   "provider": "allenai",
+   "family": "olmo",
+   "parameter_count": "7.30B",
+   "parameter_count_source": "huggingface",
+   "context_length": 4096,
+   "ollama_name": "olmo2:7b",
+   "gguf_sources": [
+    "bartowski/OLMo-2-1124-7B-Instruct-GGUF",
+    "mradermacher/OLMo-2-1124-7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 262144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.16,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.5
+  },
+  {
+   "name": "allenai/OLMo-2-1124-13B-Instruct",
+   "hf_name": "allenai/OLMo-2-1124-13B-Instruct",
+   "provider": "allenai",
+   "family": "olmo",
+   "parameter_count": "13.72B",
+   "parameter_count_source": "huggingface",
+   "context_length": 4096,
+   "ollama_name": "olmo2:13b",
+   "gguf_sources": [
+    "bartowski/OLMo-2-1124-13B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 409600,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 7.78,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 8.4
+  },
+  {
+   "name": "microsoft/phi-2",
+   "hf_name": "microsoft/phi-2",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "2.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 2048,
+   "ollama_name": "phi",
+   "gguf_sources": [
+    "TheBloke/phi-2-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 2048,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.49,
+    "projector_gib": 0.0,
+    "native_context": 2048,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.6
+  },
+  {
+   "name": "microsoft/Phi-3.5-mini-instruct",
+   "hf_name": "microsoft/Phi-3.5-mini-instruct",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "3.82B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "phi3.5",
+   "gguf_sources": [
+    "bartowski/Phi-3.5-mini-instruct-GGUF",
+    "mradermacher/Phi-3.5-mini-instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 196608,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.03,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.2
+  },
+  {
+   "name": "microsoft/phi-3-mini-4k-instruct",
+   "hf_name": "microsoft/Phi-3-mini-128k-instruct",
+   "hf_name_note": "Ollama file has a 131,072-token context: the 128k release, not 4k",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "3.82B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "phi3",
+   "gguf_sources": [
+    "bartowski/phi-3-mini-4k-instruct-GGUF",
+    "mradermacher/phi-3-mini-4k-instruct-GGUF",
+    "bartowski/Phi-3-mini-4k-instruct-GGUF",
+    "mradermacher/Phi-3-mini-4k-instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 196608,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.03,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.2
+  },
+  {
+   "name": "microsoft/Phi-4-mini-instruct",
+   "hf_name": "microsoft/Phi-4-mini-instruct",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "3.84B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "phi4-mini",
+   "gguf_sources": [
+    "unsloth/Phi-4-mini-instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.32,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.5
+  },
+  {
+   "name": "microsoft/Phi-4-mini-reasoning",
+   "hf_name": "microsoft/Phi-4-mini-reasoning",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "3.84B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "phi4-mini-reasoning",
+   "gguf_sources": [
+    "unsloth/Phi-4-mini-reasoning-GGUF",
+    "mradermacher/Phi-4-mini-reasoning-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 65536,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 262,144-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.94,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.2
+  },
+  {
+   "name": "microsoft/Orca-2-7b",
+   "hf_name": "microsoft/Orca-2-7b",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "7B",
+   "parameter_count_source": "ollama",
+   "context_length": 4096,
+   "ollama_name": "orca2:7b",
+   "gguf_sources": [
+    "TheBloke/Orca-2-7b-GGUF",
+    "mradermacher/Orca-2-7b-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 262144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.56,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Microsoft fine-tune of Llama-2-7B"
+   },
+   "download_gb": 3.8
+  },
+  {
+   "name": "microsoft/Orca-2-13b",
+   "hf_name": "microsoft/Orca-2-13b",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "13B",
+   "parameter_count_source": "ollama",
+   "context_length": 4096,
+   "ollama_name": "orca2:13b",
+   "gguf_sources": [
+    "TheBloke/Orca-2-13b-GGUF",
+    "mradermacher/Orca-2-13b-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 409600,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 6.86,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09",
+    "based_on": "Microsoft fine-tune of Llama-2-13B"
+   },
+   "download_gb": 7.4
+  },
+  {
+   "name": "microsoft/Phi-3-medium-14b-instruct",
+   "hf_name": "microsoft/Phi-3-medium-128k-instruct",
+   "hf_name_note": "Ollama file has a 131,072-token context: the 128k release; llmfit name does not exist on HuggingFace",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "13.96B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "phi3:14b",
+   "gguf_sources": [],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 102400,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": "The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 7.35,
+    "projector_gib": 0.0,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 7.9
+  },
+  {
+   "name": "microsoft/Phi-4-reasoning",
+   "hf_name": "microsoft/Phi-4-reasoning",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "14.66B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "phi4-reasoning",
+   "gguf_sources": [
+    "unsloth/Phi-4-reasoning-GGUF",
+    "mradermacher/Phi-4-reasoning-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 102400,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 10.35,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 11.1
+  },
+  {
+   "name": "microsoft/phi-4",
+   "hf_name": "microsoft/phi-4",
+   "provider": "microsoft",
+   "family": "phi",
+   "parameter_count": "14.66B",
+   "parameter_count_source": "huggingface",
+   "context_length": 16384,
+   "ollama_name": "phi4",
+   "gguf_sources": [
+    "unsloth/phi-4-GGUF",
+    "bartowski/phi-4-GGUF",
+    "mradermacher/phi-4-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 102400,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 16384,
+     "note": "The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory)."
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "KV: The model has a 131,072-token sliding window, but its file does not say which layers use it, so every layer is counted as full attention (this overestimates memory).",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.43,
+    "projector_gib": 0.0,
+    "native_context": 16384,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 9.1
+  },
+  {
+   "name": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "494M",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5-coder:0.5b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-Coder-0.5B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 24,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.37,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.4
+  },
+  {
+   "name": "Qwen/Qwen2.5-0.5B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-0.5B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "494M",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:0.5b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-0.5B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-0.5B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 24,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.37,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.4
+  },
+  {
+   "name": "Qwen/Qwen3-0.6B",
+   "hf_name": "Qwen/Qwen3-0.6B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "752M",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwen3:0.6b",
+   "gguf_sources": [
+    "unsloth/Qwen3-0.6B-GGUF",
+    "ggml-org/Qwen3-0.6B-GGUF",
+    "mradermacher/Qwen3-0.6B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 57344,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.49,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.5
+  },
+  {
+   "name": "Qwen/Qwen3.5-0.8B",
+   "hf_name": "Qwen/Qwen3.5-0.8B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "873M",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:0.8b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-0.8B-GGUF",
+    "ggml-org/Qwen3.5-0.8B-GGUF",
+    "mradermacher/Qwen3.5-0.8B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 6,
+     "n_swa": 0,
+     "n_fixed": 18,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 1.14,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 1.24,
+      "weights_gib": 1.14,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 6144,
+       "swa": 0,
+       "window": 0,
+       "n_full": 6,
+       "n_swa": 0,
+       "n_fixed": 18,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 1.32,
+      "weights_gib": 0.76,
+      "projector_gib": 0.19,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 6144,
+       "swa": 0,
+       "window": 0,
+       "n_full": 6,
+       "n_swa": 0,
+       "n_fixed": 18,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 1.2
+  },
+  {
+   "name": "Qwen/Qwen2-1.5B-Instruct",
+   "hf_name": "Qwen/Qwen2-1.5B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "1.54B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2:1.5b",
+   "gguf_sources": [
+    "mradermacher/Qwen2-1.5B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.87,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.9
+  },
+  {
+   "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "1.54B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5-coder:1.5b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.92,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.0
+  },
+  {
+   "name": "Qwen/Qwen2.5-1.5B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-1.5B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "1.54B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:1.5b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-1.5B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.92,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.0
+  },
+  {
+   "name": "Qwen/Qwen3-1.7B",
+   "hf_name": "Qwen/Qwen3-1.7B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "2.03B",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwen3:1.7b",
+   "gguf_sources": [
+    "unsloth/Qwen3-1.7B-GGUF",
+    "ggml-org/Qwen3-1.7B-GGUF",
+    "mradermacher/Qwen3-1.7B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 57344,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.27,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.4
+  },
+  {
+   "name": "Qwen/Qwen3-VL-2B-Instruct",
+   "hf_name": "Qwen/Qwen3-VL-2B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "2.13B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-vl:2b-instruct",
+   "gguf_sources": [
+    "unsloth/Qwen3-VL-2B-Instruct-GGUF",
+    "ggml-org/Qwen3-VL-2B-Instruct-GGUF",
+    "mradermacher/Qwen3-VL-2B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 57344,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.03,
+    "projector_gib": 0.77,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.9
+  },
+  {
+   "name": "Qwen/Qwen3.5-2B",
+   "hf_name": "Qwen/Qwen3.5-2B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "2.27B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:2b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-2B-GGUF",
+    "mradermacher/Qwen3.5-2B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 6,
+     "n_swa": 0,
+     "n_fixed": 18,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 2.89,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 3.12,
+      "weights_gib": 2.89,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 6144,
+       "swa": 0,
+       "window": 0,
+       "n_full": 6,
+       "n_swa": 0,
+       "n_fixed": 18,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 2.68,
+      "weights_gib": 1.87,
+      "projector_gib": 0.63,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 6144,
+       "swa": 0,
+       "window": 0,
+       "n_full": 6,
+       "n_swa": 0,
+       "n_fixed": 18,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 3.1
+  },
+  {
+   "name": "Qwen/Qwen2.5-3B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-3B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "3.09B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:3b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 18432,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.8,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.9
+  },
+  {
+   "name": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "3.75B",
+   "parameter_count_source": "huggingface",
+   "context_length": 128000,
+   "ollama_name": "qwen2.5vl:3b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-VL-3B-Instruct-GGUF",
+    "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-VL-3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 18432,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 128000,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.98,
+    "projector_gib": 0.0,
+    "native_context": 128000,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.2
+  },
+  {
+   "name": "Qwen/Qwen3-4B-Instruct-2507",
+   "hf_name": "Qwen/Qwen3-4B-Instruct-2507",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "4.02B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3:4b",
+   "gguf_sources": [
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "mradermacher/Qwen3-4B-Instruct-2507-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 73728,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.33,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.5
+  },
+  {
+   "name": "Qwen/Qwen3-VL-4B-Instruct",
+   "hf_name": "Qwen/Qwen3-VL-4B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "4.44B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-vl:4b-instruct",
+   "gguf_sources": [
+    "unsloth/Qwen3-VL-4B-Instruct-GGUF",
+    "mradermacher/Qwen3-VL-4B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 73728,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.33,
+    "projector_gib": 0.78,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.3
+  },
+  {
+   "name": "Qwen/Qwen3.5-4B",
+   "hf_name": "Qwen/Qwen3.5-4B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "4.66B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:4b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-4B-GGUF",
+    "mradermacher/Qwen3.5-4B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 16384,
+     "swa": 0,
+     "window": 0,
+     "n_full": 8,
+     "n_swa": 0,
+     "n_fixed": 24,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 3.68,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 3.97,
+      "weights_gib": 3.68,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 16384,
+       "swa": 0,
+       "window": 0,
+       "n_full": 8,
+       "n_swa": 0,
+       "n_fixed": 24,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 3.32,
+      "weights_gib": 2.47,
+      "projector_gib": 0.63,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 16384,
+       "swa": 0,
+       "window": 0,
+       "n_full": 8,
+       "n_swa": 0,
+       "n_fixed": 24,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": null,
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1031,
+       "runs": 2,
+       "max_gb": 4.27,
+       "max_gib": 3.98,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 2004,
+       "runs": 2,
+       "max_gb": 4.3,
+       "max_gib": 4.01,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3972,
+       "runs": 2,
+       "max_gb": 4.38,
+       "max_gib": 4.08,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7909,
+       "runs": 4,
+       "max_gb": 4.5,
+       "max_gib": 4.19,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 10240,
+       "input_tokens": 9851,
+       "runs": 2,
+       "max_gb": 4.62,
+       "max_gib": 4.3,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 12288,
+       "input_tokens": 11794,
+       "runs": 2,
+       "max_gb": 4.69,
+       "max_gib": 4.36,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 14336,
+       "input_tokens": 13766,
+       "runs": 2,
+       "max_gb": 4.74,
+       "max_gib": 4.42,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15748,
+       "runs": 4,
+       "max_gb": 4.81,
+       "max_gib": 4.48,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 20480,
+       "input_tokens": 19726,
+       "runs": 2,
+       "max_gb": 5.0,
+       "max_gib": 4.66,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 24576,
+       "input_tokens": 23549,
+       "runs": 2,
+       "max_gb": 5.11,
+       "max_gib": 4.76,
+       "runs_with_swap_growth": 0
+      }
+     ]
+    }
+   },
+   "download_gb": 4.0
+  },
+  {
+   "name": "Qwen/Qwen2.5-7B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-7B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "7.62B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:7b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 28672,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.36,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.7
+  },
+  {
+   "name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "7.62B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5-coder:7b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-Coder-7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 28672,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.36,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.7
+  },
+  {
+   "name": "Qwen/Qwen3-8B",
+   "hf_name": "Qwen/Qwen3-8B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "8.19B",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwen3:8b",
+   "gguf_sources": [
+    "unsloth/Qwen3-8B-GGUF",
+    "ggml-org/Qwen3-8B-GGUF",
+    "mradermacher/Qwen3-8B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 73728,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.87,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 5.2
+  },
+  {
+   "name": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "8.29B",
+   "parameter_count_source": "huggingface",
+   "context_length": 128000,
+   "ollama_name": "qwen2.5vl:7b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-VL-7B-Instruct-GGUF",
+    "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 28672,
+     "swa": 0,
+     "window": 0,
+     "n_full": 28,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 128000,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.56,
+    "projector_gib": 0.0,
+    "native_context": 128000,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 6.0
+  },
+  {
+   "name": "Qwen/Qwen3-VL-8B-Instruct",
+   "hf_name": "Qwen/Qwen3-VL-8B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "8.77B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-vl:8b-instruct",
+   "gguf_sources": [
+    "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+    "mradermacher/Qwen3-VL-8B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 73728,
+     "swa": 0,
+     "window": 0,
+     "n_full": 36,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 4.68,
+    "projector_gib": 1.08,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 6.2
+  },
+  {
+   "name": "Qwen/Qwen3.5-9B",
+   "hf_name": "Qwen/Qwen3.5-9B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "9.65B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:9b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-9B-GGUF",
+    "mradermacher/Qwen3.5-9B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 16384,
+     "swa": 0,
+     "window": 0,
+     "n_full": 8,
+     "n_swa": 0,
+     "n_fixed": 24,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [
+     {
+      "kib_per_token_gguf": 35.8,
+      "formula_kib_per_token": 32,
+      "runner": "llama.cpp",
+      "by": "Maishi",
+      "note": "from ctx_calibration runs"
+     }
+    ],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "llamacpp",
+     "mlx"
+    ],
+    "weights_gib": 7.1,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 7.64,
+      "weights_gib": 7.1,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 16384,
+       "swa": 0,
+       "window": 0,
+       "n_full": 8,
+       "n_swa": 0,
+       "n_fixed": 24,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 6.55,
+      "weights_gib": 5.24,
+      "projector_gib": 0.86,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 16384,
+       "swa": 0,
+       "window": 0,
+       "n_full": 8,
+       "n_swa": 0,
+       "n_fixed": 24,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx",
+    "mlx_measured": {
+     "device": "Apple M4, 16 GB",
+     "date": "2026-12-09",
+     "build": "MLX (what Ollama downloads on Apple Silicon)",
+     "metric": "macOS footprint of all Ollama processes right after each request finished, model unloaded before every request; the highest of the runs at each length. Memory after the request, not the peak while the input was being read.",
+     "source": "kv_test/mlx_mem_raw.csv, made by kv_test/mlx_mem_experiment.py",
+     "swap_note": null,
+     "rows": [
+      {
+       "target_tokens": 1024,
+       "input_tokens": 1043,
+       "runs": 2,
+       "max_gb": 7.96,
+       "max_gib": 7.42,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 2048,
+       "input_tokens": 2018,
+       "runs": 2,
+       "max_gb": 7.98,
+       "max_gib": 7.44,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 4096,
+       "input_tokens": 3996,
+       "runs": 2,
+       "max_gb": 8.06,
+       "max_gib": 7.5,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 8192,
+       "input_tokens": 7918,
+       "runs": 2,
+       "max_gb": 8.2,
+       "max_gib": 7.64,
+       "runs_with_swap_growth": 0
+      },
+      {
+       "target_tokens": 16384,
+       "input_tokens": 15816,
+       "runs": 2,
+       "max_gb": 8.49,
+       "max_gib": 7.91,
+       "runs_with_swap_growth": 0
+      }
+     ]
+    }
+   },
+   "download_gb": 7.6
+  },
+  {
+   "name": "Qwen/Qwen2.5-14B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-14B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "14.77B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:14b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-14B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-14B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.37,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 9.0
+  },
+  {
+   "name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-Coder-14B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "14.77B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5-coder:14b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-Coder-14B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.37,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 9.0
+  },
+  {
+   "name": "Qwen/Qwen3-14B",
+   "hf_name": "Qwen/Qwen3-14B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "14.77B",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwen3:14b",
+   "gguf_sources": [
+    "unsloth/Qwen3-14B-GGUF",
+    "ggml-org/Qwen3-14B-GGUF",
+    "mradermacher/Qwen3-14B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 81920,
+     "swa": 0,
+     "window": 0,
+     "n_full": 40,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 8.64,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 9.3
+  },
+  {
+   "name": "Qwen/Qwen3.5-27B",
+   "hf_name": "Qwen/Qwen3.5-27B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "27.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:27b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-27B-GGUF",
+    "mradermacher/Qwen3.5-27B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit_fixed",
+    "kv_layout": {
+     "full": 32768,
+     "swa": 0,
+     "window": 0,
+     "n_full": 16,
+     "n_swa": 0,
+     "n_fixed": 48,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "mlx",
+     "llamacpp"
+    ],
+    "weights_gib": 18.39,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 19.76,
+      "weights_gib": 18.39,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 32768,
+       "swa": 0,
+       "window": 0,
+       "n_full": 16,
+       "n_swa": 0,
+       "n_fixed": 48,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 17.48,
+      "weights_gib": 15.41,
+      "projector_gib": 0.87,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 32768,
+       "swa": 0,
+       "window": 0,
+       "n_full": 16,
+       "n_swa": 0,
+       "n_fixed": 48,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 19.8
+  },
+  {
+   "name": "Qwen/Qwen3.8-27B",
+   "hf_name": "Qwen/Qwen3.8-27B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "27.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.8:27b",
+   "gguf_sources": [
+    "unsloth/Qwen3.8-27B-GGUF",
+    "bartowski/Qwen3.8-27B-GGUF",
+    "ggml-org/Qwen3.8-27B-GGUF",
+    "mradermacher/Qwen3.8-27B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 32768,
+     "swa": 0,
+     "window": 0,
+     "n_full": 16,
+     "n_swa": 0,
+     "n_fixed": 48,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "mlx",
+     "llamacpp"
+    ],
+    "weights_gib": 16.91,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 18.17,
+      "weights_gib": 16.91,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 32768,
+       "swa": 0,
+       "window": 0,
+       "n_full": 16,
+       "n_swa": 0,
+       "n_fixed": 48,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 17.74,
+      "weights_gib": 15.66,
+      "projector_gib": 0.87,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 32768,
+       "swa": 0,
+       "window": 0,
+       "n_full": 16,
+       "n_swa": 0,
+       "n_fixed": 49,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 18.2
+  },
+  {
+   "name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "hf_name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "30.53B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3:30b-a3b",
+   "gguf_sources": [
+    "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+    "mradermacher/Qwen3-30B-A3B-Instruct-2507-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 49152,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 17.28,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 18.6
+  },
+  {
+   "name": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "hf_name": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "30.53B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-coder",
+   "gguf_sources": [
+    "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "mradermacher/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 49152,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 17.28,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 18.6
+  },
+  {
+   "name": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "hf_name": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "31.07B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-vl:30b-a3b-instruct",
+   "gguf_sources": [
+    "unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF",
+    "mradermacher/Qwen3-VL-30B-A3B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 49152,
+     "swa": 0,
+     "window": 0,
+     "n_full": 48,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 17.28,
+    "projector_gib": 1.01,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.6
+  },
+  {
+   "name": "Qwen/QwQ-32B",
+   "hf_name": "Qwen/QwQ-32B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "32.76B",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwq",
+   "gguf_sources": [
+    "unsloth/QwQ-32B-GGUF",
+    "mradermacher/QwQ-32B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.49,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.9
+  },
+  {
+   "name": "Qwen/Qwen2.5-32B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-32B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "32.76B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:32b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-32B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-32B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.49,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.9
+  },
+  {
+   "name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "32.76B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5-coder:32b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-Coder-32B-Instruct-GGUF",
+    "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-Coder-32B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.49,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.9
+  },
+  {
+   "name": "Qwen/Qwen3-32B",
+   "hf_name": "Qwen/Qwen3-32B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "32.76B",
+   "parameter_count_source": "huggingface",
+   "context_length": 40960,
+   "ollama_name": "qwen3:32b",
+   "gguf_sources": [
+    "unsloth/Qwen3-32B-GGUF",
+    "ggml-org/Qwen3-32B-GGUF",
+    "mradermacher/Qwen3-32B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 40960,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.81,
+    "projector_gib": 0.0,
+    "native_context": 40960,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 20.2
+  },
+  {
+   "name": "Qwen/Qwen3-VL-32B-Instruct",
+   "hf_name": "Qwen/Qwen3-VL-32B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "33.36B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-vl:32b-instruct",
+   "gguf_sources": [
+    "unsloth/Qwen3-VL-32B-Instruct-GGUF",
+    "mradermacher/Qwen3-VL-32B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 131072,
+     "swa": 0,
+     "window": 0,
+     "n_full": 64,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 19.47,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 20.9
+  },
+  {
+   "name": "Qwen/Qwen3.5-35B-A3B",
+   "hf_name": "Qwen/Qwen3.5-35B-A3B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "35.95B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:35b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "ggml-org/Qwen3.5-35B-A3B-GGUF",
+    "mradermacher/Qwen3.5-35B-A3B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 10,
+     "n_swa": 0,
+     "n_fixed": 30,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "mlx",
+     "llamacpp"
+    ],
+    "weights_gib": 20.39,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
+    "variants": {
+     "mlx": {
+      "total_gb": 21.91,
+      "weights_gib": 20.39,
+      "projector_gib": 0.0,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 0,
+       "window": 0,
+       "n_full": 10,
+       "n_swa": 0,
+       "n_fixed": 30,
+       "native": 262144,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 22.07,
+      "weights_gib": 19.71,
+      "projector_gib": 0.84,
+      "native_context": 262144,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 0,
+       "window": 0,
+       "n_full": 10,
+       "n_swa": 0,
+       "n_fixed": 30,
+       "native": 262144,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 21.9
+  },
+  {
+   "name": "Qwen/Qwen2.5-72B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-72B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "72.71B",
+   "parameter_count_source": "huggingface",
+   "context_length": 32768,
+   "ollama_name": "qwen2.5:72b",
+   "gguf_sources": [
+    "bartowski/Qwen2.5-72B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-72B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 32768,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 44.16,
+    "projector_gib": 0.0,
+    "native_context": 32768,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 47.4
+  },
+  {
+   "name": "Qwen/Qwen2.5-VL-72B-Instruct",
+   "hf_name": "Qwen/Qwen2.5-VL-72B-Instruct",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "73.41B",
+   "parameter_count_source": "huggingface",
+   "context_length": 128000,
+   "ollama_name": "qwen2.5vl:72b",
+   "gguf_sources": [
+    "unsloth/Qwen2.5-VL-72B-Instruct-GGUF",
+    "ggml-org/Qwen2.5-VL-72B-Instruct-GGUF",
+    "mradermacher/Qwen2.5-VL-72B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 163840,
+     "swa": 0,
+     "window": 0,
+     "n_full": 80,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 128000,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 45.36,
+    "projector_gib": 0.0,
+    "native_context": 128000,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 48.7
+  },
+  {
+   "name": "Qwen/Qwen3-Coder-Next",
+   "hf_name": "Qwen/Qwen3-Coder-Next",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "79.67B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3-coder-next",
+   "gguf_sources": [
+    "unsloth/Qwen3-Coder-Next-GGUF",
+    "ggml-org/Qwen3-Coder-Next-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 12288,
+     "swa": 0,
+     "window": 0,
+     "n_full": 12,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 48.19,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 51.7
+  },
+  {
+   "name": "Qwen/Qwen3.5-122B-A10B",
+   "hf_name": "Qwen/Qwen3.5-122B-A10B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "125.09B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:122b",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-122B-A10B-GGUF",
+    "mradermacher/Qwen3.5-122B-A10B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 12288,
+     "swa": 0,
+     "window": 0,
+     "n_full": 12,
+     "n_swa": 0,
+     "n_fixed": 36,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Qwen3.5 is hybrid (linear + full attention): KV must be read from the model file.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 75.78,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 81.4
+  },
+  {
+   "name": "Qwen/Qwen3-235B-A22B",
+   "hf_name": "Qwen/Qwen3-235B-A22B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "235.09B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3:235b",
+   "gguf_sources": [
+    "unsloth/Qwen3-235B-A22B-GGUF",
+    "ggml-org/Qwen3-235B-A22B-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 96256,
+     "swa": 0,
+     "window": 0,
+     "n_full": 94,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 132.39,
+    "projector_gib": 0.0,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 142.2
+  },
+  {
+   "name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "hf_name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "provider": "HuggingFaceTB",
+   "family": "smollm",
+   "parameter_count": "135M",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "smollm2:135m",
+   "gguf_sources": [
+    "unsloth/SmolLM2-135M-Instruct-GGUF",
+    "bartowski/SmolLM2-135M-Instruct-GGUF",
+    "mradermacher/SmolLM2-135M-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 11520,
+     "swa": 0,
+     "window": 0,
+     "n_full": 30,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.25,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 0.3
+  },
+  {
+   "name": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "hf_name": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "provider": "HuggingFaceTB",
+   "family": "smollm",
+   "parameter_count": "1.71B",
+   "parameter_count_source": "huggingface",
+   "context_length": 8192,
+   "ollama_name": "smollm2:1.7b",
+   "gguf_sources": [
+    "unsloth/SmolLM2-1.7B-Instruct-GGUF",
+    "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+    "mradermacher/SmolLM2-1.7B-Instruct-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 98304,
+     "swa": 0,
+     "window": 0,
+     "n_full": 24,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 8192,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.7,
+    "projector_gib": 0.0,
+    "native_context": 8192,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.8
+  },
+  {
+   "name": "01-ai/Yi-6B-Chat",
+   "hf_name": "01-ai/Yi-6B-Chat",
+   "provider": "01-ai",
+   "family": "yi",
+   "parameter_count": "6.06B",
+   "parameter_count_source": "huggingface",
+   "context_length": 4096,
+   "ollama_name": "yi:6b",
+   "gguf_sources": [
+    "mradermacher/Yi-6B-Chat-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 32768,
+     "swa": 0,
+     "window": 0,
+     "n_full": 32,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.24,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.5
+  },
+  {
+   "name": "01-ai/Yi-34B-Chat",
+   "hf_name": "01-ai/Yi-34B-Chat",
+   "provider": "01-ai",
+   "family": "yi",
+   "parameter_count": "34.39B",
+   "parameter_count_source": "huggingface",
+   "context_length": 4096,
+   "ollama_name": "yi:34b",
+   "gguf_sources": [
+    "TheBloke/Yi-34B-Chat-GGUF",
+    "mradermacher/Yi-34B-Chat-GGUF"
+   ],
+   "ctx": {
+    "source": "llmfit",
+    "kv_layout": {
+     "full": 122880,
+     "swa": 0,
+     "window": 0,
+     "n_full": 60,
+     "n_swa": 0,
+     "n_fixed": 0,
+     "native": 4096,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 18.13,
+    "projector_gib": 0.0,
+    "native_context": 4096,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 19.5
+  }
+ ],
+ "removed": [
+  {
+   "name": "LiquidAI/LFM2-350M",
+   "ollama_name": "lfm2:350m",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "LiquidAI/LFM2-700M",
+   "ollama_name": "lfm2:700m",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "LiquidAI/LFM2-1.2B",
+   "ollama_name": "lfm2:1.2b",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "LiquidAI/LFM2.5-1.2B-Instruct",
+   "ollama_name": "lfm2.5:1.2b",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "LiquidAI/LFM2-2.6B",
+   "ollama_name": "lfm2:2.6b",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "LiquidAI/LFM2-8B-A1B",
+   "ollama_name": "lfm2:8b-a1b",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "nvidia/Llama-3.3-Nemotron-Super-49B-v1",
+   "ollama_name": "nemotron:49b",
+   "reason": "Ollama registry returned 404 for this name"
+  },
+  {
+   "name": "allenai/OLMo-2-0325-32B-Instruct",
+   "ollama_name": "olmo2:32b",
+   "reason": "Ollama registry returned 404 for this name"
+  }
+ ]
+}

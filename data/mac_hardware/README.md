@@ -74,9 +74,11 @@ So each profile gives llmfit the GPU-usable memory, not the whole memory.
   least one Apple page; most bandwidths appear on two or more. A person has not yet compared every figure
   with the page by hand.
 - **When used with llmfit on your own Mac:** a profile sets memory and bandwidth, but llmfit keeps the
-  host's GPU name (checked in llmfit's source, `with_profile_capacity`). Measured speeds llmfit has for
-  that GPU name (your own `llmfit bench` runs, community results) can therefore still be applied. Before
-  ranking for other Macs, run without local benchmark data.
+  host's GPU name (llmfit source, `with_profile_capacity`), so measured speeds it has for that GPU (your
+  own `llmfit bench` runs, community results) can still be attached. They change only llmfit's
+  `estimated_tps`, not its `score` (`annotate_measured` / `apply_local_calibration` in
+  `llmfit-core/src/analysis.rs` run after the score is computed; checked at commit bfb9fc4). ctx_tool uses
+  only the score, so the ranking is not affected.
 
 ## Where llmfit's own built-in bandwidth table differs
 

@@ -1,0 +1,4317 @@
+{
+ "runtime": "mlx",
+ "llmfit_version": "llmfit 1.1.22",
+ "created": "2026-12-14",
+ "system": "Darwin arm64",
+ "command": "llmfit --profile <data/mac_hardware/llmfit_profiles/NAME.json> recommend --json --codes --no-dashboard -n 100000",
+ "profiles": {
+  "apple-m1-8gb": {
+   "ok": true,
+   "scored": 6,
+   "models": {
+    "google/gemma-4-E2B-it": {
+     "score": 73.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 70.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q3_K_M"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 70.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 68.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 66.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m1-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 77.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 76.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 73.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 72.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 71.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 71.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 70.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 68.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 58.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m1-pro-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 83.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 81.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 77.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 76.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 75.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 64.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m1-pro-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 84.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 82.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 81.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 77.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 75.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 73.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m1-max-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 81.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m1-max-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m1-ultra-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m1-ultra-128gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-8gb": {
+   "ok": true,
+   "scored": 6,
+   "models": {
+    "google/gemma-4-E2B-it": {
+     "score": 76.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 73.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q3_K_M"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 67.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 78.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 78.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 73.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 73.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 73.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 72.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 59.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m2-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 78.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 73.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 73.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 67.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 63.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m2-pro-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 83.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 81.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 77.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 76.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 75.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 64.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m2-pro-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 84.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 82.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 81.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 77.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 75.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 73.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-max-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 81.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-max-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-max-96gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 83.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-ultra-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-ultra-128gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m2-ultra-192gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 87.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-8gb": {
+   "ok": true,
+   "scored": 6,
+   "models": {
+    "google/gemma-4-E2B-it": {
+     "score": 76.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 73.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q3_K_M"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 67.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 78.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 78.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 73.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 73.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 73.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 72.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 59.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m3-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 78.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 73.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 73.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 72.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 67.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 63.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m3-pro-18gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 84.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 80.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 79.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 79.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 78.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 64.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m3-pro-36gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 83.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 80.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 74.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 74.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 73.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-max-30gpu-36gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 86.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 86.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 85.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 85.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 84.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 84.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 84.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 82.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 75.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-max-30gpu-96gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 86.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 86.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 84.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 84.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 83.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 82.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-max-40gpu-48gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 85.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 81.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 81.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-max-40gpu-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-max-40gpu-128gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 88.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 83.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-ultra-96gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-ultra-256gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m3-ultra-512gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 98.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 86.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 79.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 75.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 74.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 74.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 74.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 60.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m4-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 79.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 79.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 77.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 75.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 75.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 75.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 74.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 74.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 68.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 64.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m4-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 82.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 82.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 82.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 79.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 79.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 75.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 74.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 74.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 68.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m4-pro-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 84.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 84.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 83.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 81.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 79.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 78.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 71.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m4-pro-48gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 84.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 84.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 84.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 83.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 80.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 80.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 79.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-pro-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 84.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 84.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 83.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 82.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 82.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 82.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 78.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-max-32gpu-36gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 89.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 89.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 88.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 87.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 84.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 77.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-max-40gpu-48gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 94.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 92.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 91.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 89.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-max-40gpu-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 94.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 92.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 91.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 85.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 85.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 80.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m4-max-40gpu-128gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 94.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 92.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 91.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 85.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 85.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 84.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 81.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 79.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 75.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 74.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 62.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m5-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 80.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 80.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 78.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 76.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 76.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 75.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 70.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 65.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m5-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 83.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 80.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 80.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 74.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 74.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 70.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m5-pro-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "Qwen/Qwen3.5-4B": {
+     "score": 86.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 84.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 84.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 82.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 80.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 80.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 79.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 79.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 72.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m5-pro-48gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 86.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 85.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 84.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 84.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 80.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 80.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 80.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-pro-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 86.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 84.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 84.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 84.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 78.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-max-32gpu-36gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 91.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 90.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 89.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 89.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 89.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 84.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 78.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-max-40gpu-48gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 93.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 93.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 90.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 86.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 85.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 84.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-max-40gpu-64gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 93.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 93.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 86.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 81.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-max-40gpu-128gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 93.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 93.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 86.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 85.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-ultra-96gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 99.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 90.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-ultra-256gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 99.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 90.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m5-ultra-512gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 99.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 96.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 95.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 91.9,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 90.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 88.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 88.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 87.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    }
+   }
+  },
+  "apple-m6-16gb": {
+   "ok": true,
+   "scored": 10,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 81.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 79.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 78.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 77.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 76.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 75.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 75.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 74.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 62.0,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    }
+   }
+  },
+  "apple-m6-24gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-E4B-it": {
+     "score": 81.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 80.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-12B-it": {
+     "score": 79.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 78.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 77.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 76.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 76.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 76.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 71.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 66.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  },
+  "apple-m6-32gb": {
+   "ok": true,
+   "scored": 12,
+   "models": {
+    "google/gemma-4-12B-it": {
+     "score": 83.7,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-27B": {
+     "score": 83.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.8-27B": {
+     "score": 83.4,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-E4B-it": {
+     "score": 81.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-9B": {
+     "score": 80.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-2B": {
+     "score": 80.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-4B": {
+     "score": 78.5,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-E2B-it": {
+     "score": 77.1,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "google/gemma-4-26B-A4B-it": {
+     "score": 75.6,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "google/gemma-4-31B-it": {
+     "score": 75.2,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen3.5-0.8B": {
+     "score": 72.8,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+     "score": 71.3,
+     "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    }
+   }
+  }
+ }
+}
