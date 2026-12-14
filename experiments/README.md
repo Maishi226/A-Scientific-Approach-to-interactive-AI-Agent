@@ -25,6 +25,23 @@ not as general results.
 | `week4_runner_defaults_gemma4-12b/` | 2026-12-03/04 | Same model (Gemma 4 12B) in three runners with default settings: Ollama MLX, Ollama GGUF, llama-server | Gemma 4 12B | Background: default num_ctx differs by runner |
 | `week4_ruler/` | 2026-12-02 | RULER on Gemma 4 12B (Unsloth Q4_K_M), 2K to 16K | Gemma 4 12B | Background only |
 
+## Main finding: llama.cpp and MLX handle num_ctx differently
+
+Ollama runs a model either with llama.cpp (GGUF builds) or with MLX (MLX builds on Apple silicon). The two
+behave differently, which is why the website tells you to set num_ctx for llama.cpp models and says you
+don't need to worry about it for MLX models. All measured on one M4 with 16 GB; most settings 1 or 2 runs.
+
+| What we measured | llama.cpp (GGUF) | MLX | Data |
+|---|---|---|---|
+| Memory as num_ctx grows, same short prompt (size Ollama reports) | grows with num_ctx: llama3.2:3b 2.32 → 6.05 GB, deepseek-r1:14b 8.44 → 15.82 GB (num_ctx 2K → 32K) | does not change: gemma4:12b 7.65, qwen3.5:9b 7.73, qwen3.5:4b 4.07 GB at every num_ctx from 2K to 32K | `week4_window_memory/window_test_20261128_140119.csv` |
+| Memory as the input grows | reserved up front for the whole num_ctx | grows with the tokens in the conversation (qwen3.5:9b 7.18 → 7.78 GiB from ~1K to ~15.5K tokens) | `mlx_kv_cache_type/kv_f16.csv`, `mlx_memory/` |
+| Input longer than num_ctx | Gemma 4 12B with nothing set (num_ctx 4,096): ~6,900- and ~20,700-token inputs refused with HTTP 400, 0 of 16 answered; with num_ctx 32,768: 8 of 8 correct | Gemma 4 12B with nothing set: the same ~6,900- and ~20,700-token inputs read whole, 16 of 16 correct; with num_ctx 2048, gemma4:12b, qwen3.5:4b and qwen3.5:9b still read a ~4,000-token input whole (3,844 / 3,861 / 3,898 tokens) | `week4_runner_defaults_gemma4-12b/`, `mlx_memory/mlx_mem_summary.csv` |
+| KV cache type (`OLLAMA_KV_CACHE_TYPE` q8_0 / q4_0) | stores the KV cache in less memory (not measured here) | no effect: qwen3.5:9b 7.335 / 7.467 / 7.778 GiB at ~4K / ~8K / ~16K tokens with f16, q8_0 and q4_0 alike | `mlx_kv_cache_type/` |
+
+So for a llama.cpp model, num_ctx decides both how much memory is taken when the model loads and how long
+an input may be; it should be just big enough for the task. For an MLX model, num_ctx has no effect: only
+the length of the conversation decides the memory.
+
 ## Details and known limits
 
 ### `calibration/`
