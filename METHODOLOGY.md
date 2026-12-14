@@ -1,6 +1,6 @@
-# ctx_tool · Methodology
+# Local Model Config Helper · Methodology
 
-How ctx_tool decides what fits, where every number comes from, and what is assumed. For what the tool
+How Local Model Config Helper decides what fits, where every number comes from, and what is assumed. For what the tool
 is and how to use it, see the [README](README.md).
 
 ## How much memory the GPU can use: about 74%
@@ -8,7 +8,7 @@ is and how to use it, see the [README](README.md).
 A Mac's memory is not all usable by the GPU: macOS lets the GPU use only part of it (Metal's
 `recommendedMaxWorkingSetSize`, the same limit Ollama uses to decide whether a model fits on the GPU).
 **We measured one Mac only:** an M4 with 16 GB, where the limit was 12,713,115,648 bytes = **11.84 GiB,
-74%** (2026-12-10). With num_ctx 14,336, the largest ctx_tool predicts for deepseek-r1:14b on that Mac,
+74%** (2026-12-10). With num_ctx 14,336, the largest Local Model Config Helper predicts for deepseek-r1:14b on that Mac,
 the model ran 100% on the GPU. **Other Macs are untested**: for them the website assumes the same 74%
 and says so. The real value may be a little higher or lower, especially for 8 GB Macs and very large
 ones.
@@ -16,15 +16,15 @@ ones.
 ## Ranking: llmfit
 
 [llmfit](https://github.com/AlexsJones/llmfit) gives each model a score (quality, estimated speed, fit
-and context length) and uses HuggingFace names, the same as our list. ctx_tool uses only the order.
-Whether a model fits is always decided by ctx_tool's own formula, and models outside our list are never
+and context length) and uses HuggingFace names, the same as our list. Local Model Config Helper uses only the order.
+Whether a model fits is always decided by Local Model Config Helper's own formula, and models outside our list are never
 shown.
 
 **llmfit is optimistic about a Mac's memory.** It counts all of the memory as usable by the GPU: on a
 16 GB M4 it judges fit against 16 GB, although the GPU can use 11.84 GiB (llmfit's own report of the
 same Mac reads `gpu_available_gb` 11.84). Its fit score gives full marks up to 70% of that memory, so
 models close to the real limit look comfortable to it (a 10 GB model is 62% of 16 GB, but 84% of
-11.84 GiB). ctx_tool therefore runs llmfit with each Mac's **GPU-usable** memory (74%), not the whole
+11.84 GiB). Local Model Config Helper therefore runs llmfit with each Mac's **GPU-usable** memory (74%), not the whole
 memory, and still never uses llmfit's own fit judgement.
 
 The website does not run llmfit. `tools/rank_all_macs.py` runs it once for every Mac configuration and
@@ -104,7 +104,7 @@ Known issue: where llmfit's `name` belongs to an older release than the one Olla
 ## How it works
 
 - **Who decides what.** llmfit only ranks the models (its score). Whether a model fits is decided by
-  ctx_tool's own formula, against the GPU-usable memory (about 74% of the Mac's memory).
+  Local Model Config Helper's own formula, against the GPU-usable memory (about 74% of the Mac's memory).
 - **Model details** (size, layers, maximum context) come from `data/models.json`, read from the files
   Ollama serves. Models outside that list (e.g. `hf.co/...`) are not covered.
 - **KV cache** is counted layer by layer, the same way as
@@ -153,11 +153,11 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   `experiments/week4_runner_defaults_gemma4-12b/`.
 - **With MLX models you don't need to worry about num_ctx.** Ollama's MLX engine does not use it
   (measured: a ~4,000-token input sent with num_ctx 2048 was read whole by all three models), and memory
-  grows only with the text actually in the conversation. So ctx_tool recommends no num_ctx for them.
+  grows only with the text actually in the conversation. So Local Model Config Helper recommends no num_ctx for them.
 - For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
   Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
   these with "≥".
-- ctx_tool checks memory, **not answer quality**. A model can fit 128K tokens in memory and still
+- Local Model Config Helper checks memory, **not answer quality**. A model can fit 128K tokens in memory and still
   answer poorly at that length (see the RULER warning in the [README](README.md)).
 - For MLX models only the f16 KV cache is shown: Ollama's KV cache setting has no effect on MLX models
   (measured: with `OLLAMA_KV_CACHE_TYPE` set to q8_0 or q4_0, qwen3.5:9b used exactly the same memory as with f16).

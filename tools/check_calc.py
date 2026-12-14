@@ -2,9 +2,9 @@
 
     python3 tools/check_calc.py          # needs Node.js (node) on the PATH
 
-The Python side below is the logic of the old local website (web_core.py: recommend() and plan()),
-using ctx_planner.py's formulas, but fed from data/models.json and a chosen GPU-usable memory instead
-of reading the computer. For every Mac configuration (58) it compares:
+The Python side below (py_fit_list, py_plan) is the reference: ctx_planner.py's formulas, fed from
+data/models.json and each Mac configuration's GPU-usable memory (it is the same logic as the earlier
+local version of Local Model Config Helper, removed on 2026-12-14). For every Mac configuration (58) it compares:
   - which models fit, in which order, and the longest context on the GPU (exact)
   - for every model that fits: capacity per KV cache type, every memory table cell, and the num_ctx
     recommendation for several task sizes (integers and texts exact, GiB figures to 1e-9)

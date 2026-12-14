@@ -20,7 +20,7 @@ profile in data/mac_hardware/llmfit_profiles/ (one per Apple silicon Mac configu
 and keeps only its own models, checking that llmfit really used the expected runtime for each.
 
 Only llmfit's `score` is used by the website, to order the models. Whether a model fits is decided by
-ctx_tool's own formula. (llmfit's measured / calibrated speeds change only its estimated_tps, not its
+Local Model Config Helper's own formula. (llmfit's measured / calibrated speeds change only its estimated_tps, not its
 score: llmfit-core/src/analysis.rs, checked at commit bfb9fc4.) With a profile, llmfit uses the profile's
 bandwidth for its speed estimate whatever the computer (resolve_gpu_bandwidth in llmfit-core/src/fit.rs).
 

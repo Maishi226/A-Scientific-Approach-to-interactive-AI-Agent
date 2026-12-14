@@ -1,4 +1,4 @@
-// ctx_tool website: page code. All calculations are in calc.js; all data is in data/*.json.
+// Local Model Config Helper website: page code. All calculations are in calc.js; all data is in data/*.json.
 "use strict";
 const $ = (id) => document.getElementById(id);
 const state = { models: [], macs: null, rankings: null, config: null, fit: null, flAll: false };

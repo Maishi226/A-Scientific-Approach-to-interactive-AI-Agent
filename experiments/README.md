@@ -1,6 +1,6 @@
 # Experiments
 
-Raw data and scripts behind the "measured" statements in ctx_tool. Every experiment ran on **one Mac:
+Raw data and scripts behind the "measured" statements in Local Model Config Helper. Every experiment ran on **one Mac:
 an Apple M4 with 16 GB of unified memory**, with Ollama on Apple Silicon. Dates come from the files.
 
 Not recorded at the time, and still to be added: the exact macOS version and Ollama version of each run.
@@ -13,7 +13,7 @@ not as general results.
 
 ## Overview
 
-| Folder | Date | Question | Models | Used in ctx_tool for |
+| Folder | Date | Question | Models | Used in Local Model Config Helper for |
 |---|---|---|---|---|
 | `calibration/` | 2026-11-29 | Does the KV formula match the memory Ollama really uses as num_ctx (llama.cpp) or the input (MLX) grows? | llama3.2:3b, deepseek-r1:14b (llama.cpp); qwen3.5:4b, qwen3.5:9b, gemma4:12b (MLX) | The formula check in the README's Limitations |
 | `mlx_memory/` | 2026-12-09 | How much memory does an MLX model use per input token? Does MLX respect num_ctx? | gemma4:12b, qwen3.5:4b, qwen3.5:9b (MLX) | `ctx.mlx_measured` in `data/models.json`; "MLX ignores num_ctx" |
@@ -66,7 +66,7 @@ not as general results.
   `llmfit info --json` for each (output `llmfit_ollama_names.json`).
 - `ollama_sizes.py` / `ollama_sizes_mlx.py`: exact sizes and KV layouts from the Ollama registry
   (manifest and file header only, nothing downloaded), for the GGUF and the MLX build.
-- The scripts expect ctx_tool at `~/Desktop/ctx_tool`.
+- The scripts expect the project folder at `~/Desktop/ctx_tool`.
 - Hand corrections on top of these outputs are described in `data/models.json` (`sources`, `removed`).
 - `verify_models.py`: checks that each `hf_name` exists on HuggingFace and that HuggingFace's and
   Ollama's parameter counts agree within 10% (skipped for models with a vision part); read-only, writes

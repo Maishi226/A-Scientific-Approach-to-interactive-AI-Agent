@@ -1,4 +1,4 @@
-// ctx_tool calculations: which models fit a Mac, memory by context length, and the num_ctx to set.
+// Local Model Config Helper calculations: which models fit a Mac, memory by context length, and the num_ctx to set.
 // Pure functions, no page code, so the same file runs in the browser and in Node (tools/check_calc.py
 // compares every result with the Python formulas in ctx_planner.py).
 //

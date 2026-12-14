@@ -12,7 +12,7 @@
   },
   "used_for": [
    "llmfit profiles: total_ram_gb = memory_gb x 0.74, so llmfit scores models against GPU-usable memory instead of all memory",
-   "the web version's own fit check (not built yet)"
+   "the website's own fit check (docs/calc.js): which models fit, longest context, memory table"
   ]
  },
  "chips": [

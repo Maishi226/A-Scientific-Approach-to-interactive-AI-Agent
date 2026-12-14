@@ -1,10 +1,10 @@
-# ctx_tool
+# Local Model Config Helper
 
 **Find a local model that fits your Mac, then set the right context length for it.**
 
 Local models are often run with a context length that is either too small (Ollama's default for
 llama.cpp models is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
-large (wasted memory, slow answers, and part of the model pushed onto the CPU). ctx_tool shows you
+large (wasted memory, slow answers, and part of the model pushed onto the CPU). Local Model Config Helper shows you
 which models fit your Mac and what each context length really costs, so you can pick one that is big
 enough for your task and no bigger.
 
@@ -40,7 +40,7 @@ enough for your task and no bigger.
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
    context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) for this Mac. Each row shows the
    exact download size, the longest context that fits and the `ollama pull` command. **You decide what
-   to download**; ctx_tool never downloads models itself.
+   to download**; Local Model Config Helper never downloads models itself.
 
 **Page 2 · Set the context length**
 

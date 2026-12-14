@@ -1,6 +1,6 @@
 # Third-party notices
 
-ctx_tool includes material from the projects below. Their licenses apply to that material.
+Local Model Config Helper includes material from the projects below. Their licenses apply to that material.
 
 ## llmfit
 
