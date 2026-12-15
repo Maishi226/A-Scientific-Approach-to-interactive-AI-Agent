@@ -169,7 +169,7 @@ function renderFitList() {
   let html = `<thead><tr><th>${L("Model", "模型")}</th><th class="num">${L("Download", "下载大小")}</th>` +
              `<th class="num">${L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
              (ranking ? `<th class="num">${L("llmfit score", "llmfit 评分")}</th>` : "") +
-             `<th>${L("Get it", "下载")}</th></tr></thead><tbody>`;
+             `<th>${L("Next", "下一步")}</th></tr></thead><tbody>`;
   for (const m of shown) {
     const mt = m.mlx_measured_top;
     const ctx = m.max_ctx == null
@@ -190,20 +190,15 @@ function renderFitList() {
       `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
       `<td class="num">${ctx}</td>` +
       (ranking ? `<td class="num">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
-      `<td><code>${esc(m.pull)}</code><button type="button" class="secondary copy" data-copy="${esc(m.pull)}">${L("Copy", "复制")}</button>` +
-      `<button type="button" class="secondary copy" data-use="${esc(m.name)}">${L("Set num_ctx &rarr;", "设置 num_ctx &rarr;")}</button></td></tr>`;
+      `<td><button type="button" class="secondary copy" data-use="${esc(m.name)}">${L("Set num_ctx &rarr;", "设置 num_ctx &rarr;")}</button></td></tr>`;
   }
   $("fl-table").innerHTML = html + "</tbody>";
 }
 
-$("fl-table").addEventListener("click", async (e) => {
+$("fl-table").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  if (btn.dataset.copy) {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = L("Copied", "已复制"); }
-    catch (err) { btn.textContent = L("Select and copy", "请手动复制"); }
-    setTimeout(() => { btn.textContent = L("Copy", "复制"); }, 1500);
-  } else if (btn.dataset.use) {
+  if (btn.dataset.use) {
     $("model").value = btn.dataset.use;
     state.need = null; $("need").value = "";
     renderPlan();
@@ -407,6 +402,53 @@ function renderPlan(need) {
   renderRecommendation(p.recommendation);
 }
 
+// One command to paste into Terminal: checks Ollama, downloads the model and (llama.cpp models)
+// makes a copy of it with num_ctx set. It never changes Ollama's own settings (KV cache type).
+function copyName(model, numCtx) {
+  const tag = kLabel(numCtx).toLowerCase();
+  return model.includes(":") ? `${model}-${tag}` : `${model}:${tag}`;
+}
+function setupCommand(model, numCtx) {
+  const say = (en, zh) => `echo "${L(en, zh)}"`;
+  const lines = [
+    "if ! command -v ollama >/dev/null 2>&1; then",
+    "  " + say("Ollama is not installed. Download it from https://ollama.com/download, then run this again.",
+               "没有安装 Ollama。请先从 https://ollama.com/download 下载安装，然后再运行一次。"),
+    "elif ! ollama list >/dev/null 2>&1; then",
+    "  " + say("Ollama is not running. Open the Ollama app, then run this again.",
+               "Ollama 没有在运行。请先打开 Ollama 应用，然后再运行一次。"),
+    "else",
+  ];
+  if (numCtx == null) {
+    lines.push(`  ollama pull ${model} &&`,
+               "  " + say(`Done. Start it with: ollama run ${model}`, `完成。用这条命令启动：ollama run ${model}`));
+  } else {
+    const name = copyName(model, numCtx);
+    const file = `/tmp/Modelfile-${name.replace(/[^A-Za-z0-9._-]/g, "-")}`;
+    lines.push(`  ollama pull ${model} &&`,
+               `  printf 'FROM ${model}\\nPARAMETER num_ctx ${numCtx}\\n' > ${file} &&`,
+               `  ollama create ${name} -f ${file} &&`,
+               "  " + say(`Done. Start it with: ollama run ${name}  (num_ctx ${numCtx})`,
+                          `完成。用这条命令启动：ollama run ${name}（num_ctx ${numCtx}）`));
+  }
+  lines.push("fi");
+  return lines.join("\n");
+}
+function commandBox(model, numCtx, kvType) {
+  const cmd = setupCommand(model, numCtx);
+  const what = numCtx == null
+    ? L("Paste it into Terminal and press Return. It checks that Ollama is installed and running, then downloads the model.",
+        "粘贴到“终端”里按回车。它会检查 Ollama 是否已安装并在运行，然后下载模型。")
+    : L(`Paste it into Terminal and press Return. It checks that Ollama is installed and running, downloads the model, and makes a copy named ${copyName(model, numCtx)} with num_ctx ${num(numCtx)}, so you do not have to set it again.`,
+        `粘贴到“终端”里按回车。它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${copyName(model, numCtx)}、num_ctx 为 ${num(numCtx)} 的副本，以后就不用再设置了。`);
+  const kvWarn = kvType && kvType !== "f16"
+    ? `<div class="kv-warn">${L(`This setting also needs a ${esc(kvType)} KV cache. The command does not change it, because it is a setting of the whole of Ollama (all models). Set it with the manual steps below.`,
+                                 `这个设置还需要 ${esc(kvType)} KV 缓存。命令不会改它，因为这是整个 Ollama 的设置（对所有模型都有效）。请按下面的手动步骤设置。`)}</div>` : "";
+  return `<h4 class="cmd-title">${L("Set it up with one command", "一条命令完成设置")}</h4>${kvWarn}
+      <p class="small" style="margin:2px 0 6px">${what}</p>
+      <div class="cmd"><pre>${esc(cmd)}</pre><button type="button" class="secondary" data-copy="${esc(cmd)}">${L("Copy", "复制")}</button></div>`;
+}
+
 function renderRecommendation(r) {
   if (!r) { $("rec").innerHTML = ""; return; }
   if (!r.fits) {
@@ -414,8 +456,9 @@ function renderRecommendation(r) {
     return;
   }
   if (r.mlx) {
+    const m = selectedModel();
     $("rec").innerHTML = `<div class="rec ok"><div class="big">${L("No num_ctx needed", "无需设置 num_ctx")}</div>
-      <p style="margin:4px 0 0">${esc(recText(r))}</p></div>`;
+      <p style="margin:4px 0 0">${esc(recText(r))}</p>${m ? commandBox(m.ollama_name, null, null) : ""}</div>`;
     return;
   }
   const steps = r.steps.map((s) => `<h4>${esc(stepTitle(s.title))}</h4><pre>${esc(s.code)}</pre>`).join("");
@@ -423,7 +466,8 @@ function renderRecommendation(r) {
       <div class="big">num_ctx = ${num(r.num_ctx)}</div>
       <p style="margin:4px 0 0">${esc(recText(r))} ${L(`Memory: about ${gb(r.total_gb)} in total (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).`,
                                                      `内存：总共约 ${gb(r.total_gb)}（KV 缓存 ${gb(r.kv_gb)}，${esc(r.kv_type)}）。`)}</p>
-      <details><summary>${L("How to set it", "怎么设置")}</summary><div class="steps">${steps}</div></details></div>`;
+      ${commandBox(selectedModel().ollama_name, r.num_ctx, r.kv_type)}
+      <details${r.kv_type !== "f16" ? " open" : ""}><summary>${L("Don't want to use the command? Set it by hand", "不想用命令？手动设置")}</summary><div class="steps">${steps}</div></details></div>`;
 }
 
 // ---------- wiring ----------
@@ -434,6 +478,13 @@ $("memory").addEventListener("change", () => chooseMac($("memory").value || null
 $("fl-filter").addEventListener("input", renderFitList);
 $("fl-more").addEventListener("click", () => { state.flAll = !state.flAll; renderFitList(); });
 $("model").addEventListener("change", () => renderPlan());
+$("rec").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-copy]");
+  if (!btn) return;
+  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = L("Copied", "已复制"); }
+  catch (err) { btn.textContent = L("Select and copy", "请手动复制"); }
+  setTimeout(() => { btn.textContent = L("Copy", "复制"); }, 1500);
+});
 $("recommend").addEventListener("click", () => {
   const need = parseInt($("need").value, 10);
   if (!need || need <= 0) {

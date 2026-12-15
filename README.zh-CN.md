@@ -20,12 +20,12 @@
 **第 1 页 · 找模型**
 
 1. **你的 Mac**：选择芯片和内存大小（屏幕左上角苹果菜单 › 关于本机 可以看到）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
-2. **这台 Mac 装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台 Mac 的 GPU 上、并至少放得下 4K token 的上下文，按 [llmfit](https://github.com/AlexsJones/llmfit)针对这台 Mac 的评分排序。每一行显示精确的下载大小、最长能放的上下文，以及 `ollama pull` 下载命令。**下载哪个由你决定**；本工具自己从不下载模型。
+2. **这台 Mac 装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台 Mac 的 GPU 上、并至少放得下 4K token 的上下文，按 [llmfit](https://github.com/AlexsJones/llmfit)针对这台 Mac 的评分排序。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。
 
 **第 2 页 · 设置上下文长度**
 
 3. **选择模型**：只列出第 1 页所选 Mac 装得下的模型。
-4. **各上下文长度需要的内存**：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及这台 Mac 放不放得下。然后填一次请求需要多少 token（输入 + 输出），或选一个任务类型，就会得到推荐的 `num_ctx` 和在 Ollama 里设置它的具体命令。MLX 模型什么都不用设：不需要操心 num_ctx（见 [METHODOLOGY.md](METHODOLOGY.md#limitations)，英文）。
+4. **各上下文长度需要的内存**：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及这台 Mac 放不放得下。然后填一次请求需要多少 token（输入 + 输出），或选一个任务类型，就会得到推荐的 `num_ctx`，以及**一条命令**：粘贴到“终端”里运行，它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个设好这个 num_ctx 的副本（例如 `qwen3:8b-16k`）。这条命令不会改 Ollama 本身的设置：如果推荐需要 q8_0 或 q4_0 KV 缓存，网页会提示，并给出手动步骤。MLX 模型什么都不用设：不需要操心 num_ctx，命令只下载模型（见 [METHODOLOGY.md](METHODOLOGY.md#limitations)，英文）。
 
 ## 主要局限
 
