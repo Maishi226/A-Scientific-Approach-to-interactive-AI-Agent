@@ -87,8 +87,9 @@ measurement: [`experiments/`](experiments/).
 | `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
 | `tools/build_site.py` | Copies `data/` into `docs/data/` |
 | `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |
-| `ctx_planner.py` | Memory and KV cache formulas (Python reference) |
-| `catalog.py`, `ollama_registry.py` | Read `data/models.json` / the Ollama registry (used to build the model list) |
+| `ctx_planner.py` | Memory and KV cache formulas, and the website's logic in Python (reference for `docs/calc.js`) |
+| `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
+| `.github/workflows/check.yml` | Runs on every push: checks the Mac profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |

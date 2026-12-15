@@ -50,8 +50,9 @@
 | `tools/rank_all_macs.py` | 为每种 Mac 配置运行一次 llmfit |
 | `tools/build_site.py` | 把 `data/` 复制到 `docs/data/` |
 | `tools/check_calc.py` | 检查 `docs/calc.js` 和 Python 公式的结果是否完全一致 |
-| `ctx_planner.py` | 内存和 KV 缓存公式（Python 参考实现） |
-| `catalog.py`、`ollama_registry.py` | 读取 `data/models.json` / Ollama 官方仓库（用于生成模型列表） |
+| `ctx_planner.py` | 内存和 KV 缓存公式，以及网页计算逻辑的 Python 版本（`docs/calc.js` 的参考实现） |
+| `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
+| `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | `experiments/` | 实验的原始数据和脚本 |
 | `METHODOLOGY.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设（英文） |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 相关内容的版权声明 |

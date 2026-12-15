@@ -1,0 +1,36 @@
+# Runs on every push and pull request. Fails if:
+#   - a Mac hardware profile does not match llmfit's schema, or the profiles are out of date with mac_chips.json
+#   - docs/data/ (the website's copy of data/) is out of date: run python3 tools/build_site.py and commit
+#   - the website's calculations (docs/calc.js) differ from the Python formulas (ctx_planner.py)
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install jsonschema
+        run: pip install jsonschema
+      - name: Mac hardware profiles are valid and up to date
+        run: |
+          python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json
+          git diff --exit-code -- data/mac_hardware
+      - name: docs/data is up to date
+        run: |
+          python3 tools/build_site.py
+          git diff --exit-code -- docs/data
+      - name: Website calculations match the Python formulas
+        run: python3 tools/check_calc.py

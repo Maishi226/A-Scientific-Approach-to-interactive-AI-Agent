@@ -1,7 +1,8 @@
 """Memory formulas of Local Model Config Helper (Python reference).
 
-The website computes the same things in docs/calc.js; tools/check_calc.py checks that both give exactly
-the same results. The layout readers (layout_from_gguf / layout_from_config) are used by the scripts in
+The website computes the same things in docs/calc.js; the Python version of the website's logic is
+fit_list (page 1) and plan (page 2) at the end of this file, and tools/check_calc.py checks that both
+give exactly the same results. The layout readers (layout_from_gguf / layout_from_config) are used by the scripts in
 experiments/models_json_build/ to fill the KV layouts in data/models.json.
 
 KV cache method (same as contextwindowvramcalculator.com): each kind of layer is counted separately.
@@ -164,3 +165,88 @@ def describe_layout(layout: KVLayout, bpe: float, kv_name: str = "f16") -> list:
 # KV cache formats and estimated bytes per element.
 # Lower precision allows a longer context within the same budget and may affect quality.
 KV_TYPES = [("f16", 2.0), ("q8_0", 1.0625), ("q4_0", 0.5625)]
+
+
+# ---------------- the website's logic (Python reference for docs/calc.js) ----------------
+# Fed from data/models.json and a Mac configuration's GPU-usable memory (GiB).
+# tools/check_calc.py checks that docs/calc.js gives exactly the same results.
+HEADROOM, OVERHEAD, MIN_USEFUL_CTX = 0.9, 0.5, 4096
+TABLE_LENGTHS = [4096, 8192, 16384, 32768, 65536, 131072]
+
+
+def fmt_k(tokens):
+    return f"{tokens / 1024:.1f}K".replace(".0K", "K")
+
+
+def layout_from_entry(m):
+    """The KV layout of one model entry of data/models.json, or None."""
+    c = m.get("ctx") or {}
+    kv = c.get("kv_layout")
+    if not kv:
+        return None
+    return KVLayout(full=kv["full"], swa=kv["swa"], window=kv["window"], n_full=kv["n_full"], n_swa=kv["n_swa"],
+                    n_fixed=kv["n_fixed"], native=c.get("native_context") or kv.get("native") or 0,
+                    note=kv.get("note") or "")
+
+
+def fit_list(models, usable, scores):
+    """Page 1: (name, longest context on the GPU) of the models that fit, in the website's order."""
+    bpe = dict(KV_TYPES)["f16"]
+    fits = []
+    for m in models:
+        c = m.get("ctx") or {}
+        layout = layout_from_entry(m)
+        if layout is None or c.get("weights_gib") is None:
+            continue
+        model_gb = c["weights_gib"] + (c.get("projector_gib") or 0.0)
+        native = c.get("native_context") or layout.native or None
+        if (c.get("runner") or "llamacpp") == "mlx":
+            if usable - model_gb - OVERHEAD <= 0:
+                continue
+            max_ctx = None
+        else:
+            budget = (usable - model_gb - OVERHEAD) * HEADROOM * GB
+            max_ctx = round_down(max_tokens(layout, budget, bpe, native)) if budget > 0 else 0
+            if max_ctx < MIN_USEFUL_CTX:
+                continue
+        score = (scores.get(m["name"]) or {}).get("score")
+        fits.append({"name": m["name"], "max_ctx": max_ctx, "score": score, "download_gb": m.get("download_gb")})
+    fits.sort(key=lambda x: (x["score"] is None, -(x["score"] or 0), -(x["download_gb"] or 0)))
+    return [(f["name"], f["max_ctx"]) for f in fits]
+
+
+def plan(m, usable, need):
+    """Page 2: capacity per KV cache type, the memory table and the num_ctx recommendation."""
+    c = m["ctx"]
+    layout = layout_from_entry(m)
+    if (c.get("runner") or "llamacpp") == "mlx":
+        if need is None:
+            return {"mlx": True}
+        num_ctx = round_up(need)
+        if layout.native and num_ctx > layout.native:
+            return {"mlx": True, "fits": False, "message": f"The task needs about {fmt_k(num_ctx)} tokens, but this "
+                    f"model supports at most {layout.native:,}. Shorten the input (split it, summarise it, or "
+                    "retrieve only the relevant parts)."}
+        return {"mlx": True, "fits": True,
+                "message": f"Ollama's MLX engine takes your whole {need:,}-token request (input + output). There is nothing to set."}
+    model_gb = c["weights_gib"] + (c.get("projector_gib") or 0.0)
+    kv_budget = (usable - model_gb - OVERHEAD) * HEADROOM * GB
+    bpe = dict(KV_TYPES)
+    names = [k for k, _ in KV_TYPES]
+    capacity = {k: round_down(max_tokens(layout, kv_budget, bpe[k])) if kv_budget > 0 else 0 for k in names}
+    table = []
+    for t in TABLE_LENGTHS:
+        for k in names:
+            kv_gb = kv_bytes(layout, t, bpe[k]) / GB
+            table.append((t, k, kv_gb, model_gb + OVERHEAD + kv_gb, kv_budget > 0 and t <= capacity[k],
+                          bool(layout.native and t > layout.native)))
+    out = {"capacity": capacity, "table": table, "lines": describe_layout(layout, bpe["f16"], "f16")}
+    if need is not None:
+        num_ctx = round_up(need)
+        if layout.native and num_ctx > layout.native:
+            out["rec"] = (False, None, None)
+        else:
+            kv = next((k for k in names if capacity[k] >= num_ctx), None)
+            out["rec"] = (False, None, None) if kv is None else \
+                (True, num_ctx, kv, model_gb + OVERHEAD + kv_bytes(layout, num_ctx, bpe[kv]) / GB)
+    return out
