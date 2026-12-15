@@ -35,27 +35,29 @@ enough for your task and no bigger.
 
 **Page 1 · Find a model**
 
-1. **Your Mac**: choose the chip and the memory size (Apple menu › About This Mac shows both). The page
+1. **Your Mac**: choose the chip and the memory size (not sure? a pop-up shows step by step how to find
+   them in About This Mac). The page
    shows the memory, how much of it the GPU can use (about 74%, see "Main limitations") and the memory bandwidth,
    each with its source.
 2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
    context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) for this Mac. Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
-   website never downloads models itself.
+   website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
 
-**Page 2 · Set the context length**
+**Page 2 · Set the context length** (the chosen model is shown at the top)
 
-3. **Choose a model**: only the models that fit the Mac chosen on page 1.
-4. **Memory by context length**: for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total memory
-   (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache, and whether it fits on this Mac.
-   Then enter how many tokens one request needs (or pick a task preset) and get a recommended
-   `num_ctx`, plus **one command** to paste into Terminal: it checks that Ollama is installed and
+3. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
+   request needs (input + output) and get a recommended context length (`num_ctx` in Ollama), plus
+   **one command** to paste into Terminal: it checks that Ollama is installed and
    running, downloads the model, and makes a copy of it with this num_ctx (e.g. `qwen3:8b-16k`).
    The command never changes Ollama's own settings: when the recommendation needs a q8_0 or q4_0
    KV cache, the page says so and gives the manual steps. For MLX models there is nothing to set:
-   you don't need to worry about num_ctx, and the command only downloads the model (see
-   [METHODOLOGY.md](METHODOLOGY.md#limitations)).
+   you don't need to worry about the context length, and the page gives the command (download only)
+   straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
+4. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
+   memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on this
+   Mac; for MLX models, our measurements. Technical explanations are folded and open on click.
 
 ## Main limitations
 

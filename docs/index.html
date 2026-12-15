@@ -183,7 +183,10 @@
   button.secondary, a.btn.secondary { background: rgba(255,255,255,.7); color: var(--accent);
                                       border: 1px solid rgba(0,113,227,.25); box-shadow: none; }
   button.secondary:hover, a.btn.secondary:hover { background: #fff; }
-  .fl .copy { padding: 5px 12px; }
+  .fl .copy { padding: 5px 12px; white-space: nowrap; }
+  .fl th.score, .fl td.score { text-align: center; }
+  .fl td.score { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .model-head a.btn { text-decoration: none; white-space: nowrap; }
   /* inputs */
   select, input[type=number], input[type=search] { border-radius: 12px; border: 1px solid rgba(0,0,0,.1);
     background: rgba(255,255,255,.75); padding: 9px 12px; transition: box-shadow .2s, border-color .2s; }
@@ -193,8 +196,6 @@
   th { color: var(--muted); font-weight: 600; letter-spacing: .02em; border-bottom: 1px solid var(--line); }
   td { border-bottom: 1px solid var(--line); }
   tbody tr:last-child td { border-bottom: none; }
-  .fl tbody tr { transition: background .15s; }
-  .fl tbody tr:hover { background: rgba(255,255,255,.55); }
   .cell { border-radius: 10px; }
   code { background: rgba(120,120,128,.12); border-radius: 6px; }
   pre { border-radius: 12px; background: rgba(29,29,31,.92); }
@@ -263,6 +264,24 @@
   .cmd pre { margin: 0; padding-right: 80px; white-space: pre; }
   .cmd button { position: absolute; top: 8px; right: 8px; padding: 4px 12px; font-size: 13px; }
   .kv-warn { margin: 4px 0 6px; padding: 8px 12px; border-radius: 10px; background: var(--warn-soft); border: 1px solid #ecd9a8; font-size: 14px; font-weight: 600; }
+  .model-head .label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  .model-head .name { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0; word-break: break-word; }
+  .model-head .row2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .model-head .tags { margin-top: 4px; }
+  .tech { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .tech summary { margin-top: 0; }
+  .tech p { margin: 6px 0 0; }
+  a.help { font-size: 14px; }
+  dialog.help { border: none; border-radius: 18px; padding: 0; max-width: 640px; width: calc(100% - 32px);
+                box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog.help::backdrop { background: rgba(0,0,0,.35); }
+  dialog.help .head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;
+                      border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; }
+  dialog.help .head h3 { margin: 0; font-size: 18px; }
+  dialog.help .body { padding: 8px 20px 20px; max-height: 75vh; overflow-y: auto; }
+  dialog.help ol { padding-left: 20px; }
+  dialog.help li { margin: 14px 0; }
+  dialog.help img { display: block; max-width: 100%; max-height: 420px; width: auto; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); }
   @media (max-width: 640px) { .langs { position: static; display: flex; width: max-content; margin: 0 0 8px auto; } }
 </style>
 </head>
@@ -287,32 +306,26 @@
   <div class="callout">
     <strong class="en">How it works</strong><strong class="zh">怎么用</strong>
     <ol class="en">
-      <li><strong>This page:</strong> choose your Mac and see the models that fit it, ranked by
-          <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>.
-          You decide which one to download with Ollama.</li>
-      <li><strong>Page 2:</strong> choose a model and see how much memory each context length needs, and the
-          num_ctx to set for your task.</li>
+      <li><strong>Page 1:</strong> choose your Mac, then select a model that fits.</li>
+      <li><strong>Page 2:</strong> pick your task and copy one command to set it up.</li>
     </ol>
     <ol class="zh">
-      <li><strong>本页：</strong>选择你的 Mac，查看装得下的模型，按 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> 的评分排序。用 Ollama 下载哪个，由你决定。</li>
-      <li><strong>第 2 页：</strong>选择一个模型，查看每种上下文长度需要多少内存，以及你的任务应该把 num_ctx 设成多少。</li>
+      <li><strong>第 1 页：</strong>选择你的 Mac，再选一个装得下的模型。</li>
+      <li><strong>第 2 页：</strong>选择你的任务，复制一条命令完成设置。</li>
     </ol>
-    <p class="small muted en" style="margin:6px 0 0">Nothing to install, and nothing is read from your computer:
-       everything comes from the Mac you choose and from our model list.</p>
-    <p class="small muted zh" style="margin:6px 0 0">无需安装，也不会读取你电脑上的任何信息：所有结果都来自你选择的 Mac 型号和我们的模型列表。</p>
   </div>
 
   <!-- 1. Your Mac -->
   <section class="card" id="mac-card">
     <h2><span class="step">1</span><span class="en">Your Mac</span><span class="zh">你的 Mac</span></h2>
-    <p class="sub en">Not sure? Apple menu &rsaquo; About This Mac shows the chip and the memory.</p>
-    <p class="sub zh">不确定？点屏幕左上角苹果菜单 &rsaquo; 关于本机，就能看到芯片和内存。</p>
+    <p class="sub"><span class="en">Not sure which chip and memory your Mac has?</span><span class="zh">不确定你的 Mac 是什么芯片、多少内存？</span>
+       <a href="#" class="help" id="mac-help-open"><span class="en">See how to check</span><span class="zh">看看怎么查</span></a></p>
     <div class="picker">
       <div><label for="chip"><span class="en">Chip</span><span class="zh">芯片</span></label><select id="chip"><option value="">Loading...</option></select></div>
       <div><label for="memory"><span class="en">Memory</span><span class="zh">内存</span></label><select id="memory" disabled><option value=""></option></select></div>
     </div>
     <div class="facts hidden" id="mac-facts"></div>
-    <div class="notice hidden" id="usable-note" style="margin-top:12px"></div>
+    <div class="tech hidden" id="usable-note"></div>
   </section>
 
   <!-- 2. Models that fit -->
@@ -320,8 +333,8 @@
     <h2><span class="step">2</span><span class="en">Models that fit this Mac</span><span class="zh">这台 Mac 装得下的模型</span></h2>
     <p class="sub en">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
        that Ollama can download. Whether a model fits is checked with this tool's own memory formula; the order
-       comes from llmfit. You choose what to download.</p>
-    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断；排序来自 llmfit。下载哪个由你决定。</p>
+       comes from <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>. You choose what to download.</p>
+    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断；排序来自 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>。下载哪个由你决定。</p>
     <p class="muted" id="fl-choose"><span class="en">Choose your Mac above first.</span><span class="zh">请先在上面选择你的 Mac。</span></p>
     <div class="hidden" id="fl-body">
       <div id="fl-status" class="small muted"></div>
@@ -330,6 +343,7 @@
       </div>
       <div style="overflow-x:auto"><table class="fl" id="fl-table" aria-label="Models that fit this Mac"></table></div>
       <div class="row" style="margin-top:8px"><button class="secondary hidden" id="fl-more" type="button"></button></div>
+      <details class="tech"><summary><span class="en">About these numbers and the ranking</span><span class="zh">关于这些数字和排序</span></summary>
       <p class="small muted en">Download sizes are exact, read from the Ollama registry, in GB as <code>ollama list</code>
         shows them; all other memory figures are in GiB (1 GiB = 1.074 GB). "Longest context on GPU" uses the default
         f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory followed
@@ -341,115 +355,30 @@
         optimistic. So we ran it with only the GPU-usable memory of each Mac, and we use only its order: whether a model
         fits is always decided by this tool's own formula.</p>
       <p class="small muted zh">关于排序：llmfit 把 Mac 的全部内存都当成 GPU 能用的，这太乐观了。所以我们只给它每台 Mac 的 GPU 可用内存，并且只用它的排序；模型装不装得下，始终由本工具自己的公式判断。</p>
+      </details>
     </div>
   </section>
 
-  <div class="pager">
-    <span></span>
-    <a class="btn" href="#tune"><span class="en">Next: set the context length &rarr;</span><span class="zh">下一步：设置上下文长度 &rarr;</span></a>
-  </div>
   </div>
 
   <div id="page-tune" class="hidden">
-  <div class="pager" style="margin-top:6px">
-    <a class="btn secondary" href="#find"><span class="en">&larr; Back to models</span><span class="zh">&larr; 返回模型列表</span></a>
-    <span></span>
-  </div>
-
-  <!-- 3. Model -->
-  <section class="card" id="model-card">
-    <h2><span class="step">3</span><span class="en">Choose a model</span><span class="zh">选择模型</span></h2>
-    <p class="sub"><span class="en">Only the models that fit the Mac you chose on page 1.</span><span class="zh">只列出第 1 页所选 Mac 装得下的模型。</span></p>
-    <p class="muted hidden" id="model-nomac"><span class="en">Choose your Mac on <a href="#find">page 1</a> first.</span><span class="zh">请先在<a href="#find">第 1 页</a>选择你的 Mac。</span></p>
-    <select id="model" aria-label="Model" disabled><option value=""></option></select>
+  <!-- The model chosen on page 1 -->
+  <section class="card model-head" id="model-card">
+    <div class="hidden" id="model-head"></div>
+    <p class="muted hidden" id="model-none"><span class="en">Choose your Mac and a model on <a href="#find">page 1</a> first.</span><span class="zh">请先在<a href="#find">第 1 页</a>选择你的 Mac 和一个模型。</span></p>
+    <select id="model" aria-label="Model" hidden><option value=""></option></select>
   </section>
 
-  <!-- 4. Memory -->
-  <section class="card hidden" id="plan-card">
-    <h2><span class="step">4</span><span class="en">Memory by context length</span><span class="zh">各上下文长度需要的内存</span></h2>
+  <!-- 3. Set it up (command first) -->
+  <section class="card hidden" id="setup-card">
+    <h2><span class="step">3</span><span id="setup-title"></span></h2>
     <div class="engine" id="plan-engine"></div>
-    <div class="facts plan-facts" id="plan-sub"></div>
-    <div class="notice hidden" id="plan-nomem"></div>
-    <div class="hidden" id="plan-measured"></div>
-    <div id="plan-mem">
-    <div class="capacity" id="plan-capacity"></div>
-    <div style="overflow-x:auto">
-      <table class="plan" id="plan-table" aria-label="Memory needed by context length"></table>
-    </div>
-    <div class="legend">
-      <span class="l-fit"><span class="en">Fits in GPU memory</span><span class="zh">GPU 内存放得下</span></span>
-      <span class="l-no"><span class="en">Does not fit on this Mac</span><span class="zh">这台 Mac 放不下</span></span>
-      <span class="l-be"><span class="en">Longer than the model supports (memory shown for reference)</span><span class="zh">超过模型支持的长度（内存仅供参考）</span></span>
-    </div>
-    <div class="offload hidden" id="offload-warning">
-    <div class="en"><strong>Red means part of the model is moved to the CPU, and it can get dozens of times slower.</strong>
-    It still runs, so this is easy to miss. Stay in the green cells.
-    <details class="more"><summary>Measured example</summary>
-    Measured once (one run per row) on an M4 Mac with 16 GB, deepseek-r1:14b, the
-    <em>same</em> 3,000-token input, changing only num_ctx. "Reading the input" is Ollama's own timing of
-    the input step (prompt_eval_duration), not the full wait before the first word:
-    <table aria-label="deepseek-r1:14b slowdown as num_ctx grows">
-      <thead><tr><th>num_ctx</th><th>Where it runs</th><th>Reading the input</th><th>Writing speed</th></tr></thead>
-      <tbody>
-        <tr><td>4K</td><td>100% GPU</td><td>44 s</td><td>7.9 tok/s</td></tr>
-        <tr><td>8K</td><td>100% GPU</td><td>67 s</td><td>5.1 tok/s</td></tr>
-        <tr><td>16K</td><td class="bad">9% CPU</td><td>84 s</td><td>4.8 tok/s</td></tr>
-        <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 s</td><td class="bad">0.3 tok/s</td></tr>
-      </tbody>
-    </table>
-    Only num_ctx was changed. Already at 8K, still fully on the GPU, it was slower (5.1 instead of 7.9
-    tokens per second), so a larger num_ctx costs speed even before anything moves to the CPU. The big drop
-    came at 32K, with 27% on the CPU: 0.3 tokens per second, about 25 times slower than at 4K. At 32K the
-    Mac may also have been short of memory and swapping, which this single run cannot separate.</details></div>
-    <div class="zh"><strong>红色表示模型有一部分被挪到 CPU 上运行，速度可能慢几十倍。</strong>它仍然能跑，所以很容易被忽略。请停留在绿色格子里。<details class="more"><summary>实测例子</summary>在一台 16 GB 的 M4 Mac 上测了一次（每行跑一次），模型 deepseek-r1:14b，输入<em>同样</em>是 3,000 个 token，只改 num_ctx。“读取输入”是 Ollama 自己记录的读输入时间（prompt_eval_duration），不是等到第一个字出现的全部时间：<table aria-label="deepseek-r1:14b 随 num_ctx 变慢">
-      <thead><tr><th>num_ctx</th><th>在哪运行</th><th>读取输入</th><th>生成速度</th></tr></thead>
-      <tbody>
-        <tr><td>4K</td><td>100% GPU</td><td>44 秒</td><td>7.9 tok/s</td></tr>
-        <tr><td>8K</td><td>100% GPU</td><td>67 秒</td><td>5.1 tok/s</td></tr>
-        <tr><td>16K</td><td class="bad">9% CPU</td><td>84 秒</td><td>4.8 tok/s</td></tr>
-        <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 秒</td><td class="bad">0.3 tok/s</td></tr>
-      </tbody>
-    </table>只改了 num_ctx。到 8K 时模型还完全在 GPU 上，却已经变慢了（每秒 5.1 个 token，原来是 7.9），所以 num_ctx 设大了，即使没有挪到 CPU 也会变慢。大幅下降出现在 32K：27% 在 CPU 上，每秒 0.3 个 token，比 4K 时慢约 25 倍。32K 时 Mac 也可能内存不足、在用硬盘交换，这一次测试无法把两者分开。</details></div>
-    </div>
-    <div class="reminder"><span class="en"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
-      means the memory is there; most models answer worse long before their advertised length
-      (see the warning below).</span><span class="zh"><strong>放得下不等于用得好。</strong>128K 的格子是绿色，只说明内存够；大多数模型远没到宣传的长度，回答就已经变差了（见下面的提醒）。</span></div>
-    </div>
-    <ul class="notes" id="plan-notes"></ul>
-
-    <div class="warning" aria-labelledby="warn-title">
-      <h3 id="warn-title"><span class="en">&#9888; Don't just set num_ctx to 128K</span><span class="zh">&#9888; 不要直接把 num_ctx 设成 128K</span></h3>
-      <p><strong class="en">A model's advertised context length is not what it can really use.</strong><strong class="zh">模型宣传的上下文长度，并不是它真正用得好的长度。</strong></p>
-      <details class="more"><summary><span class="en">RULER benchmark results</span><span class="zh">RULER 测试结果</span></summary>
-      <p class="en">NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
-         tests models with synthetic tasks (such as finding facts in long text) as the input gets longer. Its
-         <em>effective length</em> is the longest length where a model still scores above 85.6% (Llama-2-7B's
-         score at 4K). In its results table (tested up to 128K), 6 of the 44 models reach their advertised
-         length, 5 cannot be judged, and 33 fall short, for example:</p>
-      <p class="zh">NVIDIA 的 <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER 测试</a>用合成任务（比如在长文本里找某个事实）测试模型，输入越来越长。它把模型得分仍高于 85.6%（Llama-2-7B 在 4K 时的得分）的最长长度叫作<em>有效长度</em>。在它的结果表里（最长测到 128K），44 个模型中 6 个达到了宣传的长度，5 个无法判断，33 个没达到，例如：</p>
-      <table aria-label="Advertised versus effective context length (RULER)">
-        <thead><tr><th><span class="en">Model</span><span class="zh">模型</span></th><th><span class="en">Advertised</span><span class="zh">宣传长度</span></th><th><span class="en">Effective length (RULER)</span><span class="zh">有效长度（RULER）</span></th></tr></thead>
-        <tbody>
-          <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
-          <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
-        </tbody>
-      </table>
-      </details>
-      <p class="small en">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
-         Set num_ctx just big enough for your task (below), and keep the real input as short as you can.
-         Source: the <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER results table on
-         GitHub</a> (checked 2026-12-10; these two models were added after the
-         <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a>).</p>
-      <p class="small zh">设成 128K 还会多占好几 GB 内存，让每次回答都变慢。把 num_ctx 设得刚好够你的任务用（见下方），实际输入也尽量短。来源：GitHub 上的 <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER 结果表</a>（2026-12-10 查看；这两个模型是在 <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER 论文</a>发表后加入的）。</p>
-    </div>
-
-    <div class="task">
-    <h3><span class="en">Your task: get a num_ctx</span><span class="zh">你的任务：算出 num_ctx</span></h3>
-    <p class="sub small en"><strong>num_ctx = input + output.</strong> It must hold everything in one request: what the
+    <div class="task" id="task-box">
+    <h3><span class="en">Your task</span><span class="zh">你的任务</span></h3>
+    <p class="sub small en"><strong>Context length = input + output.</strong> It must hold everything in one request: what the
        model reads (your message, earlier messages, documents or code you paste in) plus what it writes (the longest
-       answer you expect). The best setting is just big enough for that, and no bigger. Our suggestions are based on
-       the kind of task: pick the task closest to yours.</p>
-    <p class="sub small zh"><strong>num_ctx = 输入 + 输出。</strong>它要装下一次请求的全部内容：模型读的（你的消息、之前的对话、粘贴进去的文档或代码），加上模型写的（你预计最长的回答）。最好的设置是刚好够用，不要更大。我们的建议是按任务类型给的：选一个最接近你的任务。</p>
+       answer you expect). The best setting is just big enough for that, and no bigger. Pick the task closest to yours.</p>
+    <p class="sub small zh"><strong>上下文长度 = 输入 + 输出。</strong>它要装下一次请求的全部内容：模型读的（你的消息、之前的对话、粘贴进去的文档或代码），加上模型写的（你预计最长的回答）。最好的设置是刚好够用，不要更大。选一个最接近你的任务。</p>
     <div class="presets" id="presets">
       <button type="button" class="preset" data-need="4096">
         <div class="range">2K – 4K tokens</div>
@@ -476,7 +405,7 @@
         <div class="range"><span class="en">128K tokens and up</span><span class="zh">128K tokens 及以上</span></div>
         <div class="name"><span class="en">Large codebases / long-form fiction</span><span class="zh">大型代码库 / 长篇小说</span></div>
         <div class="desc"><span class="en">Only for understanding code across many files or keeping a very long text coherent.
-          Read the warning above first: most models answer worse long before 128K.</span><span class="zh">只在需要理解跨很多文件的代码、或让超长文本前后连贯时才用。请先看上面的提醒：大多数模型远没到 128K 就已经答得变差了。</span></div>
+          Read the warning in "More details" below first: most models answer worse long before 128K.</span><span class="zh">只在需要理解跨很多文件的代码、或让超长文本前后连贯时才用。请先看下面“更多信息”里的提醒：大多数模型远没到 128K 就已经答得变差了。</span></div>
         <span class="use"><span class="en">Use 131,072 &rarr;</span><span class="zh">用 131,072 &rarr;</span></span>
       </button>
     </div>
@@ -485,13 +414,101 @@
     <p class="small muted zh" style="margin:0 0 8px">或者自己填一个数：输入和输出的 token 加在一起。粗略参考：1,000 个 token 大约是 750 个英文单词；中文、代码等通常每个字或词要占更多 token。</p>
     <div class="row">
       <input type="number" id="need" min="1" step="1" aria-label="Tokens needed (input + output)">
-      <button id="recommend" type="button"><span class="en">Recommend num_ctx</span><span class="zh">推荐 num_ctx</span></button>
+      <button id="recommend" type="button"><span class="en">Recommend a context length</span><span class="zh">推荐上下文长度</span></button>
+    </div>
     </div>
     <div id="rec"></div>
-    </div>
     <div class="error hidden" id="plan-error"></div>
   </section>
+
+  <!-- 4. Details -->
+  <section class="card hidden" id="plan-card">
+    <h2><span class="step">4</span><span class="en">More details: memory by context length</span><span class="zh">更多信息：各上下文长度需要的内存</span></h2>
+    <p class="sub"><span class="en">For those who want to know more. You do not need this to set up the model.</span><span class="zh">想了解更多的话可以看这里；设置模型不需要看这些。</span></p>
+    <div class="facts plan-facts" id="plan-sub"></div>
+    <div id="plan-layout"></div>
+    <div class="notice hidden" id="plan-nomem"></div>
+    <div class="hidden" id="plan-measured"></div>
+    <div id="plan-mem">
+    <div class="capacity" id="plan-capacity"></div>
+    <div style="overflow-x:auto">
+      <table class="plan" id="plan-table" aria-label="Memory needed by context length"></table>
+    </div>
+    <div class="legend">
+      <span class="l-fit"><span class="en">Fits in GPU memory</span><span class="zh">GPU 内存放得下</span></span>
+      <span class="l-no"><span class="en">Does not fit on this Mac</span><span class="zh">这台 Mac 放不下</span></span>
+      <span class="l-be"><span class="en">Longer than the model supports (memory shown for reference)</span><span class="zh">超过模型支持的长度（内存仅供参考）</span></span>
+    </div>
+    <div class="offload hidden" id="offload-warning">
+    <div class="en"><strong>Red means part of the model is moved to the CPU, and it can get dozens of times slower.</strong>
+    It still runs, so this is easy to miss. Stay in the green cells.
+    <details class="more"><summary>Measured example</summary>
+    Measured once (one run per row) on an M4 Mac with 16 GB, deepseek-r1:14b, the
+    <em>same</em> 3,000-token input, changing only the context length (num_ctx). "Reading the input" is Ollama's own timing of
+    the input step (prompt_eval_duration), not the full wait before the first word:
+    <table aria-label="deepseek-r1:14b slowdown as the context length grows">
+      <thead><tr><th>Context length</th><th>Where it runs</th><th>Reading the input</th><th>Writing speed</th></tr></thead>
+      <tbody>
+        <tr><td>4K</td><td>100% GPU</td><td>44 s</td><td>7.9 tok/s</td></tr>
+        <tr><td>8K</td><td>100% GPU</td><td>67 s</td><td>5.1 tok/s</td></tr>
+        <tr><td>16K</td><td class="bad">9% CPU</td><td>84 s</td><td>4.8 tok/s</td></tr>
+        <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 s</td><td class="bad">0.3 tok/s</td></tr>
+      </tbody>
+    </table>
+    Only the context length was changed. Already at 8K, still fully on the GPU, it was slower (5.1 instead of 7.9
+    tokens per second), so a larger context length costs speed even before anything moves to the CPU. The big drop
+    came at 32K, with 27% on the CPU: 0.3 tokens per second, about 25 times slower than at 4K. At 32K the
+    Mac may also have been short of memory and swapping, which this single run cannot separate.</details></div>
+    <div class="zh"><strong>红色表示模型有一部分被挪到 CPU 上运行，速度可能慢几十倍。</strong>它仍然能跑，所以很容易被忽略。请停留在绿色格子里。<details class="more"><summary>实测例子</summary>在一台 16 GB 的 M4 Mac 上测了一次（每行跑一次），模型 deepseek-r1:14b，输入<em>同样</em>是 3,000 个 token，只改上下文长度（num_ctx）。“读取输入”是 Ollama 自己记录的读输入时间（prompt_eval_duration），不是等到第一个字出现的全部时间：<table aria-label="deepseek-r1:14b 随上下文长度变慢">
+      <thead><tr><th>上下文长度</th><th>在哪运行</th><th>读取输入</th><th>生成速度</th></tr></thead>
+      <tbody>
+        <tr><td>4K</td><td>100% GPU</td><td>44 秒</td><td>7.9 tok/s</td></tr>
+        <tr><td>8K</td><td>100% GPU</td><td>67 秒</td><td>5.1 tok/s</td></tr>
+        <tr><td>16K</td><td class="bad">9% CPU</td><td>84 秒</td><td>4.8 tok/s</td></tr>
+        <tr><td>32K</td><td class="bad">27% CPU</td><td class="bad">164 秒</td><td class="bad">0.3 tok/s</td></tr>
+      </tbody>
+    </table>只改了上下文长度。到 8K 时模型还完全在 GPU 上，却已经变慢了（每秒 5.1 个 token，原来是 7.9），所以上下文长度设大了，即使没有挪到 CPU 也会变慢。大幅下降出现在 32K：27% 在 CPU 上，每秒 0.3 个 token，比 4K 时慢约 25 倍。32K 时 Mac 也可能内存不足、在用硬盘交换，这一次测试无法把两者分开。</details></div>
+    </div>
+    <div class="reminder"><span class="en"><strong>Fits in memory does not mean works well.</strong> A green 128K cell only
+      means the memory is there; most models answer worse long before their advertised length
+      (see the warning below).</span><span class="zh"><strong>放得下不等于用得好。</strong>128K 的格子是绿色，只说明内存够；大多数模型远没到宣传的长度，回答就已经变差了（见下面的提醒）。</span></div>
+    </div>
+    <ul class="notes" id="plan-notes"></ul>
+
+    <div class="warning" aria-labelledby="warn-title">
+      <h3 id="warn-title"><span class="en">&#9888; Don't just set the context length to 128K</span><span class="zh">&#9888; 不要直接把上下文长度设成 128K</span></h3>
+      <p><strong class="en">A model's advertised context length is not what it can really use.</strong><strong class="zh">模型宣传的上下文长度，并不是它真正用得好的长度。</strong></p>
+      <details class="more"><summary><span class="en">RULER benchmark results</span><span class="zh">RULER 测试结果</span></summary>
+      <p class="en">NVIDIA's <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER benchmark</a>
+         tests models with synthetic tasks (such as finding facts in long text) as the input gets longer. Its
+         <em>effective length</em> is the longest length where a model still scores above 85.6% (Llama-2-7B's
+         score at 4K). In its results table (tested up to 128K), 6 of the 44 models reach their advertised
+         length, 5 cannot be judged, and 33 fall short, for example:</p>
+      <p class="zh">NVIDIA 的 <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER 测试</a>用合成任务（比如在长文本里找某个事实）测试模型，输入越来越长。它把模型得分仍高于 85.6%（Llama-2-7B 在 4K 时的得分）的最长长度叫作<em>有效长度</em>。在它的结果表里（最长测到 128K），44 个模型中 6 个达到了宣传的长度，5 个无法判断，33 个没达到，例如：</p>
+      <table aria-label="Advertised versus effective context length (RULER)">
+        <thead><tr><th><span class="en">Model</span><span class="zh">模型</span></th><th><span class="en">Advertised</span><span class="zh">宣传长度</span></th><th><span class="en">Effective length (RULER)</span><span class="zh">有效长度（RULER）</span></th></tr></thead>
+        <tbody>
+          <tr><td>InternLM2.5 7B</td><td class="claim">1M tokens</td><td class="real">4K tokens</td></tr>
+          <tr><td>Llama 3.1 8B</td><td class="claim">128K tokens</td><td class="real">32K tokens</td></tr>
+        </tbody>
+      </table>
+      </details>
+      <p class="small en">A 128K setting can also cost gigabytes of extra memory and make every answer slower.
+         Set the context length just big enough for your task (above), and keep the real input as short as you can.
+         Source: the <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER results table on
+         GitHub</a> (checked 2026-12-10; these two models were added after the
+         <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER paper</a>).</p>
+      <p class="small zh">设成 128K 还会多占好几 GB 内存，让每次回答都变慢。把上下文长度设得刚好够你的任务用（见上方），实际输入也尽量短。来源：GitHub 上的 <a href="https://github.com/NVIDIA/RULER" target="_blank" rel="noopener">RULER 结果表</a>（2026-12-10 查看；这两个模型是在 <a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER 论文</a>发表后加入的）。</p>
+    </div>
+
+  </section>
   </div>
+
+  <dialog class="help" id="mac-help" aria-labelledby="mac-help-title">
+    <div class="head"><h3 id="mac-help-title"><span class="en">How to find your Mac's chip and memory</span><span class="zh">怎么查你的 Mac 的芯片和内存</span></h3>
+      <button type="button" class="secondary" id="mac-help-close"><span class="en">Close</span><span class="zh">关闭</span></button></div>
+    <div class="body"><ol id="mac-help-steps"></ol></div>
+  </dialog>
 
   <footer>
     <span class="en">Runs entirely in your browser. Memory figures are estimates for llama.cpp (GGUF) models (model + KV cache +
@@ -501,7 +518,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存的约 74% 计算（只在一台 16 GB 的 M4 上实测过）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="calc.js?v=2026-12-15"></script>
+<script src="app.js?v=2026-12-15"></script>
 </body>
 </html>
