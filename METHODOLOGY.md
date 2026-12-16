@@ -173,7 +173,8 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   set, the Ollama llama.cpp build used num_ctx 4,096 and refused ~6,900- and ~20,700-token inputs with
   an error; with num_ctx 32,768 it answered all questions correctly; the MLX build answered all of them
   with nothing set. The default may differ with other Ollama versions or Macs: Ollama's documentation now
-  chooses it from the GPU memory (under 24 GiB 4K, 24 to 48 GiB 32K, 48 GiB or more 256K), while its FAQ
+  chooses it from the GPU memory (under 24 GiB 4K, 24 to 48 GiB 32K, 48 GiB or more 256K;
+  [Context length](https://docs.ollama.com/context-length)), while its [FAQ](https://docs.ollama.com/faq)
   still says 4,096. On a Mac with 36 GB or more a default that is too big, not too small, may be the risk;
   page 2 says so for the chosen Mac. Not measured. Data:
   `experiments/week4_runner_defaults_gemma4-12b/`.
