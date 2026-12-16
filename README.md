@@ -41,7 +41,9 @@ enough for your task and no bigger.
    each with its source.
 2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
-   context, ranked by [llmfit](https://github.com/AlexsJones/llmfit) for this Mac. Each row shows the
+   context, with two rankings side by side for this Mac: **our score** (benchmark quality first, speed
+   only counts when a model is too slow; see [`model_rank/`](model_rank/)) and the score of
+   [llmfit](https://github.com/AlexsJones/llmfit). Click a score column to order by it. Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
 
@@ -68,9 +70,10 @@ enough for your task and no bigger.
   formula.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
   each.
-- **The ranking comes from llmfit** (1.1.22, computed in advance for every Mac). It decides only the
-  order, never whether a model fits; llmfit ranks small models high and sizes models at a higher
-  quantization than Ollama downloads.
+- **Two rankings, neither decides fit.** llmfit (1.1.22, computed in advance for every Mac) ranks small
+  models high and sizes models at a higher quantization than Ollama downloads. Our score
+  ([`model_rank/`](model_rank/)) uses public benchmark results merged by whichllm; models without a
+  benchmark result are not scored, and it is not yet checked against our own tests.
 - **Memory, not answer quality**: a model can fit 128K tokens and still answer poorly at that length.
 
 Details, sources and all assumptions: [METHODOLOGY.md](METHODOLOGY.md). Raw data and scripts of every
@@ -93,22 +96,26 @@ measurement: [`experiments/`](experiments/).
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
 | `.github/workflows/check.yml` | Runs on every push: checks the Mac profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
-| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; work in progress, not used by the website yet |
+| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 1 |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |
-| `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notice for material from llmfit |
+| `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notices for material from llmfit and whichllm |
 
 The earlier local version (a Python server that read the Mac's hardware and downloaded models, and a
 command-line tool) was removed on 2026-12-14; it is in the git history up to commit 504e172.
 
 ## Credits
 
-- [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for the model ranking and the model names.
+- [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for one of the two rankings and the model names.
+- [whichllm](https://github.com/Andyyyy64/whichllm) (MIT) for the benchmark data and quality formula behind
+  our own ranking; the benchmark results themselves come from
+  [Artificial Analysis](https://artificialanalysis.ai/), [LiveBench](https://livebench.ai/), the Open LLM
+  Leaderboard and Chatbot Arena.
 - [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology) for the
   per-layer KV cache method.
 - [RULER](https://github.com/NVIDIA/RULER) for the effective context length results.
 
 ## License
 
-[MIT](LICENSE), © 2026 James M Huang. Material from llmfit (MIT): see
+[MIT](LICENSE), © 2026 James M Huang. Material from llmfit and whichllm (both MIT): see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

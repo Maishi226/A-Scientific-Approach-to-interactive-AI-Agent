@@ -13,7 +13,17 @@ the model ran 100% on the GPU. **Other Macs are untested**: for them the website
 and says so. The real value may be a little higher or lower, especially for 8 GB Macs and very large
 ones.
 
-## Ranking: llmfit
+## Ranking: ours and llmfit's
+
+The website shows two rankings side by side. **Our score** is made by [`model_rank/`](model_rank/)
+(its README has the full method and known limitations): quality from public benchmark results merged
+by [whichllm](https://github.com/Andyyyy64/whichllm) (Artificial Analysis and LiveBench; the frozen Open
+LLM Leaderboard and Chatbot Arena for older models), with whichllm's quality formula (evidence weights,
+model size, the real quantization type of the Ollama download); speed only lowers the score below an
+estimated 8 tokens per second; models without benchmark evidence are listed but not scored. Over the
+58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.03;
+`model_rank/output/comparison.md`). The rest of this section is about llmfit.
+
 
 [llmfit](https://github.com/AlexsJones/llmfit) gives each model a score (quality, estimated speed, fit
 and context length) and uses HuggingFace names, the same as our list. Local Model Config Helper uses only the order.

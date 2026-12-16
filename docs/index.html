@@ -185,6 +185,11 @@
   button.secondary:hover, a.btn.secondary:hover { background: #fff; }
   .fl .copy { padding: 5px 12px; white-space: nowrap; }
   .fl th.score, .fl td.score { text-align: center; }
+  .fl .rank { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .fl .nobench { font-weight: 400; font-size: 11px; white-space: nowrap; }
+  .sorthead { background: none; border: none; padding: 0; font: inherit; color: inherit; text-transform: inherit;
+              letter-spacing: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .sorthead.on { color: var(--accent); text-decoration: none; }
   .fl td.score { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
   .model-head a.btn { text-decoration: none; white-space: nowrap; }
   /* inputs */
@@ -332,9 +337,10 @@
   <section class="card" id="fl-card">
     <h2><span class="step">2</span><span class="en">Models that fit this Mac</span><span class="zh">这台 Mac 装得下的模型</span></h2>
     <p class="sub en">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
-       that Ollama can download. Whether a model fits is checked with this tool's own memory formula; the order
-       comes from <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>. You choose what to download.</p>
-    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断；排序来自 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>。下载哪个由你决定。</p>
+       that Ollama can download. Whether a model fits is checked with this tool's own memory formula. Two rankings
+       side by side: <strong>our score</strong> (benchmark results first, speed only counts when a model is too slow)
+       and <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>'s score. You choose what to download.</p>
+    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断。两个排名并排显示：<strong>我们的评分</strong>（以榜单成绩为主，速度只在太慢时才扣分）和 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> 的评分。下载哪个由你决定。</p>
     <p class="muted" id="fl-choose"><span class="en">Choose your Mac above first.</span><span class="zh">请先在上面选择你的 Mac。</span></p>
     <div class="hidden" id="fl-body">
       <div id="fl-status" class="small muted"></div>
@@ -343,7 +349,7 @@
       </div>
       <div style="overflow-x:auto"><table class="fl" id="fl-table" aria-label="Models that fit this Mac"></table></div>
       <div class="row" style="margin-top:8px"><button class="secondary hidden" id="fl-more" type="button"></button></div>
-      <details class="tech"><summary><span class="en">About these numbers and the ranking</span><span class="zh">关于这些数字和排序</span></summary>
+      <details class="tech"><summary><span class="en">About these numbers and the two rankings</span><span class="zh">关于这些数字和两个排名</span></summary>
       <p class="small muted en">Download sizes are exact, read from the Ollama registry, in GB as <code>ollama list</code>
         shows them; all other memory figures are in GiB (1 GiB = 1.074 GB). "Longest context on GPU" uses the default
         f16 KV cache and this tool's memory formula. It is not predicted for MLX builds: their measured memory followed
@@ -351,10 +357,19 @@
         the memory measured at the longest input we tested (one M4 with 16 GB); the other MLX builds show "No data".
         "&ge;" marks models whose sliding-window layers we cannot read from the file, so the real limit is higher.</p>
       <p class="small muted zh">下载大小是精确值，读自 Ollama 官方仓库，单位和 <code>ollama list</code> 一样是 GB；其他内存数字的单位都是 GiB（1 GiB = 1.074 GB）。“GPU 上最长上下文”按默认的 f16 KV 缓存和本工具的内存公式计算。MLX 版本不做预测：实测它的内存在大约 8K token 以内符合公式，超过后就不符合了。少数我们亲自测过的 MLX 版本，这一栏显示在测过的最长输入下实测的内存（一台 16 GB 的 M4）；其他 MLX 版本显示“无数据”。“&ge;”表示模型文件没写清哪些层用滑动窗口，我们按全部层计算，所以实际能放的更多。</p>
-      <p class="small muted en">About the ranking: llmfit counts all of a Mac's memory as usable by the GPU, which is
+      <p class="small muted en">About llmfit's ranking: llmfit counts all of a Mac's memory as usable by the GPU, which is
         optimistic. So we ran it with only the GPU-usable memory of each Mac, and we use only its order: whether a model
         fits is always decided by this tool's own formula.</p>
-      <p class="small muted zh">关于排序：llmfit 把 Mac 的全部内存都当成 GPU 能用的，这太乐观了。所以我们只给它每台 Mac 的 GPU 可用内存，并且只用它的排序；模型装不装得下，始终由本工具自己的公式判断。</p>
+      <p class="small muted zh">关于 llmfit 的排名：llmfit 把 Mac 的全部内存都当成 GPU 能用的，这太乐观了。所以我们只给它每台 Mac 的 GPU 可用内存，并且只用它的排序；模型装不装得下，始终由本工具自己的公式判断。</p>
+      <p class="small muted en">About our score: quality comes first. It is based on public benchmark results
+        (<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>,
+        <a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a>, and for older models the
+        Open LLM Leaderboard and Chatbot Arena), merged and weighted with the quality formula of
+        <a href="https://github.com/Andyyyy64/whichllm" target="_blank" rel="noopener">whichllm</a> (MIT),
+        plus model size and a small penalty for compression. Speed only lowers the score when a model is estimated
+        below 8 tokens per second on this Mac; faster models get no bonus. Models with no benchmark result are listed
+        but not scored ("No benchmark data"). Details: <a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent/tree/main/model_rank" target="_blank" rel="noopener">model_rank</a>.</p>
+      <p class="small muted zh">关于我们的评分：以质量为主。质量来自公开榜单的成绩（<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>、<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a>，较旧的模型用 Open LLM Leaderboard 和 Chatbot Arena），用 <a href="https://github.com/Andyyyy64/whichllm" target="_blank" rel="noopener">whichllm</a>（MIT 协议）的质量公式合并和加权，再加上模型大小，并对压缩扣一点分。速度只在这台 Mac 上估计低于每秒 8 个 token 时才扣分，跑得快不加分。没有榜单成绩的模型照样列出，但不打分（显示“无榜单数据”）。详细说明见 <a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent/tree/main/model_rank" target="_blank" rel="noopener">model_rank</a>（英文）。</p>
       </details>
     </div>
   </section>
@@ -519,6 +534,6 @@
   </footer>
 </main>
 <script src="calc.js?v=2026-12-15"></script>
-<script src="app.js?v=2026-12-15"></script>
+<script src="app.js?v=2026-12-16"></script>
 </body>
 </html>

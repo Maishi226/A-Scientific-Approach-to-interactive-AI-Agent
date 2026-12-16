@@ -20,7 +20,7 @@
 **第 1 页 · 找模型**
 
 1. **你的 Mac**：选择芯片和内存大小（不确定的话，点链接会弹出窗口，一步一步教你在“关于本机”里查看）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
-2. **这台 Mac 装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台 Mac 的 GPU 上、并至少放得下 4K token 的上下文，按 [llmfit](https://github.com/AlexsJones/llmfit)针对这台 Mac 的评分排序。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 2 页。
+2. **这台 Mac 装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台 Mac 的 GPU 上、并至少放得下 4K token 的上下文，并排显示这台 Mac 上的两个排名：**我们的评分**（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/)）和 [llmfit](https://github.com/AlexsJones/llmfit) 的评分，点评分那一列的标题可以换排序。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 2 页。
 
 **第 2 页 · 设置上下文长度**（页面最上面显示你选的模型）
 
@@ -32,7 +32,7 @@
 - **按 Mac 内存的约 74% 估计 GPU 可用内存。** 只在一台 Mac（M4，16 GB）上实测过；其他 Mac 都是未经测试的建议值，页面上也会注明。
 - **只对 llama.cpp（GGUF）模型预测内存。** MLX 模型显示我们自己的实测数据（一台 16 GB 的 M4），有数据的才显示；超过约 8K token 后，MLX 的内存就不再符合公式。
 - **公式只在两个 llama.cpp 模型上核对过**，对比的是 Ollama 报告的大小，每个设置只测了一次。
-- **排序来自 llmfit**（1.1.22，为每种 Mac 预先算好）。它只决定顺序，从不决定模型装不装得下；llmfit 偏爱小模型，估算时用的量化版本也比 Ollama 下载的更高。
+- **两个排名都不决定模型装不装得下。** llmfit（1.1.22，为每种 Mac 预先算好）偏爱小模型，估算时用的量化版本也比 Ollama 下载的更高。我们的评分（[`model_rank/`](model_rank/)）用的是 whichllm 合并的公开榜单成绩；没有榜单成绩的模型不打分，而且还没用我们自己的实验验证过。
 - **只看内存，不看回答质量**：模型能放下 128K token，不代表在这个长度下还答得好。
 
 细节、数据来源和全部假设见 [METHODOLOGY.md](METHODOLOGY.md)（英文）。每项测量的原始数据和脚本在[`experiments/`](experiments/)（英文）。
@@ -54,18 +54,19 @@
 | `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
 | `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | `experiments/` | 实验的原始数据和脚本 |
-| [`model_rank/`](model_rank/) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；仍在开发中，网站暂未使用（英文） |
+| [`model_rank/`](model_rank/) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是第 1 页的“我们的评分”一列（英文） |
 | `METHODOLOGY.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设（英文） |
-| `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 相关内容的版权声明 |
+| `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 和 whichllm 相关内容的版权声明 |
 
 早先的本地版（一个读取 Mac 硬件和已下载模型的 Python 服务器，以及一个命令行工具）已于 2026-12-14 删除；在 git 历史中，提交 504e172 及之前的版本都还能找到。
 
 ## 致谢
 
-- [llmfit](https://github.com/AlexsJones/llmfit)（MIT）：模型排序和模型名称。
+- [llmfit](https://github.com/AlexsJones/llmfit)（MIT）：两个排名之一，以及模型名称。
+- [whichllm](https://github.com/Andyyyy64/whichllm)（MIT）：我们自己排名用的榜单数据和质量公式；榜单成绩本身来自 [Artificial Analysis](https://artificialanalysis.ai/)、[LiveBench](https://livebench.ai/)、Open LLM Leaderboard 和 Chatbot Arena。
 - [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology)：逐层计算 KV 缓存的方法。
 - [RULER](https://github.com/NVIDIA/RULER)：有效上下文长度的测试结果。
 
 ## 协议
 
-[MIT](LICENSE)，© 2026 James M Huang。来自 llmfit（MIT）的内容见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+[MIT](LICENSE)，© 2026 James M Huang。来自 llmfit 和 whichllm（都是 MIT）的内容见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

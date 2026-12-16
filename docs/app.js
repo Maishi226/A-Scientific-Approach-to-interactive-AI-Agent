@@ -127,14 +127,24 @@ function rankingFor(profile) {
   return r && r.ok ? r : null;
 }
 
+function oursFor(profile) {
+  return (state.ours && state.ours.profiles && state.ours.profiles[profile]) || null;
+}
+
 function renderFitList() {
   const cfg = state.config;
   $("fl-body").classList.toggle("hidden", !cfg);
   $("fl-choose").classList.toggle("hidden", !!cfg);
   if (!cfg) { state.fit = null; return; }
   const ranking = rankingFor(cfg.profile);
+  const ours = oursFor(cfg.profile);
   state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, ranking ? ranking.models : null);
   const d = state.fit;
+  // llmfit's order is Calc.fitList's order; ranks count only the models llmfit scored
+  const lfRank = {};
+  d.models.forEach((m, i) => { if (m.score != null) lfRank[m.ollama_name] = i + 1; });
+  const ourOf = (m) => (ours && ours.ranked[m.ollama_name]) || null;          // [rank, score]
+  const sortOurs = !!ours && state.sortBy !== "llmfit";
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
   let status = L(
@@ -142,21 +152,29 @@ function renderFitList() {
      with at least ${minK} of context; for MLX builds only the model itself is checked, since MLX memory cannot be
      predicted yet.`,
     `我们列表里的 ${total} 个模型中，有 ${n} 个装得下这台 Mac 的 GPU（约 ${gb(cfg.gpu_usable_gb)}）：llama.cpp 模型要求至少放得下${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`);
-  if (!ranking) {
-    status += `<div class="notice">${L("<strong>No llmfit ranking for this Mac yet.</strong> Models are listed by size.",
-                                      "<strong>这台 Mac 还没有 llmfit 排名。</strong>模型按大小排列。")}</div>`;
+  if (!ranking && !ours) {
+    status += `<div class="notice">${L("<strong>No ranking for this Mac yet.</strong> Models are listed by size.",
+                                      "<strong>这台 Mac 还没有排名。</strong>模型按大小排列。")}</div>`;
   } else {
-    const v = esc(state.rankings.llmfit_version), c = esc(state.rankings.created);
-    status += L(
-      ` Ordered by llmfit's score (${v}, computed ${c} for this Mac): it scored ${d.scored} of them` +
-        (d.scored < n ? "; the rest are listed after, by size." : "."),
-      ` 按 llmfit 的评分排序（${v}，${c} 针对这台 Mac 计算）：其中 ${d.scored} 个有评分` +
-        (d.scored < n ? "，其余的排在后面，按大小排列。" : "。"));
+    status += sortOurs
+      ? L(" Ordered by our score. Click a score column to change the order.",
+          " 按我们的评分排序。点击评分那一列的标题可以换一种排序。")
+      : L(" Ordered by llmfit's score. Click a score column to change the order.",
+          " 按 llmfit 的评分排序。点击评分那一列的标题可以换一种排序。");
   }
   $("fl-status").innerHTML = status;
 
   const q = $("fl-filter").value.trim().toLowerCase();
-  const rows = d.models.filter((m) => !q ||
+  let ordered = d.models;
+  if (sortOurs) {
+    ordered = d.models.map((m, i) => ({ m, i })).sort((a, b) => {
+      const ra = ourOf(a.m), rb = ourOf(b.m);
+      if (ra && rb) return ra[0] - rb[0];
+      if (ra || rb) return ra ? -1 : 1;
+      return a.i - b.i;                                   // not ranked by us: llmfit's order after the rest
+    }).map((x) => x.m);
+  }
+  const rows = ordered.filter((m) => !q ||
     [m.hf_name, m.name, m.ollama_name, m.family, m.use_case, m.parameter_count].join(" ").toLowerCase().includes(q));
   const shown = (state.flAll || q) ? rows : rows.slice(0, FL_SHOW);
   const more = $("fl-more");
@@ -167,7 +185,12 @@ function renderFitList() {
       L("No model in our list fits this Mac.", "我们列表里没有装得下这台 Mac 的模型。")}</td></tr></tbody>`;
     return;
   }
-  let html = `<thead><tr>` + (ranking ? `<th class="score">${L("llmfit score", "llmfit 评分")}</th>` : "") +
+  const sortHead = (key, label, on) =>
+    `<th class="score"><button type="button" class="sorthead${on ? " on" : ""}" data-sort="${key}"
+       title="${esc(L("Order by this score", "按这个评分排序"))}">${label}${on ? " &#9660;" : ""}</button></th>`;
+  let html = `<thead><tr>` +
+             (ours ? sortHead("ours", L("Our score", "我们的评分"), sortOurs) : "") +
+             (ranking ? sortHead("llmfit", L("llmfit score", "llmfit 评分"), !sortOurs) : "") +
              `<th>${L("Model", "模型")}</th><th class="num">${L("Download", "下载大小")}</th>` +
              `<th class="num">${L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
              `<th>${L("Next", "下一步")}</th></tr></thead><tbody>`;
@@ -184,7 +207,14 @@ function renderFitList() {
       ? ` <span class="tag-mlx" title="${esc(L("MLX version: the longer the input, the more memory it uses.",
                                               "MLX 版本：输入越长，占用内存越多。"))}">MLX</span>` +
         ` <span class="tag-easy">${L("No context length to set", "无需设置上下文长度")}</span>` : "";
-    html += `<tr>` + (ranking ? `<td class="score">${m.score != null ? Math.round(m.score) : "&ndash;"}</td>` : "") +
+    const o = ourOf(m);
+    const ourCell = !ours ? "" : `<td class="score">` + (o
+      ? `${Math.round(o[1])}<div class="rank">#${o[0]}</div>`
+      : (ours.unranked.includes(m.ollama_name)
+        ? `<span class="small muted nobench">${L("No benchmark data", "无榜单数据")}</span>` : "&ndash;")) + `</td>`;
+    const lfCell = !ranking ? "" : `<td class="score">` + (m.score != null
+      ? `${Math.round(m.score)}<div class="rank">#${lfRank[m.ollama_name]}</div>` : "&ndash;") + `</td>`;
+    html += `<tr>` + ourCell + lfCell +
       `<td><div class="mname">${esc(m.ollama_name)}${mlxTags}</div>` +
       `<div class="small muted">${esc(m.hf_name || m.name)}</div>` +
       (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") + `</td>` +
@@ -198,7 +228,11 @@ function renderFitList() {
 $("fl-table").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  if (btn.dataset.use) {
+  if (btn.dataset.sort) {
+    state.sortBy = btn.dataset.sort;
+    store("ctx_tool_sort", state.sortBy);
+    renderFitList();
+  } else if (btn.dataset.use) {
     $("model").value = btn.dataset.use;
     state.need = null; $("need").value = "";
     renderPlan();
@@ -552,6 +586,8 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
     state.models = models.models;
     state.macs = macs;
     state.rankings = rankings;
+    state.ours = await getJSON("data/our_rankings.json", true);
+    state.sortBy = recall("ctx_tool_sort") || "ours";
     setupMacPicker(false);
     if (!state.config) renderAll();
   } catch (e) {
