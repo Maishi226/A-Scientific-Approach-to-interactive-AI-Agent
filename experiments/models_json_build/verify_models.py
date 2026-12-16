@@ -14,7 +14,9 @@ Checks:
   1. hf_name exists on HuggingFace and has not moved;
   2. HuggingFace's and Ollama's parameter counts agree within 10% (so hf_name is the release
      Ollama serves). Skipped for models with a vision part: Ollama counts only the text part.
-  3. Ollama could be read (each model is tried up to 3 times).
+  3. Ollama could be read (each model is tried up to 3 times);
+  4. the build Ollama serves for this name on a Mac (MLX or llama.cpp) is the one in ctx.runner;
+  5. the download size and the size of the weights are the ones in models.json.
 
 Read-only: data/models.json is NOT changed. Output: verify_report.csv next to this script,
 with the suggested parameter_count and provider from HuggingFace, and a summary.
@@ -71,11 +73,15 @@ def retry(function, *args):
 def ollama_facts(entry):
     """What Ollama's config file says for this name (the build a Mac gets)."""
     namespace, repo, tag = reg.parse_model_name(entry["ollama_name"])
-    prefer = (entry.get("ctx") or {}).get("runner") or "llamacpp"
-    manifest, runner, variants, _ = reg.select_manifest(namespace, repo, tag, prefer)
+    manifest, runner, variants, _ = reg.select_manifest(namespace, repo, tag, "mlx")     # what a Mac gets
+    layers = manifest.get("layers", [])
+    total = sum(x.get("size", 0) for x in layers) + (manifest.get("config") or {}).get("size", 0)
+    kind = "image.tensor" if runner == "mlx" else "image.model"
+    weights = sum(x.get("size", 0) for x in layers if str(x.get("mediaType", "")).endswith(kind))
     config = reg.read_json_blob(namespace, repo, manifest["config"]["digest"])
     return {"ollama_runner": runner, "ollama_size": config.get("model_type"),
-            "ollama_family": config.get("model_family"), "ollama_file_type": config.get("file_type")}
+            "ollama_family": config.get("model_family"), "ollama_file_type": config.get("file_type"),
+            "ollama_total_gb": round(total / 1e9, 2), "ollama_weights_gib": round(weights / 1024 ** 3, 2)}
 
 
 def hf_facts(name):
@@ -114,6 +120,13 @@ def check(entry):
     hf_b, ollama_b = row.get("hf_params_b"), billions(row.get("ollama_size"))
     if hf_b and ollama_b and not has_vision and abs(hf_b - ollama_b) / hf_b > 0.10:
         problems.append(f"release mismatch? HuggingFace {hf_b:g}B, Ollama {row.get('ollama_size')}")
+    ctx = entry.get("ctx") or {}
+    if row.get("ollama_runner") and row["ollama_runner"] != (ctx.get("runner") or "llamacpp"):
+        problems.append(f"Ollama serves the {row['ollama_runner']} build, models.json says {ctx.get('runner')}")
+    for key, ours, limit in (("ollama_total_gb", entry.get("download_gb"), 0.11),
+                             ("ollama_weights_gib", ctx.get("weights_gib"), 0.02)):
+        if row.get(key) is not None and ours is not None and abs(row[key] - ours) > limit:
+            problems.append(f"size differs: {key} {row[key]}, models.json {ours}")
     if row.get("ollama_error"):
         problems.append("Ollama could not be read")
 
@@ -134,7 +147,7 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(check, models))
     fields = ["ollama_name", "name", "hf_name", "provider", "family", "parameter_count",
-              "ollama_runner", "ollama_size", "ollama_family", "ollama_file_type", "has_vision",
+              "ollama_runner", "ollama_size", "ollama_family", "ollama_file_type", "ollama_total_gb", "ollama_weights_gib", "has_vision",
               "hf_status", "hf_id", "hf_author", "hf_params", "hf_params_b",
               "suggested_parameter_count", "parameter_source", "suggested_provider",
               "ollama_error", "hf_error", "problems"]

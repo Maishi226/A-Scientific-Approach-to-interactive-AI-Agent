@@ -190,7 +190,7 @@ def layout_from_entry(m):
 
 
 def fit_list(models, usable, scores):
-    """Page 1: (name, longest context on the GPU) of the models that fit, in the website's order."""
+    """Page 1: (Ollama name, longest context on the GPU) of the models that fit, in the website's order."""
     bpe = dict(KV_TYPES)["f16"]
     fits = []
     for m in models:
@@ -209,8 +209,8 @@ def fit_list(models, usable, scores):
             max_ctx = round_down(max_tokens(layout, budget, bpe, native)) if budget > 0 else 0
             if max_ctx < MIN_USEFUL_CTX:
                 continue
-        score = (scores.get(m["name"]) or {}).get("score")
-        fits.append({"name": m["name"], "max_ctx": max_ctx, "score": score, "download_gb": m.get("download_gb")})
+        score = (scores.get(m["ollama_name"]) or {}).get("score")
+        fits.append({"name": m["ollama_name"], "max_ctx": max_ctx, "score": score, "download_gb": m.get("download_gb")})
     fits.sort(key=lambda x: (x["score"] is None, -(x["score"] or 0), -(x["download_gb"] or 0)))
     return [(f["name"], f["max_ctx"]) for f in fits]
 

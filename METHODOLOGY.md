@@ -32,17 +32,17 @@ stores the scores in `data/llmfit_rankings.json`, with the llmfit version and da
 data"). llmfit's own table of Apple memory bandwidths is wrong for several chips, so each run gets a
 hardware profile with Apple's figures (`data/mac_hardware/`).
 
-**Each model is scored the way Ollama runs it on a Mac.** llmfit chooses the runtime from the computer
+**Each entry is scored with its own runtime.** llmfit chooses the runtime from the computer
 it runs on (on macOS: MLX; on Linux: llama.cpp) and does not allow `--force-runtime` together with
 `--profile` (llmfit 1.1.22: "--profile cannot be combined with --force-runtime yet"). So the ranking is
-made in two parts with the same llmfit version: the llama.cpp models are scored on Linux, the MLX
-models (Qwen3.5, Gemma 4, Qwen3.8, Qwen4) on a Mac, and the two are merged. With a profile, llmfit takes the
+made in two parts with the same llmfit version: the 129 llama.cpp entries are scored on Linux, the 13 MLX
+entries (Qwen3.5, Gemma 4, Qwen3.8, Qwen4) on a Mac, and the two are merged. With a profile, llmfit takes the
 memory bandwidth from the profile on either system.
 
-Current ranking: llmfit 1.1.22, 58 of 58 Mac configurations (llama.cpp part 2026-12-14, MLX part 2026-12-16). Never scored by llmfit in any
+Current ranking: llmfit 1.1.22, 58 of 58 Mac configurations (both parts 2026-12-16). Never scored by llmfit in any
 configuration: Llama 4 Scout and Llama 4 Maverick. Qwen4-35B-A3B is not in
-llmfit 1.1.22's built-in catalog; run `llmfit update` on the Mac first, which fetches its data from
-HuggingFace. Its score may be low, because its 56.82B parameters include an n-gram table of about 20B. Models without a score are listed after the scored ones, by size. llmfit
+llmfit 1.1.22's built-in catalog: on the Mac its data came from `llmfit update` (HuggingFace), on Linux
+from `data/llmfit_custom_models.json` (written from the official config.json). Its score may be low, because its 56.82B parameters include an n-gram table of about 20B. Models without a score are listed after the scored ones, by size. llmfit
 sizes models at the best quantization that fits (often Q8_0), not at what `ollama pull` downloads
 (usually Q4_K_M), and it ranks small models high; its score is only used for the order.
 
@@ -56,7 +56,8 @@ Apple never published (AnandTech's figure, marked). Details in
 
 ## The model list: `data/models.json`
 
-A curated list of 129 models. It uses llmfit's format and llmfit's model names (HuggingFace names),
+A curated list of 142 entries, one per Ollama download: 129 models, 13 of which have both a llama.cpp and an
+MLX build and so have two separate entries. It uses llmfit's format and llmfit's model names (HuggingFace names),
 but we build it ourselves:
 
 - **Only major publishers**, only official chat / instruct releases. No small one-person
@@ -66,9 +67,11 @@ but we build it ourselves:
   not exist in Ollama were removed (listed under `removed`).
 - **Exact download sizes, not estimates.** Read from the Ollama registry (manifest only), so they
   match `ollama list`.
-- **The build a Mac actually gets.** 13 names (Gemma 4, Qwen3.5, Qwen3.8, Qwen4) have both a GGUF and an
-  MLX build; Ollama downloads the MLX build on Apple Silicon (e.g. `qwen3.5:9b` is 7.6 GB, not
-  6.6 GB). Both builds are stored under `ctx.variants`; the page uses the MLX one.
+- **MLX and llama.cpp builds are separate entries**, each with its own size, memory and score. For 13 models
+  (Gemma 4, Qwen3.5, Qwen3.8, Qwen4) the default Ollama name downloads the MLX build on Apple Silicon, so the MLX
+  entry keeps that name (`qwen3.5:9b`, 7.6 GB) and the llama.cpp entry uses a name that has only the GGUF
+  build (`qwen3.5:9b-q4_K_M`, 6.6 GB). Some GGUF downloads also contain a small draft model, which is not
+  counted in the memory.
 - **KV layout** for each model, read from the GGUF header or the MLX config in the registry.
 - **Where a model comes from**, for distilled and fine-tuned models (e.g. `deepseek-r1:8b` is
   DeepSeek-R1-0528 distilled into Qwen3-8B).
@@ -77,7 +80,7 @@ Where each field comes from:
 
 | Fields | Source | Checked? |
 |---|---|---|
-| `download_gb`, `context_length`, and in `ctx`: `runner`, `weights_gib`, `projector_gib`, `native_context`, `kv_layout`, `variants` | Read by a script from the Ollama registry (the files a Mac downloads) | Read directly, not typed by hand |
+| `download_gb`, `context_length`, and in `ctx`: `runner`, `weights_gib`, `projector_gib`, `native_context`, `kv_layout` | Read by a script from the Ollama registry (the files a Mac downloads) | Read directly, not typed by hand |
 | `ctx.measured`, `ctx.mlx_measured` | Our own measurements (one M4, 16 GB) | Raw data in `experiments/` |
 | `ollama_name` for 27 models, `ctx.based_on`, `ctx.notes` | Written by hand from ollama.com | Not yet reviewed by a second person |
 | `hf_name`, `provider`, `parameter_count` | HuggingFace, for the release Ollama actually serves (which release: from the Ollama file) | Checked on 2026-12-16 with `experiments/models_json_build/verify_models.py` (see below). 3 models have no count on HuggingFace and use Ollama's (`parameter_count_source`) |
@@ -86,13 +89,14 @@ Where each field comes from:
 The page shows `hf_name`. Removed on 2026-12-10 because they could not be checked or were wrong:
 release date, license, MoE flag, `params_b` (e.g. llmfit gave Llama 3.1 a 2026 release date) and
 `use_case` (llmfit's own description; the page now shows llmfit's live text, marked "llmfit:").
-**What `verify_models.py` checks, and what it cannot.** It checks two things: that each `hf_name`
+**What `verify_models.py` checks, and what it cannot.** It checks that each `hf_name`
 exists on HuggingFace (and has not moved), and that HuggingFace's and Ollama's parameter counts differ
-by less than 10%. All 129 models pass (2026-12-16), but for the
-13 MLX models only the HuggingFace name is checked, because their Ollama MLX files give no parameter
-count to compare. It cannot tell apart releases of the same size (Phi-3 4k
+by less than 10%. It also checks that Ollama serves the build (MLX or
+llama.cpp) and the size given in `data/models.json`. All 142 entries pass (2026-12-16, after the size of
+`qwen3.8:27b` was updated: Ollama had replaced its MLX file, 18.2 -> 19.4 GB). For the 13 MLX entries the parameter
+count cannot be compared, because their Ollama files do not give one. It cannot tell apart releases of the same size (Phi-3 4k
 vs 128k, Llama 3 vs 3.1), and a 10% margin even lets command-r v01 (35B) pass against 08-2024
-(32.3B). The parameter check is skipped for the 8 models with a vision part (Ollama counts only the
+(32.3B). The parameter check is skipped for the 21 entries with a separate vision part (Ollama counts only the
 text part) and is not possible for the 3 models without a HuggingFace count. The 3 corrected releases
 (command-r is the 08-2024 release; phi3 and phi3:14b are the 128k releases) were **set by hand** from
 the Ollama files (parameter count, 131,072-token context), not found by this check. The first run of

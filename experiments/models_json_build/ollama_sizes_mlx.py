@@ -44,7 +44,7 @@ def one(tag, runner):
 
 def main():
     data = json.load(open(os.path.join(CTX, "data", "models.json")))
-    tags = [m["ollama_name"] for m in data["models"] if len(m["ctx"].get("ollama_variants") or []) > 1]
+    tags = [m["ollama_name"] for m in data["models"] if m["ctx"].get("runner") == "mlx"]
     print("Reading both builds of %d models..." % len(tags))
     results = {}
     for i, tag in enumerate(tags, 1):

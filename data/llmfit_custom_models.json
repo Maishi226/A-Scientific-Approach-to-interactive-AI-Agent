@@ -1,0 +1,35 @@
+[
+ {
+  "name": "Qwen/Qwen4-35B-A3B",
+  "provider": "Alibaba",
+  "parameter_count": "56.8B",
+  "parameters_raw": 56823261843,
+  "min_ram_gb": 31.8,
+  "recommended_ram_gb": 52.9,
+  "min_vram_gb": 29.1,
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "context_length": 1048576,
+  "use_case": "Multimodal, vision and text",
+  "capabilities": [
+   "vision",
+   "tool_use"
+  ],
+  "pipeline_tag": "image-text-to-text",
+  "architecture": "qwen4_moe",
+  "release_date": "2026-12-04",
+  "num_hidden_layers": 40,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 2,
+  "head_dim": 256,
+  "hidden_size": 2048,
+  "vocab_size": 248320,
+  "moe_intermediate_size": 512,
+  "shared_expert_intermediate_size": 512,
+  "license": "apache-2.0",
+  "is_moe": true,
+  "num_experts": 256,
+  "active_experts": 8,
+  "active_parameters": 3000000000
+ }
+]

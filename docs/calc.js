@@ -91,7 +91,7 @@
 
   // ---------------- page 1: models that fit this Mac ----------------
   // usableGb: the GPU-usable memory of the chosen Mac (memory x 74%), in GiB.
-  // scores: {llmfit name: {score, use_case}} for this Mac, or null when there is no ranking.
+  // scores: {Ollama name: {score, use_case}} for this Mac, or null when there is no ranking.
   function fitList(models, usableGb, scores) {
     const bpe = BPE.f16;
     const fits = [];
@@ -114,7 +114,7 @@
         maxCtx = budget > 0 ? roundDown(maxTokens(layout, budget, bpe, native)) : 0;
         if (maxCtx < MIN_USEFUL_CTX) { tooBig++; continue; }
       }
-      const r = (scores && scores[m.name]) || {};
+      const r = (scores && scores[m.ollama_name]) || {};
       fits.push({
         name: m.name, hf_name: m.hf_name || m.name, family: m.family, provider: m.provider,
         parameter_count: m.parameter_count, ollama_name: m.ollama_name, runner, based_on: c.based_on,

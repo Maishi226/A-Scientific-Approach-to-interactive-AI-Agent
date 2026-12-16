@@ -1,7 +1,7 @@
 """Rank our model list with llmfit for every Mac configuration, once, so the website does not need llmfit.
 
-Each model is scored the way Ollama runs it on a Mac:
-  - llama.cpp models (most of data/models.json): scored by llmfit as llama.cpp
+Each entry of data/models.json is scored with its own runtime (a model with both builds has two entries):
+  - llama.cpp models (ctx.runner == "llamacpp"): scored by llmfit as llama.cpp
   - MLX models (ctx.runner == "mlx": Qwen3.5, Gemma 4, Qwen3.8, Qwen4): scored by llmfit as MLX
 
 llmfit picks the runtime from the computer it runs on (macOS -> MLX, Linux -> llama.cpp), and it does not
@@ -24,6 +24,10 @@ Local Model Config Helper's own formula. (llmfit's measured / calibrated speeds 
 score: llmfit-core/src/analysis.rs, checked at commit bfb9fc4.) With a profile, llmfit uses the profile's
 bandwidth for its speed estimate whatever the computer (resolve_gpu_bandwidth in llmfit-core/src/fit.rs).
 
+Models missing from llmfit's built-in catalog (now: Qwen4-35B-A3B) need their data first: run `llmfit update`
+(needs huggingface.co), or set LLMFIT_CUSTOM_MODELS=data/llmfit_custom_models.json (written by hand from the
+model's official config.json).
+
 Run again after a new llmfit version, a new Mac in mac_chips.json or a change to models.json, then
 tools/build_site.py.
 """
@@ -34,6 +38,7 @@ import platform
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,7 +70,19 @@ def check_llmfit(llmfit: str) -> str:
     return version
 
 
-def rank_part(runtime: str, llmfit: str) -> None:
+def run_llmfit(llmfit: str, name: str):
+    """llmfit's output for one hardware profile, or the error."""
+    cmd = [llmfit, "--profile", str(PROFILES / f"{name}.json")] + ARGS
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        if proc.returncode != 0:
+            raise RuntimeError((proc.stderr or proc.stdout).strip()[:500])
+        return json.loads(proc.stdout)
+    except (RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        return error
+
+
+def rank_part(runtime: str, llmfit: str, jobs: int = 1) -> None:
     version = check_llmfit(llmfit)
     models = json.loads(MODELS.read_text(encoding="utf-8"))["models"]
     mine = {m["name"] for m in models if ((m.get("ctx") or {}).get("runner") or "llamacpp") == runtime}
@@ -75,19 +92,14 @@ def rank_part(runtime: str, llmfit: str) -> None:
             "command": f"{llmfit} --profile <data/mac_hardware/llmfit_profiles/NAME.json> " + " ".join(ARGS),
             "profiles": {}}
     failed, wrong_runtime = [], set()
-    for i, entry in enumerate(index, 1):
-        name = entry["profile"]
+    names = [entry["profile"] for entry in index]
+    pool = ThreadPoolExecutor(max_workers=jobs)
+    for i, (name, data) in enumerate(zip(names, pool.map(lambda n: run_llmfit(llmfit, n), names)), 1):
         print(f"[{i}/{len(index)}] {name} ...", flush=True)
-        cmd = [llmfit, "--profile", str(PROFILES / f"{name}.json")] + ARGS
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-            if proc.returncode != 0:
-                raise RuntimeError((proc.stderr or proc.stdout).strip()[:500])
-            data = json.loads(proc.stdout)
-        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        if isinstance(data, Exception):
             failed.append(name)
-            part["profiles"][name] = {"ok": False, "error": str(error)}
-            print(f"    failed: {error}")
+            part["profiles"][name] = {"ok": False, "error": str(data)}
+            print(f"    failed: {data}")
             continue
         scores = {}
         for m in data.get("models", []):
@@ -122,17 +134,21 @@ def merge() -> None:
     versions = {p["llmfit_version"] for p in parts.values()}
     if len(versions) != 1:
         fail(f"the two parts used different llmfit versions: {sorted(versions)}. Use the same version for both.")
+    entries = [(m["ollama_name"], m["name"], (m.get("ctx") or {}).get("runner") or "llamacpp")
+               for m in json.loads(MODELS.read_text(encoding="utf-8"))["models"]]
     profiles = {}
     for name in parts["llamacpp"]["profiles"]:
         a, b = parts["llamacpp"]["profiles"][name], parts["mlx"]["profiles"].get(name, {"ok": False})
         ok = a.get("ok") and b.get("ok")
-        profiles[name] = {"ok": bool(ok), "models": {**a.get("models", {}), **b.get("models", {})}} if ok else \
+        profiles[name] = {"ok": bool(ok), "models": {
+            ollama: part["models"][llmfit_name] for ollama, llmfit_name, runtime in entries
+            for part in [a if runtime == "llamacpp" else b] if llmfit_name in part["models"]}} if ok else \
             {"ok": False, "error": a.get("error") or b.get("error")}
         if ok:
             profiles[name]["scored"] = len(profiles[name]["models"])
     result = {
-        "about": "llmfit scores for the models in data/models.json, one ranking per Mac configuration. Each model "
-                 "is scored with the runtime Ollama uses for it on a Mac (llama.cpp or MLX). Made by "
+        "about": "llmfit scores for the models in data/models.json, one ranking per Mac configuration, by "
+                 "Ollama name. Each entry is scored with its own runtime (llama.cpp or MLX). Made by "
                  "tools/rank_all_macs.py. The website uses only 'score', to order models.",
         "llmfit_version": versions.pop(),
         "created": max(p["created"] for p in parts.values()),
@@ -149,12 +165,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--merge", action="store_true", help="combine the llama.cpp and MLX parts")
     ap.add_argument("--llmfit", default="llmfit", help="path to the llmfit command")
+    ap.add_argument("--jobs", type=int, default=1, help="how many llmfit runs at the same time")
     args = ap.parse_args()
     if args.merge:
         merge()
     elif platform.system() == "Darwin":
-        rank_part("mlx", args.llmfit)
+        rank_part("mlx", args.llmfit, args.jobs)
     elif platform.system() == "Linux":
-        rank_part("llamacpp", args.llmfit)
+        rank_part("llamacpp", args.llmfit, args.jobs)
     else:
         fail("run this on macOS (MLX part) or Linux (llama.cpp part)")

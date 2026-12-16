@@ -1,16 +1,16 @@
 {
  "version": "2026-12-16",
- "description": "Curated list of models from major publishers that are available in Ollama. 'name' is llmfit's name (used only to match llmfit's ranking). Which release a model is comes from the Ollama file (what a user downloads); its official facts come from HuggingFace: 'hf_name' (official name), 'provider' (the HuggingFace account that published it) and 'parameter_count' (exact count from HuggingFace; for 3 models HuggingFace has none and Ollama's size is used, see 'parameter_count_source'). All 129 checked on 2026-12-16 with experiments/models_json_build/verify_models.py (report: verify_report.csv). 'family' and 'gguf_sources' come from llmfit 1.1.22 and 'family' is used only for search; 'gguf_sources' is not used at the moment. Removed on 2026-12-10 because they could not be checked or were wrong: release_date, license, is_moe, params_b, use_case. context_length, download_gb and everything in 'ctx' are ours: read from the Ollama registry, measured, or written by hand (see 'sources').",
+ "description": "Curated list of models from major publishers that are available in Ollama. One entry per Ollama download: 'ollama_name' is unique, and a model with an MLX and a llama.cpp build has two separate entries. 'name' is llmfit's name (used only to match llmfit's ranking; the two entries of such a model share it). Which release a model is comes from the Ollama file (what a user downloads); its official facts come from HuggingFace: 'hf_name' (official name), 'provider' (the HuggingFace account that published it) and 'parameter_count' (exact count from HuggingFace; for 3 models HuggingFace has none and Ollama's size is used, see 'parameter_count_source'). All 142 entries were checked on 2026-12-16 with experiments/models_json_build/verify_models.py (report: verify_report.csv). 'family' and 'gguf_sources' come from llmfit 1.1.22 and 'family' is used only for search; 'gguf_sources' is not used at the moment. Removed on 2026-12-10 because they could not be checked or were wrong: release_date, license, is_moe, params_b, use_case. context_length, download_gb and everything in 'ctx' are ours: read from the Ollama registry, measured, or written by hand (see 'sources').",
  "sources": {
   "llmfit": "llmfit 1.1.22 `llmfit list --json` + `llmfit info <name> --json` (ollama_name, gguf_sources)",
   "manual": "Ollama names added or corrected by hand, checked on ollama.com/library on 2026-12-09",
   "ollama_registry": "download size (weights + vision projector) and KV layout read from registry.ollama.ai with this project's ollama_registry.py on 2026-12-09",
-  "ollama_registry_mlx": "For the 12 names that have both a GGUF and an MLX build, both were read on 2026-12-09 (experiments/models_json_build/ollama_sizes_mlx.py). Top-level download_gb, ctx.runner, ctx.kv_layout use the MLX build, because that is what Ollama downloads on a Mac; download_gb for MLX = all layers, as `ollama list` shows.",
+  "ollama_registry_mlx": "13 models have a GGUF and an MLX build under their default Ollama name; both were read with experiments/models_json_build/ollama_sizes_mlx.py (2026-12-09, Qwen4 2026-12-16). The MLX entry keeps the default name, because that is what Ollama downloads on a Mac. The llama.cpp entry uses a name that has only the GGUF build, matched on ollama.com by manifest ID or size. download_gb = all layers, as `ollama list` shows.",
   "build_scripts": "experiments/models_json_build/ (scripts and their outputs)",
   "hf_name": "HuggingFace API (huggingface.co/api/models); hf_name, provider and parameter_count checked for all 129 models on 2026-12-16 with experiments/models_json_build/verify_models.py (129 of 129 passed); 3 names corrected by hand to the release Ollama serves (see hf_name_note)",
   "added_2026_12_16": "qwen4:35b-a3b: sizes and KV layouts of both builds read from registry.ollama.ai with experiments/models_json_build/ollama_sizes_mlx.py; hf_name, provider and parameter_count from the HuggingFace API; not in llmfit 1.1.22's built-in catalog, scored after `llmfit update` on 2026-12-16"
  },
- "count": 129,
+ "count": 142,
  "models": [
   {
    "name": "CohereForAI/c4ai-command-r-v01",
@@ -1001,53 +1001,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 6.9,
     "projector_gib": 0.0,
     "native_context": 131072,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 7.48,
-      "weights_gib": 6.9,
-      "projector_gib": 0.0,
-      "native_context": 131072,
-      "kv_layout": {
-       "full": 7168,
-       "swa": 14336,
-       "window": 512,
-       "n_full": 7,
-       "n_swa": 28,
-       "n_fixed": 0,
-       "native": 131072,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 4.59,
-      "weights_gib": 3.26,
-      "projector_gib": 0.92,
-      "native_context": 131072,
-      "kv_layout": {
-       "full": 7168,
-       "swa": 28672,
-       "window": 512,
-       "n_full": 7,
-       "n_swa": 28,
-       "n_fixed": 0,
-       "native": 131072,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 7.5
+  },
+  {
+   "name": "google/gemma-4-E2B-it",
+   "hf_name": "google/gemma-4-E2B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "5.12B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma4:e2b-it-q4_K_M",
+   "gguf_sources": [
+    "unsloth/gemma-4-E2B-it-GGUF",
+    "ggml-org/gemma-4-E2B-it-GGUF",
+    "mradermacher/gemma-4-E2B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 7168,
+     "swa": 28672,
+     "window": 512,
+     "n_full": 7,
+     "n_swa": 28,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The GGUF header gives twice the sliding-window KV of the MLX config (not explained yet), so the memory may be overestimated.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 3.26,
+    "projector_gib": 0.92,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 4.6
   },
   {
    "name": "google/gemma-3n-E2B-it",
@@ -1118,53 +1123,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 8.75,
     "projector_gib": 0.0,
     "native_context": 131072,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 9.46,
-      "weights_gib": 8.75,
-      "projector_gib": 0.0,
-      "native_context": 131072,
-      "kv_layout": {
-       "full": 14336,
-       "swa": 35840,
-       "window": 512,
-       "n_full": 7,
-       "n_swa": 35,
-       "n_fixed": 0,
-       "native": 131072,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 6.58,
-      "weights_gib": 5.12,
-      "projector_gib": 0.92,
-      "native_context": 131072,
-      "kv_layout": {
-       "full": 14336,
-       "swa": 71680,
-       "window": 512,
-       "n_full": 7,
-       "n_swa": 35,
-       "n_fixed": 0,
-       "native": 131072,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 9.5
+  },
+  {
+   "name": "google/gemma-4-E4B-it",
+   "hf_name": "google/gemma-4-E4B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "8.00B",
+   "parameter_count_source": "huggingface",
+   "context_length": 131072,
+   "ollama_name": "gemma4:e4b-it-q4_K_M",
+   "gguf_sources": [
+    "unsloth/gemma-4-E4B-it-GGUF",
+    "ggml-org/gemma-4-E4B-it-GGUF",
+    "mradermacher/gemma-4-E4B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 14336,
+     "swa": 71680,
+     "window": 512,
+     "n_full": 7,
+     "n_swa": 35,
+     "n_fixed": 0,
+     "native": 131072,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The GGUF header gives twice the sliding-window KV of the MLX config (not explained yet), so the memory may be overestimated.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.12,
+    "projector_gib": 0.92,
+    "native_context": 131072,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 6.6
   },
   {
    "name": "google/gemma-2-9b-it",
@@ -1240,51 +1250,15 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 7.12,
     "projector_gib": 0.0,
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 7.71,
-      "weights_gib": 7.12,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 8192,
-       "swa": 163840,
-       "window": 1024,
-       "n_full": 8,
-       "n_swa": 40,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 8.02,
-      "weights_gib": 6.87,
-      "projector_gib": 0.16,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 8192,
-       "swa": 327680,
-       "window": 1024,
-       "n_full": 8,
-       "n_swa": 40,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx",
     "mlx_measured": {
      "device": "Apple M4, 16 GB",
      "date": "2026-12-09",
@@ -1379,6 +1353,52 @@
    "download_gb": 7.7
   },
   {
+   "name": "google/gemma-4-12B-it",
+   "hf_name": "google/gemma-4-12B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "11.96B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:12b-it-q4_K_M",
+   "gguf_sources": [
+    "unsloth/gemma-4-12B-it-GGUF",
+    "bartowski/gemma-4-12B-it-GGUF",
+    "ggml-org/gemma-4-12B-it-GGUF",
+    "mradermacher/gemma-4-12B-it-GGUF",
+    "unsloth/gemma-4-12b-it-GGUF",
+    "bartowski/gemma-4-12b-it-GGUF",
+    "ggml-org/gemma-4-12b-it-GGUF",
+    "mradermacher/gemma-4-12b-it-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 8192,
+     "swa": 327680,
+     "window": 1024,
+     "n_full": 8,
+     "n_swa": 40,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The download also has a small draft model (0.44 GiB), which is not counted in the memory. The GGUF header gives twice the sliding-window KV of the MLX config (not explained yet), so the memory may be overestimated.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 6.87,
+    "projector_gib": 0.16,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 8.0
+  },
+  {
    "name": "google/gemma-3-12b-it",
    "hf_name": "google/gemma-3-12b-it",
    "provider": "google",
@@ -1448,53 +1468,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 14.98,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 16.15,
-      "weights_gib": 14.98,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 102400,
-       "window": 1024,
-       "n_full": 5,
-       "n_swa": 25,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 18.73,
-      "weights_gib": 15.9,
-      "projector_gib": 1.11,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 204800,
-       "window": 1024,
-       "n_full": 5,
-       "n_swa": 25,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 16.1
+  },
+  {
+   "name": "google/gemma-4-26B-A4B-it",
+   "hf_name": "google/gemma-4-26B-A4B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "25.81B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:26b-a4b-it-mtp-q4_K_M",
+   "gguf_sources": [
+    "unsloth/gemma-4-26B-A4B-it-GGUF",
+    "ggml-org/gemma-4-26B-A4B-it-GGUF",
+    "mradermacher/gemma-4-26B-A4B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 204800,
+     "window": 1024,
+     "n_full": 5,
+     "n_swa": 25,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The download also has a small draft model (0.43 GiB), which is not counted in the memory. The GGUF header gives twice the sliding-window KV of the MLX config (not explained yet), so the memory may be overestimated.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 15.9,
+    "projector_gib": 1.11,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 18.7
   },
   {
    "name": "google/gemma-2-27b-it",
@@ -1606,53 +1631,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 18.03,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 19.42,
-      "weights_gib": 18.03,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 40960,
-       "swa": 409600,
-       "window": 1024,
-       "n_full": 10,
-       "n_swa": 50,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 20.39,
-      "weights_gib": 17.39,
-      "projector_gib": 1.12,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 40960,
-       "swa": 819200,
-       "window": 1024,
-       "n_full": 10,
-       "n_swa": 50,
-       "n_fixed": 0,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 19.4
+  },
+  {
+   "name": "google/gemma-4-31B-it",
+   "hf_name": "google/gemma-4-31B-it",
+   "provider": "google",
+   "family": "gemma",
+   "parameter_count": "31.27B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "gemma4:31b-it-q4_K_M",
+   "gguf_sources": [
+    "ggml-org/gemma-4-31B-it-GGUF",
+    "unsloth/gemma-4-31B-it-GGUF",
+    "mradermacher/gemma-4-31B-it-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 40960,
+     "swa": 819200,
+     "window": 1024,
+     "n_full": 10,
+     "n_swa": 50,
+     "n_fixed": 0,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The download also has a small draft model (0.48 GiB), which is not counted in the memory. The GGUF header gives twice the sliding-window KV of the MLX config (not explained yet), so the memory may be overestimated.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 17.39,
+    "projector_gib": 1.12,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 20.4
   },
   {
    "name": "THUDM/glm-4-9b-chat",
@@ -3791,53 +3821,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 1.14,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 1.24,
-      "weights_gib": 1.14,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 6144,
-       "swa": 0,
-       "window": 0,
-       "n_full": 6,
-       "n_swa": 0,
-       "n_fixed": 18,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 1.32,
-      "weights_gib": 0.76,
-      "projector_gib": 0.19,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 6144,
-       "swa": 0,
-       "window": 0,
-       "n_full": 6,
-       "n_swa": 0,
-       "n_fixed": 18,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 1.2
+  },
+  {
+   "name": "Qwen/Qwen3.5-0.8B",
+   "hf_name": "Qwen/Qwen3.5-0.8B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "873M",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:0.8b-mtp-q8_0",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-0.8B-GGUF",
+    "ggml-org/Qwen3.5-0.8B-GGUF",
+    "mradermacher/Qwen3.5-0.8B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 6,
+     "n_swa": 0,
+     "n_fixed": 18,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. The download also has a small draft model (0.28 GiB), which is not counted in the memory.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 0.76,
+    "projector_gib": 0.19,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 1.3
   },
   {
    "name": "Qwen/Qwen2-1.5B-Instruct",
@@ -4069,53 +4104,57 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 2.89,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 3.12,
-      "weights_gib": 2.89,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 6144,
-       "swa": 0,
-       "window": 0,
-       "n_full": 6,
-       "n_swa": 0,
-       "n_fixed": 18,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 2.68,
-      "weights_gib": 1.87,
-      "projector_gib": 0.63,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 6144,
-       "swa": 0,
-       "window": 0,
-       "n_full": 6,
-       "n_swa": 0,
-       "n_fixed": 18,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 3.1
+  },
+  {
+   "name": "Qwen/Qwen3.5-2B",
+   "hf_name": "Qwen/Qwen3.5-2B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "2.27B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:2b-q8_0",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-2B-GGUF",
+    "mradermacher/Qwen3.5-2B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 6144,
+     "swa": 0,
+     "window": 0,
+     "n_full": 6,
+     "n_swa": 0,
+     "n_fixed": 18,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 1.87,
+    "projector_gib": 0.63,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 2.7
   },
   {
    "name": "Qwen/Qwen2.5-3B-Instruct",
@@ -4306,51 +4345,15 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 3.68,
     "projector_gib": 0.0,
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 3.97,
-      "weights_gib": 3.68,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 16384,
-       "swa": 0,
-       "window": 0,
-       "n_full": 8,
-       "n_swa": 0,
-       "n_fixed": 24,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 3.32,
-      "weights_gib": 2.47,
-      "projector_gib": 0.63,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 16384,
-       "swa": 0,
-       "window": 0,
-       "n_full": 8,
-       "n_swa": 0,
-       "n_fixed": 24,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx",
     "mlx_measured": {
      "device": "Apple M4, 16 GB",
      "date": "2026-12-09",
@@ -4443,6 +4446,46 @@
     }
    },
    "download_gb": 4.0
+  },
+  {
+   "name": "Qwen/Qwen3.5-4B",
+   "hf_name": "Qwen/Qwen3.5-4B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "4.66B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:4b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-4B-GGUF",
+    "mradermacher/Qwen3.5-4B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 16384,
+     "swa": 0,
+     "window": 0,
+     "n_full": 8,
+     "n_swa": 0,
+     "n_fixed": 24,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 2.47,
+    "projector_gib": 0.63,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 3.3
   },
   {
    "name": "Qwen/Qwen2.5-7B-Instruct",
@@ -4683,51 +4726,15 @@
     ],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "llamacpp",
      "mlx"
     ],
     "weights_gib": 7.1,
     "projector_gib": 0.0,
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 7.64,
-      "weights_gib": 7.1,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 16384,
-       "swa": 0,
-       "window": 0,
-       "n_full": 8,
-       "n_swa": 0,
-       "n_fixed": 24,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 6.55,
-      "weights_gib": 5.24,
-      "projector_gib": 0.86,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 16384,
-       "swa": 0,
-       "window": 0,
-       "n_full": 8,
-       "n_swa": 0,
-       "n_fixed": 24,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx",
     "mlx_measured": {
      "device": "Apple M4, 16 GB",
      "date": "2026-12-09",
@@ -4780,6 +4787,46 @@
     }
    },
    "download_gb": 7.6
+  },
+  {
+   "name": "Qwen/Qwen3.5-9B",
+   "hf_name": "Qwen/Qwen3.5-9B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "9.65B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:9b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-9B-GGUF",
+    "mradermacher/Qwen3.5-9B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 16384,
+     "swa": 0,
+     "window": 0,
+     "n_full": 8,
+     "n_swa": 0,
+     "n_fixed": 24,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 5.24,
+    "projector_gib": 0.86,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 6.5
   },
   {
    "name": "Qwen/Qwen2.5-14B-Instruct",
@@ -4931,53 +4978,57 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "mlx",
-     "llamacpp"
+     "mlx"
     ],
     "weights_gib": 18.39,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 19.76,
-      "weights_gib": 18.39,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 32768,
-       "swa": 0,
-       "window": 0,
-       "n_full": 16,
-       "n_swa": 0,
-       "n_fixed": 48,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 17.48,
-      "weights_gib": 15.41,
-      "projector_gib": 0.87,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 32768,
-       "swa": 0,
-       "window": 0,
-       "n_full": 16,
-       "n_swa": 0,
-       "n_fixed": 48,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 19.8
+  },
+  {
+   "name": "Qwen/Qwen3.5-27B",
+   "hf_name": "Qwen/Qwen3.5-27B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "27.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:27b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-27B-GGUF",
+    "mradermacher/Qwen3.5-27B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 32768,
+     "swa": 0,
+     "window": 0,
+     "n_full": 16,
+     "n_swa": 0,
+     "n_fixed": 48,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 15.41,
+    "projector_gib": 0.87,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 17.5
   },
   {
    "name": "Qwen/Qwen3.8-27B",
@@ -5009,53 +5060,59 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool. Size read again on 2026-12-16 (was 18.2 GB on 2026-12-09): Ollama replaced the file behind this name; the new size matches its build with a DFlash2 draft model, which is counted in the weights.",
     "runner": "mlx",
     "ollama_variants": [
-     "mlx",
-     "llamacpp"
+     "mlx"
     ],
-    "weights_gib": 16.91,
+    "weights_gib": 18.09,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 18.17,
-      "weights_gib": 16.91,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 32768,
-       "swa": 0,
-       "window": 0,
-       "n_full": 16,
-       "n_swa": 0,
-       "n_fixed": 48,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 17.74,
-      "weights_gib": 15.66,
-      "projector_gib": 0.87,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 32768,
-       "swa": 0,
-       "window": 0,
-       "n_full": 16,
-       "n_swa": 0,
-       "n_fixed": 49,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 18.2
+   "download_gb": 19.4
+  },
+  {
+   "name": "Qwen/Qwen3.8-27B",
+   "hf_name": "Qwen/Qwen3.8-27B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "27.78B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.8:27b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen3.8-27B-GGUF",
+    "bartowski/Qwen3.8-27B-GGUF",
+    "ggml-org/Qwen3.8-27B-GGUF",
+    "mradermacher/Qwen3.8-27B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 32768,
+     "swa": 0,
+     "window": 0,
+     "n_full": 16,
+     "n_swa": 0,
+     "n_fixed": 49,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 15.66,
+    "projector_gib": 0.87,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 17.7
   },
   {
    "name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
@@ -5408,53 +5465,58 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
+    "notes": "On Apple Silicon, Ollama downloads the MLX build of this name (checked on an Apple M4 Mac: qwen3.5:9b 7.6 GB, gemma4:12b 7.7 GB in `ollama list`). MLX memory grows with the tokens in the conversation and is not predicted by this tool.",
     "runner": "mlx",
     "ollama_variants": [
-     "mlx",
-     "llamacpp"
+     "mlx"
     ],
     "weights_gib": 20.39,
     "projector_gib": 0.0,
     "native_context": 262144,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09",
-    "variants": {
-     "mlx": {
-      "total_gb": 21.91,
-      "weights_gib": 20.39,
-      "projector_gib": 0.0,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 0,
-       "window": 0,
-       "n_full": 10,
-       "n_swa": 0,
-       "n_fixed": 30,
-       "native": 262144,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 22.07,
-      "weights_gib": 19.71,
-      "projector_gib": 0.84,
-      "native_context": 262144,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 0,
-       "window": 0,
-       "n_full": 10,
-       "n_swa": 0,
-       "n_fixed": 30,
-       "native": 262144,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
    "download_gb": 21.9
+  },
+  {
+   "name": "Qwen/Qwen3.5-35B-A3B",
+   "hf_name": "Qwen/Qwen3.5-35B-A3B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "35.95B",
+   "parameter_count_source": "huggingface",
+   "context_length": 262144,
+   "ollama_name": "qwen3.5:35b-a3b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "ggml-org/Qwen3.5-35B-A3B-GGUF",
+    "mradermacher/Qwen3.5-35B-A3B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 10,
+     "n_swa": 0,
+     "n_fixed": 30,
+     "native": 262144,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 19.71,
+    "projector_gib": 0.84,
+    "native_context": 262144,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-09"
+   },
+   "download_gb": 22.1
   },
   {
    "name": "Qwen/Qwen4-35B-A3B",
@@ -5483,53 +5545,56 @@
     "measured": [],
     "ruler_effective": null,
     "checked": false,
-    "notes": "Needs Ollama 0.40.21 or later. On Apple Silicon, Ollama downloads the MLX build of this name. Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool. The weights include an n-gram table of about 20B parameters (that is why the count is 56.82B, not 35B); it may not all be loaded into GPU memory, so the fit check may be too strict. Not measured by us.",
+    "notes": "Needs Ollama 0.40.21 or later. On Apple Silicon, Ollama downloads the MLX build of this name. MLX memory grows with the tokens in the conversation and is not predicted by this tool. The weights include an n-gram table of about 20B parameters (that is why the count is 56.82B, not 35B); it may not all be loaded into GPU memory, so the fit check may be too strict. Not measured by us.",
     "runner": "mlx",
     "ollama_variants": [
-     "mlx",
-     "llamacpp"
+     "mlx"
     ],
     "weights_gib": 34.15,
     "projector_gib": 0.0,
     "native_context": 1048576,
-    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-16",
-    "variants": {
-     "mlx": {
-      "total_gb": 36.68,
-      "weights_gib": 34.15,
-      "projector_gib": 0.0,
-      "native_context": 1048576,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 0,
-       "window": 0,
-       "n_full": 10,
-       "n_swa": 0,
-       "n_fixed": 30,
-       "native": 1048576,
-       "note": ""
-      }
-     },
-     "llamacpp": {
-      "total_gb": 36.98,
-      "weights_gib": 33.6,
-      "projector_gib": 0.84,
-      "native_context": 1048576,
-      "kv_layout": {
-       "full": 10240,
-       "swa": 0,
-       "window": 0,
-       "n_full": 10,
-       "n_swa": 0,
-       "n_fixed": 31,
-       "native": 1048576,
-       "note": ""
-      }
-     }
-    },
-    "mac_build": "mlx"
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-16"
    },
    "download_gb": 36.7
+  },
+  {
+   "name": "Qwen/Qwen4-35B-A3B",
+   "hf_name": "Qwen/Qwen4-35B-A3B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "56.82B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "qwen4:35b-a3b-q4_K_M",
+   "gguf_sources": [
+    "unsloth/Qwen4-35B-A3B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 10,
+     "n_swa": 0,
+     "n_fixed": 31,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "This Ollama name always downloads the GGUF (llama.cpp) build, also on a Mac. Needs Ollama 0.40.21 or later. The weights include an n-gram table of about 20B parameters; it may not all be loaded into GPU memory, so the fit check may be too strict.",
+    "runner": "llamacpp",
+    "ollama_variants": [
+     "llamacpp"
+    ],
+    "weights_gib": 33.6,
+    "projector_gib": 0.84,
+    "native_context": 1048576,
+    "kv_source": "GGUF header via Ollama registry (ollama_registry.py), 2026-12-16"
+   },
+   "download_gb": 37.0
   },
   {
    "name": "Qwen/Qwen2.5-72B-Instruct",

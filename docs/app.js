@@ -190,7 +190,7 @@ function renderFitList() {
       (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") + `</td>` +
       `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
       `<td class="num">${ctx}</td>` +
-      `<td><button type="button" class="secondary copy" data-use="${esc(m.name)}">${L("Select &rarr;", "选择 &rarr;")}</button></td></tr>`;
+      `<td><button type="button" class="secondary copy" data-use="${esc(m.ollama_name)}">${L("Select &rarr;", "选择 &rarr;")}</button></td></tr>`;
   }
   $("fl-table").innerHTML = html + "</tbody>";
 }
@@ -223,14 +223,14 @@ function fillModelSelect() {
   const fits = state.fit ? state.fit.models : [];
   // Hidden: the model is chosen on page 1 ("Select"); this only keeps the choice.
   select.innerHTML = `<option value=""></option>` +
-    fits.map((m) => `<option value="${esc(m.name)}">${esc(m.ollama_name)}</option>`).join("");
-  if (keep && fits.some((m) => m.name === keep)) select.value = keep;
+    fits.map((m) => `<option value="${esc(m.ollama_name)}">${esc(m.ollama_name)}</option>`).join("");
+  if (keep && fits.some((m) => m.ollama_name === keep)) select.value = keep;
   renderPlan(state.need);
 }
 
 function selectedModel() {
   const name = $("model").value;
-  return name ? state.models.find((m) => m.name === name) : null;
+  return name ? state.models.find((m) => m.ollama_name === name) : null;
 }
 
 // ---------- 4. Memory by context length: texts ----------
@@ -355,7 +355,7 @@ function renderPlan(need) {
   $("setup-card").classList.toggle("hidden", !show);
   $("plan-card").classList.toggle("hidden", !show);
   if (!show) { $("rec").innerHTML = ""; return; }
-  store("ctx_tool_model", model.name);
+  store("ctx_tool_model", model.ollama_name);
   state.need = need == null ? null : need;
   const p = Calc.plan(model, state.config.gpu_usable_gb, state.need);
   const mlx = p.runner === "mlx";

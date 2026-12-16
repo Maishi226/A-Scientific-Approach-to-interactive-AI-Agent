@@ -33,10 +33,10 @@ for (const cfg of input.configs) {
   const fl = Calc.fitList(input.models, cfg.gpu_usable_gb, scores);
   const plans = {};
   for (const f of fl.models) {
-    const m = input.models.find((x) => x.name === f.name);
-    plans[f.name] = input.needs.map((n) => Calc.plan(m, cfg.gpu_usable_gb, n)).concat([Calc.plan(m, cfg.gpu_usable_gb, null)]);
+    const m = input.models.find((x) => x.ollama_name === f.ollama_name);
+    plans[f.ollama_name] = input.needs.map((n) => Calc.plan(m, cfg.gpu_usable_gb, n)).concat([Calc.plan(m, cfg.gpu_usable_gb, null)]);
   }
-  out[cfg.profile] = { fit: fl.models.map((f) => [f.name, f.max_ctx]), plans };
+  out[cfg.profile] = { fit: fl.models.map((f) => [f.ollama_name, f.max_ctx]), plans };
 }
 process.stdout.write(JSON.stringify(out));
 """
@@ -49,7 +49,7 @@ def fake_rankings(models, configs):
         scores = {}
         for mi, m in enumerate(models):
             if (mi + ci) % 3:                       # leave some unscored
-                scores[m["name"]] = {"score": float((mi * 37 + ci * 11) % 97)}
+                scores[m["ollama_name"]] = {"score": float((mi * 37 + ci * 11) % 97)}
         out[cfg["profile"]] = {"ok": True, "models": scores}
     return out
 
@@ -69,7 +69,7 @@ def main():
 
     problems, plans_checked = [], 0
     close = lambda a, b: math.isclose(a, b, rel_tol=0, abs_tol=1e-9)
-    by_name = {m["name"]: m for m in models}
+    by_name = {m["ollama_name"]: m for m in models}
     for cfg in configs:
         p, usable = cfg["profile"], cfg["gpu_usable_gb"]
         scores = (rankings.get(p) or {}).get("models") or {}
