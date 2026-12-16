@@ -1,7 +1,7 @@
 {
  "about": "llmfit scores for the models in data/models.json, one ranking per Mac configuration. Each model is scored with the runtime Ollama uses for it on a Mac (llama.cpp or MLX). Made by tools/rank_all_macs.py. The website uses only 'score', to order models.",
  "llmfit_version": "llmfit 1.1.22",
- "created": "2026-12-14",
+ "created": "2026-12-16",
  "parts": {
   "llamacpp": {
    "system": "Linux aarch64",
@@ -10,7 +10,7 @@
   },
   "mlx": {
    "system": "Darwin arm64",
-   "created": "2026-12-14",
+   "created": "2026-12-16",
    "command": "llmfit --profile <data/mac_hardware/llmfit_profiles/NAME.json> recommend --json --codes --no-dashboard -n 100000"
   }
  },
@@ -2105,9 +2105,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 58.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m1-max-32gb": {
    "ok": true,
@@ -2753,9 +2759,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.4,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m1-max-64gb": {
    "ok": true,
@@ -3438,6 +3450,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -3457,7 +3475,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m1-ultra-64gb": {
    "ok": true,
@@ -4146,6 +4164,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -4159,7 +4183,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m1-ultra-128gb": {
    "ok": true,
@@ -4890,6 +4914,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -4903,7 +4933,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m2-8gb": {
    "ok": true,
@@ -7637,9 +7667,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 58.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m2-max-32gb": {
    "ok": true,
@@ -8285,9 +8321,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.4,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m2-max-64gb": {
    "ok": true,
@@ -8970,6 +9012,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -8989,7 +9037,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m2-max-96gb": {
    "ok": true,
@@ -9708,6 +9756,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -9721,7 +9775,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 121
+   "scored": 122
   },
   "apple-m2-ultra-64gb": {
    "ok": true,
@@ -10410,6 +10464,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -10423,7 +10483,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m2-ultra-128gb": {
    "ok": true,
@@ -11154,6 +11214,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -11167,7 +11233,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m2-ultra-192gb": {
    "ok": true,
@@ -11898,6 +11964,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -11911,7 +11983,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m3-8gb": {
    "ok": true,
@@ -14693,9 +14765,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 60.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m3-max-30gpu-36gb": {
    "ok": true,
@@ -15336,6 +15414,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 74.2,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -15343,7 +15427,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m3-max-30gpu-96gb": {
    "ok": true,
@@ -16068,6 +16152,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 77.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -16075,7 +16165,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 121
+   "scored": 122
   },
   "apple-m3-max-40gpu-48gb": {
    "ok": true,
@@ -16758,6 +16848,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -16765,7 +16861,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 114
+   "scored": 115
   },
   "apple-m3-max-40gpu-64gb": {
    "ok": true,
@@ -17448,6 +17544,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -17467,7 +17569,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m3-max-40gpu-128gb": {
    "ok": true,
@@ -18180,6 +18282,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-27B": {
      "score": 84.0,
      "use_case": "Multimodal, vision and text",
@@ -18211,7 +18319,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m3-ultra-96gb": {
    "ok": true,
@@ -18930,6 +19038,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -18943,7 +19057,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 121
+   "scored": 122
   },
   "apple-m3-ultra-256gb": {
    "ok": true,
@@ -19680,6 +19794,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -19693,7 +19813,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 124
+   "scored": 125
   },
   "apple-m3-ultra-512gb": {
    "ok": true,
@@ -20442,6 +20562,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -20455,7 +20581,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 126
+   "scored": 127
   },
   "apple-m4-16gb": {
    "ok": true,
@@ -22265,9 +22391,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 51.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m4-pro-24gb": {
    "ok": true,
@@ -23597,9 +23729,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 68.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
     }
    },
-   "scored": 114
+   "scored": 115
   },
   "apple-m4-pro-64gb": {
    "ok": true,
@@ -24282,6 +24420,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -24301,7 +24445,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m4-max-32gpu-36gb": {
    "ok": true,
@@ -24942,6 +25086,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 75.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -24949,7 +25099,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m4-max-40gpu-48gb": {
    "ok": true,
@@ -25632,6 +25782,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -25639,7 +25795,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 114
+   "scored": 115
   },
   "apple-m4-max-40gpu-64gb": {
    "ok": true,
@@ -26322,6 +26478,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "google/gemma-4-31B-it": {
      "score": 80.5,
      "use_case": "Multimodal, vision and text",
@@ -26341,7 +26503,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m4-max-40gpu-128gb": {
    "ok": true,
@@ -27072,6 +27234,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -27085,7 +27253,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m5-16gb": {
    "ok": true,
@@ -28895,9 +29063,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 54.1,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m5-pro-24gb": {
    "ok": true,
@@ -30227,9 +30401,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.1,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
     }
    },
-   "scored": 114
+   "scored": 115
   },
   "apple-m5-pro-64gb": {
    "ok": true,
@@ -30912,6 +31092,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -30931,7 +31117,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m5-max-32gpu-36gb": {
    "ok": true,
@@ -31572,6 +31758,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 75.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -31579,7 +31771,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 107
+   "scored": 108
   },
   "apple-m5-max-40gpu-48gb": {
    "ok": true,
@@ -32262,6 +32454,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -32269,7 +32467,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 114
+   "scored": 115
   },
   "apple-m5-max-40gpu-64gb": {
    "ok": true,
@@ -32952,6 +33150,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "google/gemma-4-31B-it": {
      "score": 81.1,
      "use_case": "Multimodal, vision and text",
@@ -32971,7 +33175,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 116
+   "scored": 117
   },
   "apple-m5-max-40gpu-128gb": {
    "ok": true,
@@ -33702,6 +33906,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -33715,7 +33925,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 123
+   "scored": 124
   },
   "apple-m5-ultra-96gb": {
    "ok": true,
@@ -34434,6 +34644,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -34447,7 +34663,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 121
+   "scored": 122
   },
   "apple-m5-ultra-256gb": {
    "ok": true,
@@ -35184,6 +35400,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -35197,7 +35419,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 124
+   "scored": 125
   },
   "apple-m5-ultra-512gb": {
    "ok": true,
@@ -35946,6 +36168,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -35959,7 +36187,7 @@
      "best_quant": "mlx-8bit"
     }
    },
-   "scored": 126
+   "scored": 127
   },
   "apple-m6-16gb": {
    "ok": true,
@@ -37769,9 +37997,15 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 55.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    },
-   "scored": 107
+   "scored": 108
   }
  }
 }

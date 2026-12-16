@@ -2,7 +2,7 @@
 
 Each model is scored the way Ollama runs it on a Mac:
   - llama.cpp models (most of data/models.json): scored by llmfit as llama.cpp
-  - MLX models (ctx.runner == "mlx": Qwen3.5, Gemma 4, Qwen3.8): scored by llmfit as MLX
+  - MLX models (ctx.runner == "mlx": Qwen3.5, Gemma 4, Qwen3.8, Qwen4): scored by llmfit as MLX
 
 llmfit picks the runtime from the computer it runs on (macOS -> MLX, Linux -> llama.cpp), and it does not
 allow --force-runtime together with --profile. So the ranking is made in two parts, on two systems:

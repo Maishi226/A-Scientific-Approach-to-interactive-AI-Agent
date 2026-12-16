@@ -1,7 +1,7 @@
 {
  "runtime": "mlx",
  "llmfit_version": "llmfit 1.1.22",
- "created": "2026-12-14",
+ "created": "2026-12-16",
  "system": "Darwin arm64",
  "command": "llmfit --profile <data/mac_hardware/llmfit_profiles/NAME.json> recommend --json --codes --no-dashboard -n 100000",
  "profiles": {
@@ -181,7 +181,7 @@
   },
   "apple-m1-pro-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 84.3,
@@ -254,12 +254,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 58.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
   "apple-m1-max-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -332,12 +338,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.4,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
   "apple-m1-max-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -393,6 +405,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -415,7 +433,7 @@
   },
   "apple-m1-ultra-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.1,
@@ -477,6 +495,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -493,7 +517,7 @@
   },
   "apple-m1-ultra-128gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.1,
@@ -552,6 +576,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.7,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -823,7 +853,7 @@
   },
   "apple-m2-pro-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 84.3,
@@ -896,12 +926,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 58.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
   "apple-m2-max-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -974,12 +1010,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.4,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
   "apple-m2-max-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -1035,6 +1077,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -1057,7 +1105,7 @@
   },
   "apple-m2-max-96gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -1119,6 +1167,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -1135,7 +1189,7 @@
   },
   "apple-m2-ultra-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.1,
@@ -1197,6 +1251,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -1213,7 +1273,7 @@
   },
   "apple-m2-ultra-128gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.1,
@@ -1272,6 +1332,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.7,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -1291,7 +1357,7 @@
   },
   "apple-m2-ultra-192gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.1,
@@ -1350,6 +1416,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.7,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -1621,7 +1693,7 @@
   },
   "apple-m3-pro-36gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 83.2,
@@ -1694,12 +1766,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 60.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
   "apple-m3-max-30gpu-36gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 86.6,
@@ -1767,6 +1845,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 74.2,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -1777,7 +1861,7 @@
   },
   "apple-m3-max-30gpu-96gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "Qwen/Qwen3.5-35B-A3B": {
      "score": 87.8,
@@ -1845,6 +1929,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 77.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -1855,7 +1945,7 @@
   },
   "apple-m3-max-40gpu-48gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -1923,6 +2013,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -1933,7 +2029,7 @@
   },
   "apple-m3-max-40gpu-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -1989,6 +2085,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -2011,7 +2113,7 @@
   },
   "apple-m3-max-40gpu-128gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.3,
@@ -2055,6 +2157,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-27B": {
      "score": 84.0,
      "use_case": "Multimodal, vision and text",
@@ -2089,7 +2197,7 @@
   },
   "apple-m3-ultra-96gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.6,
@@ -2148,6 +2256,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.9,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -2167,7 +2281,7 @@
   },
   "apple-m3-ultra-256gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.6,
@@ -2226,6 +2340,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.9,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -2245,7 +2365,7 @@
   },
   "apple-m3-ultra-512gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 98.6,
@@ -2304,6 +2424,12 @@
     "google/gemma-4-31B-it": {
      "score": 86.9,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -2467,7 +2593,7 @@
   },
   "apple-m4-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 82.5,
@@ -2540,6 +2666,12 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 51.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
@@ -2623,7 +2755,7 @@
   },
   "apple-m4-pro-48gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 86.0,
@@ -2696,12 +2828,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 68.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
     }
    }
   },
   "apple-m4-pro-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 86.0,
@@ -2757,6 +2895,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -2779,7 +2923,7 @@
   },
   "apple-m4-max-32gpu-36gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 89.6,
@@ -2847,6 +2991,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 75.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -2857,7 +3007,7 @@
   },
   "apple-m4-max-40gpu-48gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 94.3,
@@ -2925,6 +3075,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -2935,7 +3091,7 @@
   },
   "apple-m4-max-40gpu-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 94.3,
@@ -2991,6 +3147,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "google/gemma-4-31B-it": {
      "score": 80.5,
      "use_case": "Multimodal, vision and text",
@@ -3013,7 +3175,7 @@
   },
   "apple-m4-max-40gpu-128gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 94.3,
@@ -3072,6 +3234,12 @@
     "google/gemma-4-31B-it": {
      "score": 84.6,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -3235,7 +3403,7 @@
   },
   "apple-m5-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 83.3,
@@ -3308,6 +3476,12 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 54.1,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   },
@@ -3391,7 +3565,7 @@
   },
   "apple-m5-pro-48gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 86.8,
@@ -3464,12 +3638,18 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 71.1,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
     }
    }
   },
   "apple-m5-pro-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 86.8,
@@ -3525,6 +3705,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -3547,7 +3733,7 @@
   },
   "apple-m5-max-32gpu-36gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 91.3,
@@ -3615,6 +3801,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 75.9,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -3625,7 +3817,7 @@
   },
   "apple-m5-max-40gpu-48gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 95.5,
@@ -3693,6 +3885,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 76.0,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "Qwen/Qwen3.5-0.8B": {
      "score": 72.8,
      "use_case": "Multimodal, vision and text",
@@ -3703,7 +3901,7 @@
   },
   "apple-m5-max-40gpu-64gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 95.5,
@@ -3759,6 +3957,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 82.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-4bit"
+    },
     "google/gemma-4-31B-it": {
      "score": 81.1,
      "use_case": "Multimodal, vision and text",
@@ -3781,7 +3985,7 @@
   },
   "apple-m5-max-40gpu-128gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-E4B-it": {
      "score": 95.5,
@@ -3843,6 +4047,12 @@
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
     "Qwen/Qwen3.5-2B": {
      "score": 80.3,
      "use_case": "Multimodal, vision and text",
@@ -3859,7 +4069,7 @@
   },
   "apple-m5-ultra-96gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 99.8,
@@ -3918,6 +4128,12 @@
     "Qwen/Qwen3.5-35B-A3B": {
      "score": 87.8,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 81.9,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -3937,7 +4153,7 @@
   },
   "apple-m5-ultra-256gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 99.8,
@@ -3996,6 +4212,12 @@
     "Qwen/Qwen3.5-35B-A3B": {
      "score": 87.8,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -4015,7 +4237,7 @@
   },
   "apple-m5-ultra-512gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 99.8,
@@ -4074,6 +4296,12 @@
     "Qwen/Qwen3.5-35B-A3B": {
      "score": 87.8,
      "use_case": "Multimodal, vision and text",
+     "runtime": "mlx",
+     "best_quant": "mlx-8bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 84.3,
+     "use_case": "General text generation",
      "runtime": "mlx",
      "best_quant": "mlx-8bit"
     },
@@ -4237,7 +4465,7 @@
   },
   "apple-m6-32gb": {
    "ok": true,
-   "scored": 12,
+   "scored": 13,
    "models": {
     "google/gemma-4-12B-it": {
      "score": 83.7,
@@ -4310,6 +4538,12 @@
      "use_case": "Multimodal, vision and text",
      "runtime": "mlx",
      "best_quant": "mlx-4bit"
+    },
+    "Qwen/Qwen4-35B-A3B": {
+     "score": 55.5,
+     "use_case": "General text generation",
+     "runtime": "mlx",
+     "best_quant": "Q2_K"
     }
    }
   }

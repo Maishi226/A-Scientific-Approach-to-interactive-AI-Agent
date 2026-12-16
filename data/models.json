@@ -1,15 +1,16 @@
 {
- "version": "2026-12-09",
- "description": "Curated list of models from major publishers that are available in Ollama. 'name' is llmfit's name (used only to match llmfit's ranking). Which release a model is comes from the Ollama file (what a user downloads); its official facts come from HuggingFace: 'hf_name' (official name), 'provider' (the HuggingFace account that published it) and 'parameter_count' (exact count from HuggingFace; for 3 models HuggingFace has none and Ollama's size is used, see 'parameter_count_source'). All 128 checked on 2026-12-10 with experiments/models_json_build/verify_models.py (report: verify_report.csv). 'family' and 'gguf_sources' come from llmfit 1.1.22 and 'family' is used only for search; 'gguf_sources' is not used at the moment. Removed on 2026-12-10 because they could not be checked or were wrong: release_date, license, is_moe, params_b, use_case. context_length, download_gb and everything in 'ctx' are ours: read from the Ollama registry, measured, or written by hand (see 'sources').",
+ "version": "2026-12-16",
+ "description": "Curated list of models from major publishers that are available in Ollama. 'name' is llmfit's name (used only to match llmfit's ranking). Which release a model is comes from the Ollama file (what a user downloads); its official facts come from HuggingFace: 'hf_name' (official name), 'provider' (the HuggingFace account that published it) and 'parameter_count' (exact count from HuggingFace; for 3 models HuggingFace has none and Ollama's size is used, see 'parameter_count_source'). All 129 checked on 2026-12-16 with experiments/models_json_build/verify_models.py (report: verify_report.csv). 'family' and 'gguf_sources' come from llmfit 1.1.22 and 'family' is used only for search; 'gguf_sources' is not used at the moment. Removed on 2026-12-10 because they could not be checked or were wrong: release_date, license, is_moe, params_b, use_case. context_length, download_gb and everything in 'ctx' are ours: read from the Ollama registry, measured, or written by hand (see 'sources').",
  "sources": {
   "llmfit": "llmfit 1.1.22 `llmfit list --json` + `llmfit info <name> --json` (ollama_name, gguf_sources)",
   "manual": "Ollama names added or corrected by hand, checked on ollama.com/library on 2026-12-09",
   "ollama_registry": "download size (weights + vision projector) and KV layout read from registry.ollama.ai with this project's ollama_registry.py on 2026-12-09",
   "ollama_registry_mlx": "For the 12 names that have both a GGUF and an MLX build, both were read on 2026-12-09 (experiments/models_json_build/ollama_sizes_mlx.py). Top-level download_gb, ctx.runner, ctx.kv_layout use the MLX build, because that is what Ollama downloads on a Mac; download_gb for MLX = all layers, as `ollama list` shows.",
   "build_scripts": "experiments/models_json_build/ (scripts and their outputs)",
-  "hf_name": "HuggingFace API (huggingface.co/api/models); hf_name, provider and parameter_count checked for all 128 models on 2026-12-10 with experiments/models_json_build/verify_models.py (128 of 128 passed); 3 names corrected by hand to the release Ollama serves (see hf_name_note)"
+  "hf_name": "HuggingFace API (huggingface.co/api/models); hf_name, provider and parameter_count checked for all 129 models on 2026-12-16 with experiments/models_json_build/verify_models.py (129 of 129 passed); 3 names corrected by hand to the release Ollama serves (see hf_name_note)",
+  "added_2026_12_16": "qwen4:35b-a3b: sizes and KV layouts of both builds read from registry.ollama.ai with experiments/models_json_build/ollama_sizes_mlx.py; hf_name, provider and parameter_count from the HuggingFace API; not in llmfit 1.1.22's built-in catalog, scored after `llmfit update` on 2026-12-16"
  },
- "count": 128,
+ "count": 129,
  "models": [
   {
    "name": "CohereForAI/c4ai-command-r-v01",
@@ -5454,6 +5455,81 @@
     "mac_build": "mlx"
    },
    "download_gb": 21.9
+  },
+  {
+   "name": "Qwen/Qwen4-35B-A3B",
+   "hf_name": "Qwen/Qwen4-35B-A3B",
+   "provider": "Qwen",
+   "family": "qwen",
+   "parameter_count": "56.82B",
+   "parameter_count_source": "huggingface",
+   "context_length": 1048576,
+   "ollama_name": "qwen4:35b-a3b",
+   "gguf_sources": [
+    "unsloth/Qwen4-35B-A3B-GGUF"
+   ],
+   "ctx": {
+    "source": "manual",
+    "kv_layout": {
+     "full": 10240,
+     "swa": 0,
+     "window": 0,
+     "n_full": 10,
+     "n_swa": 0,
+     "n_fixed": 30,
+     "native": 1048576,
+     "note": ""
+    },
+    "measured": [],
+    "ruler_effective": null,
+    "checked": false,
+    "notes": "Needs Ollama 0.40.21 or later. On Apple Silicon, Ollama downloads the MLX build of this name. Both builds are under ctx.variants. MLX memory grows with the tokens in the conversation and is not predicted by this tool. The weights include an n-gram table of about 20B parameters (that is why the count is 56.82B, not 35B); it may not all be loaded into GPU memory, so the fit check may be too strict. Not measured by us.",
+    "runner": "mlx",
+    "ollama_variants": [
+     "mlx",
+     "llamacpp"
+    ],
+    "weights_gib": 34.15,
+    "projector_gib": 0.0,
+    "native_context": 1048576,
+    "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-16",
+    "variants": {
+     "mlx": {
+      "total_gb": 36.68,
+      "weights_gib": 34.15,
+      "projector_gib": 0.0,
+      "native_context": 1048576,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 0,
+       "window": 0,
+       "n_full": 10,
+       "n_swa": 0,
+       "n_fixed": 30,
+       "native": 1048576,
+       "note": ""
+      }
+     },
+     "llamacpp": {
+      "total_gb": 36.98,
+      "weights_gib": 33.6,
+      "projector_gib": 0.84,
+      "native_context": 1048576,
+      "kv_layout": {
+       "full": 10240,
+       "swa": 0,
+       "window": 0,
+       "n_full": 10,
+       "n_swa": 0,
+       "n_fixed": 31,
+       "native": 1048576,
+       "note": ""
+      }
+     }
+    },
+    "mac_build": "mlx"
+   },
+   "download_gb": 36.7
   },
   {
    "name": "Qwen/Qwen2.5-72B-Instruct",
