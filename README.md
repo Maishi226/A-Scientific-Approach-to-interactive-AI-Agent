@@ -43,7 +43,8 @@ enough for your task and no bigger.
    Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
    context, with two rankings side by side for this Mac: **our score** (benchmark quality first, speed
    only counts when a model is too slow; see [`model_rank/`](model_rank/)) and the score of
-   [llmfit](https://github.com/AlexsJones/llmfit). Click a score column to order by it. Each row shows the
+   [llmfit](https://github.com/AlexsJones/llmfit). Models are ordered by our score; llmfit's score and rank
+   are shown for comparison. Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
 

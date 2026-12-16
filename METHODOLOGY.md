@@ -15,7 +15,7 @@ ones.
 
 ## Ranking: ours and llmfit's
 
-The website shows two rankings side by side. **Our score** is made by [`model_rank/`](model_rank/)
+The website orders models by **our score** and shows llmfit's score and rank beside it for comparison. Our score is made by [`model_rank/`](model_rank/)
 (its README has the full method and known limitations): quality from public benchmark results merged
 by [whichllm](https://github.com/Andyyyy64/whichllm) (Artificial Analysis and LiveBench; the frozen Open
 LLM Leaderboard and Chatbot Arena for older models), with whichllm's quality formula (evidence weights,

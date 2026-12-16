@@ -187,9 +187,7 @@
   .fl th.score, .fl td.score { text-align: center; }
   .fl .rank { font-size: 11px; font-weight: 600; color: var(--muted); }
   .fl .nobench { font-weight: 400; font-size: 11px; white-space: nowrap; }
-  .sorthead { background: none; border: none; padding: 0; font: inherit; color: inherit; text-transform: inherit;
-              letter-spacing: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-  .sorthead.on { color: var(--accent); text-decoration: none; }
+  .fl th.sorted { color: var(--accent); }
   .fl td.score { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
   .model-head a.btn { text-decoration: none; white-space: nowrap; }
   /* inputs */
@@ -337,10 +335,11 @@
   <section class="card" id="fl-card">
     <h2><span class="step">2</span><span class="en">Models that fit this Mac</span><span class="zh">这台 Mac 装得下的模型</span></h2>
     <p class="sub en">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
-       that Ollama can download. Whether a model fits is checked with this tool's own memory formula. Two rankings
-       side by side: <strong>our score</strong> (benchmark results first, speed only counts when a model is too slow)
-       and <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>'s score. You choose what to download.</p>
-    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断。两个排名并排显示：<strong>我们的评分</strong>（以榜单成绩为主，速度只在太慢时才扣分）和 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> 的评分。下载哪个由你决定。</p>
+       that Ollama can download. Whether a model fits is checked with this tool's own memory formula. Models are
+       ordered by <strong>our score</strong> (benchmark results first, speed only counts when a model is too slow);
+       <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>'s score and rank are
+       shown beside it for comparison. You choose what to download.</p>
+    <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断。模型按<strong>我们的评分</strong>排序（以榜单成绩为主，速度只在太慢时才扣分）；旁边列出 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> 的评分和名次，方便对比。下载哪个由你决定。</p>
     <p class="muted" id="fl-choose"><span class="en">Choose your Mac above first.</span><span class="zh">请先在上面选择你的 Mac。</span></p>
     <div class="hidden" id="fl-body">
       <div id="fl-status" class="small muted"></div>

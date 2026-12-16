@@ -144,7 +144,7 @@ function renderFitList() {
   const lfRank = {};
   d.models.forEach((m, i) => { if (m.score != null) lfRank[m.ollama_name] = i + 1; });
   const ourOf = (m) => (ours && ours.ranked[m.ollama_name]) || null;          // [rank, score]
-  const sortOurs = !!ours && state.sortBy !== "llmfit";
+  const sortOurs = !!ours;                                 // our score decides the order; llmfit's is shown beside it
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
   let status = L(
@@ -157,10 +157,11 @@ function renderFitList() {
                                       "<strong>这台 Mac 还没有排名。</strong>模型按大小排列。")}</div>`;
   } else {
     status += sortOurs
-      ? L(" Ordered by our score. Click a score column to change the order.",
-          " 按我们的评分排序。点击评分那一列的标题可以换一种排序。")
-      : L(" Ordered by llmfit's score. Click a score column to change the order.",
-          " 按 llmfit 的评分排序。点击评分那一列的标题可以换一种排序。");
+      ? (ranking ? L(" Ordered by our score; llmfit's score and rank are shown beside it for comparison.",
+                     " 按我们的评分排序；旁边列出 llmfit 的评分和名次，方便对比。")
+                 : L(" Ordered by our score.", " 按我们的评分排序。"))
+      : L(" Ordered by llmfit's score (we have no score for this Mac yet).",
+          " 按 llmfit 的评分排序（这台 Mac 还没有我们的评分）。");
   }
   $("fl-status").innerHTML = status;
 
@@ -185,9 +186,7 @@ function renderFitList() {
       L("No model in our list fits this Mac.", "我们列表里没有装得下这台 Mac 的模型。")}</td></tr></tbody>`;
     return;
   }
-  const sortHead = (key, label, on) =>
-    `<th class="score"><button type="button" class="sorthead${on ? " on" : ""}" data-sort="${key}"
-       title="${esc(L("Order by this score", "按这个评分排序"))}">${label}${on ? " &#9660;" : ""}</button></th>`;
+  const sortHead = (key, label, on) => `<th class="score${on ? " sorted" : ""}">${label}${on ? " &#9660;" : ""}</th>`;
   let html = `<thead><tr>` +
              (ours ? sortHead("ours", L("Our score", "我们的评分"), sortOurs) : "") +
              (ranking ? sortHead("llmfit", L("llmfit score", "llmfit 评分"), !sortOurs) : "") +
@@ -228,11 +227,7 @@ function renderFitList() {
 $("fl-table").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  if (btn.dataset.sort) {
-    state.sortBy = btn.dataset.sort;
-    store("ctx_tool_sort", state.sortBy);
-    renderFitList();
-  } else if (btn.dataset.use) {
+  if (btn.dataset.use) {
     $("model").value = btn.dataset.use;
     state.need = null; $("need").value = "";
     renderPlan();
@@ -587,7 +582,6 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
     state.macs = macs;
     state.rankings = rankings;
     state.ours = await getJSON("data/our_rankings.json", true);
-    state.sortBy = recall("ctx_tool_sort") || "ours";
     setupMacPicker(false);
     if (!state.config) renderAll();
   } catch (e) {
