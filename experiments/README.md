@@ -1,3 +1,5 @@
+English | [中文](README.zh-CN.md)
+
 # Experiments
 
 Raw data and scripts behind the "measured" statements in Local Model Config Helper. Every experiment ran on **one Mac:

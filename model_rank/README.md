@@ -1,3 +1,5 @@
+English | [中文](README.zh-CN.md)
+
 # model_rank
 
 Our own ranking of local models for each Mac. It lives in the `model_rank/` folder of Local Model Config
@@ -96,13 +98,13 @@ speed factor = 1 at 8 tok/s or more (no bonus), sqrt(tok/s / 8) below (whichllm'
   (min -0.64, max 0.32).
 - Apple M4 16 GB (74 ranked, 9 not ranked), llmfit's top 10 -> our rank: deepseek-r1:7b 1 -> 48,
   llama3.2:1b 2 -> 63, deepseek-r1:8b 3 -> 36, qwen2:1.5b 4 -> 66, gemma4:12b 5 -> 1.
-  Our top 3: gemma4:12b (MLX and llama.cpp), qwen3.5:9b.
+  Our top 3: gemma4:12b (MLX and llama.cpp), falcon3:7b (see limitation 1).
 - Qwen 3.5 0.8B is below Gemma 4 12B on every Mac where both fit (110 of 110 pairs).
 
 ## Known limitations (to work on together; nothing here is decided yet)
 
 ### 1. Frozen leaderboard scores can lift older models
-- **What we see:** falcon3:7b has a benchmark of 54.6, higher than gemma4:12b (53.6). It is #5 on the
+- **What we see:** falcon3:7b has a benchmark of 54.6, higher than gemma4:12b (53.6). It is #3 on the
   Apple M4 16 GB for us and #74 for llmfit.
 - **Why:** Falcon3-7B is in neither Artificial Analysis nor LiveBench, so its score most likely comes from
   the frozen Open LLM Leaderboard v2 (2024 questions). whichllm puts that board on its general scale with

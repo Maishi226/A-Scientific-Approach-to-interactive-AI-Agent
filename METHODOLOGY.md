@@ -1,3 +1,5 @@
+English | [中文](METHODOLOGY.zh-CN.md)
+
 # Local Model Config Helper · Methodology
 
 How Local Model Config Helper decides what fits, where every number comes from, and what is assumed. For what the tool
@@ -121,7 +123,7 @@ Known issue: where llmfit's `name` belongs to an older release than the one Olla
 
 ## How it works
 
-- **Who decides what.** llmfit only ranks the models (its score). Whether a model fits is decided by
+- **Who decides what.** The order comes from our own score (`model_rank/`); llmfit's score is shown beside it for comparison. Neither ranking decides fit. Whether a model fits is decided by
   Local Model Config Helper's own formula, against the GPU-usable memory (about 74% of the Mac's memory).
 - **Model details** (size, layers, maximum context) come from `data/models.json`, read from the files
   Ollama serves. Models outside that list (e.g. `hf.co/...`) are not covered.
@@ -212,6 +214,7 @@ The website code does not change when the data changes. Edit the files in `data/
 |---|---|
 | A new Mac (`data/mac_hardware/mac_chips.json`) | `python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`, then the two lines below |
 | New or changed models (`data/models.json`), or a new llmfit version | `python3 tools/rank_all_macs.py` once on Linux and once on a Mac (same llmfit version), then `python3 tools/rank_all_macs.py --merge`, then the line below |
+| New or changed models, or a newer whichllm benchmark index (our score) | in `model_rank/`: `python3 tools/fetch_quant.py` if models changed, then `python3 rank.py` and `python3 compare.py` (see [`model_rank/README.md`](model_rank/README.md)), then the line below |
 | Always, last | `python3 tools/build_site.py` (copies `data/` into `docs/data/`) |
 
 After a change to the formulas, run `python3 tools/check_calc.py`: it checks that the website's

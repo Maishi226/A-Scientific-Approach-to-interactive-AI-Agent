@@ -1,3 +1,5 @@
+English | [中文](README.zh-CN.md)
+
 # Mac hardware profiles for llmfit
 
 One [llmfit](https://github.com/AlexsJones/llmfit) hardware profile per Apple silicon Mac configuration
