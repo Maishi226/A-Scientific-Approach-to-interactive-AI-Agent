@@ -71,7 +71,7 @@ quality = (benchmark x evidence weight + size score) x (1 - quantization penalty
 | part | value |
 |---|---|
 | benchmark | whichllm's merged general score: Artificial Analysis Intelligence Index and LiveBench averaged on AA's scale; the frozen Open LLM Leaderboard v2 and Chatbot Arena only for models nothing current covers. Looked up with whichllm's own matcher for the HuggingFace name and ctx_tool's GGUF source repos (best evidence wins). |
-| no evidence, known base (option B) | 14 entries without benchmark evidence inherit the score of the model the publisher says they were built from (`data/base_models.json`, with sources): e.g. deepseek-r1:8b -> Qwen3-8B, Qwen-VL models -> their Qwen text model, phi4-reasoning -> phi-4, exaone-deep -> EXAONE 3.5. whichllm's "base model" evidence: weight 0.55, discount x0.78. |
+| no evidence, known base (option B) | 13 entries without benchmark evidence inherit the score of the model the publisher says they were built from (`data/base_models.json`, with sources): e.g. deepseek-r1:8b -> Qwen3-8B, Qwen-VL models -> their Qwen text model, phi4-reasoning -> phi-4, exaone-deep -> EXAONE 3.5. whichllm's "base model" evidence: weight 0.55, discount x0.78. |
 | evidence weight / discount | direct 0.62 / x1; variant 0.50, base model 0.55, same-line interpolation 0.40 / x0.78; self-reported 0.30 / x0.55; none 0 / x0.55 |
 | size score | 4.2 x log2(parameters in B) + 9, at most 35 (total parameters, also for MoE) |
 | quantization penalty | whichllm's table for the entry's real type from the Ollama registry (`data/ollama_quant.json`), e.g. Q4_K_M 5 %, Q4_0 6 %, Q8_0 1 %, NVFP4 5 %; inferred from size only when the type is unknown |
@@ -88,16 +88,18 @@ Efficiency is calibrated on an Apple M4 16 GB (120 GB/s) from 6 measured models
 (`data/speed_measurements_m4_16gb.csv`, medians of ctx_tool's week 3 experiments, 100 % GPU):
 llama.cpp 0.677 (range 0.495-0.732), MLX 1.455 (range 0.935-1.46).
 
-speed factor = 1 at 8 tok/s or more (no bonus), sqrt(tok/s / 8) below (whichllm's slow-model scaling).
+speed factor = 1 at 8 tok/s or more (no bonus), tok/s / 8 below (linear; changed 2026-12-16 from whichllm's
+sqrt(tok/s / 8), which was too mild: on an Apple M4 24 GB, qwen3.8:27b-q4_K_M at an estimated 4.8 tok/s kept
+77 % of its quality and ranked #1).
 
 ## Results (2026-12-16) — `output/comparison.md`
 
-- 142 Ollama entries (129 different models): benchmark evidence direct 105, base model 14,
-  same-line interpolation 11, variant 1, none 11 (entries; not ranked).
-- Our ranking and llmfit's barely agree: Spearman rank correlation over 58 Macs mean 0.04
-  (min -0.64, max 0.32).
+- 142 Ollama entries (129 different models): benchmark evidence direct 105, base model 13,
+  same-line interpolation 11, variant 1, none 12 (entries; not ranked).
+- Our ranking and llmfit's barely agree: Spearman rank correlation over 58 Macs mean 0.05
+  (min -0.64, max 0.33).
 - Apple M4 16 GB (74 ranked, 9 not ranked), llmfit's top 10 -> our rank: deepseek-r1:7b 1 -> 48,
-  llama3.2:1b 2 -> 63, deepseek-r1:8b 3 -> 36, qwen2:1.5b 4 -> 66, gemma4:12b 5 -> 1.
+  llama3.2:1b 2 -> 63, deepseek-r1:8b 3 -> 37, qwen2:1.5b 4 -> 66, gemma4:12b 5 -> 1.
   Our top 3: gemma4:12b (MLX and llama.cpp), falcon3:7b (see limitation 1).
 - Qwen 3.5 0.8B is below Gemma 4 12B on every Mac where both fit (110 of 110 pairs).
 
@@ -105,7 +107,7 @@ speed factor = 1 at 8 tok/s or more (no bonus), sqrt(tok/s / 8) below (whichllm'
 
 ### 1. Frozen leaderboard scores can lift older models
 - **What we see:** falcon3:7b has a benchmark of 54.6, higher than gemma4:12b (53.6). It is #3 on the
-  Apple M4 16 GB for us and #74 for llmfit.
+  Apple M4 16 GB for us and #66 for llmfit, and #1 for us on the 8 GB M1, M2 and M3.
 - **Why:** Falcon3-7B is in neither Artificial Analysis nor LiveBench, so its score most likely comes from
   the frozen Open LLM Leaderboard v2 (2024 questions). whichllm puts that board on its general scale with
   its own rule (OLLB average / 52 x 100, capped at 78, then a recency factor for old lines), which is a
@@ -138,7 +140,7 @@ speed factor = 1 at 8 tok/s or more (no bonus), sqrt(tok/s / 8) below (whichllm'
 - whichllm has no 8-bit MX entry: mxfp8 is mapped to FP8 (2 %).
 
 ### 4. A base model's score is only a stand-in (option B)
-- **What:** 14 entries use the score of the model the publisher says they were built from
+- **What:** 13 entries use the score of the model the publisher says they were built from
   (deepseek-r1:8b -> Qwen3-8B, Qwen-VL -> their Qwen text model, phi4-reasoning -> phi-4, ...).
 - **Why it matters:** these models were trained further. Reasoning models are often better at maths
   and worse or more verbose at chat; vision models add image skills and may change text skills.
@@ -157,7 +159,10 @@ speed factor = 1 at 8 tok/s or more (no bonus), sqrt(tok/s / 8) below (whichllm'
 
 ### Other
 - The benchmark data is whichllm's index of 2026-12-15; newer models need a new index file.
-- 11 entries have no benchmark data at all and are not ranked (option C).
+- 12 entries have no benchmark data at all and are not ranked (option C).
+- Looked up by `hf_name` (the release Ollama serves), not llmfit's `name` (fixed 2026-12-16): llmfit's
+  name points to an older release for phi3 / phi3:14b (4k instead of 128k) and command-r (v01 instead
+  of 08-2024). phi3 and phi3:14b now use their 128k results; command-r 08-2024 has no benchmark result.
 
 ## Files
 

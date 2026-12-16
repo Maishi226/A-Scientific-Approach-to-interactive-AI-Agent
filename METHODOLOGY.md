@@ -23,7 +23,7 @@ by [whichllm](https://github.com/Andyyyy64/whichllm) (Artificial Analysis and Li
 LLM Leaderboard and Chatbot Arena for older models), with whichllm's quality formula (evidence weights,
 model size, the real quantization type of the Ollama download); speed only lowers the score below an
 estimated 8 tokens per second; models without benchmark evidence are listed but not scored. Over the
-58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.03;
+58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.05;
 `model_rank/output/comparison.md`). The rest of this section is about llmfit.
 
 
@@ -119,7 +119,8 @@ the check did find 6 wrong parameter counts (e.g. llama3.2:1b is 1.24B, not 1.5B
 has been**. `ctx.ruler_effective` is empty for every model.
 
 Known issue: where llmfit's `name` belongs to an older release than the one Ollama serves
-(command-r, phi3, phi3:14b), llmfit's score on page 1 is for that older release.
+(command-r, phi3, phi3:14b), llmfit's score on page 1 is for that older release. Our own score looks results up by `hf_name`
+and is not affected.
 
 ## How it works
 
@@ -165,15 +166,22 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   and 0.5625 bytes per value instead of 2 for f16), so the KV cache itself should be right, but whether
   Ollama uses extra memory with these settings (it also needs Flash Attention) has not been tested.
   The website recommends them only when the default f16 does not fit, and always says
-  that Ollama must be restarted with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=...`.
+  that Ollama must be restarted with these settings: on macOS with `launchctl setenv OLLAMA_FLASH_ATTENTION 1`
+  and `launchctl setenv OLLAMA_KV_CACHE_TYPE ...`, then quitting and reopening the Ollama app (Ollama's FAQ),
+  not by running `ollama serve` next to the app.
 - **Default settings were tested on one model only** (Gemma 4 12B, 16 GB Mac, 2026-12-03): with nothing
   set, the Ollama llama.cpp build used num_ctx 4,096 and refused ~6,900- and ~20,700-token inputs with
   an error; with num_ctx 32,768 it answered all questions correctly; the MLX build answered all of them
-  with nothing set. The default may differ with other Ollama versions or Macs. Data:
+  with nothing set. The default may differ with other Ollama versions or Macs: Ollama's documentation now
+  chooses it from the GPU memory (under 24 GiB 4K, 24 to 48 GiB 32K, 48 GiB or more 256K), while its FAQ
+  still says 4,096. On a Mac with 36 GB or more a default that is too big, not too small, may be the risk;
+  page 2 says so for the chosen Mac. Not measured. Data:
   `experiments/week4_runner_defaults_gemma4-12b/`.
 - **With MLX models you don't need to worry about num_ctx.** Ollama's MLX engine does not use it
   (measured: a ~4,000-token input sent with num_ctx 2048 was read whole by all three models), and memory
   grows only with the text actually in the conversation. So Local Model Config Helper recommends no num_ctx for them.
+  But long inputs still cost memory and time: gemma4:12b took about 7.5 minutes before answering a
+  ~32,750-token input, and its memory grew from 7.7 to 9.2 GiB (`experiments/calibration/`); page 2 says so.
 - For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
   Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
   these with "≥".

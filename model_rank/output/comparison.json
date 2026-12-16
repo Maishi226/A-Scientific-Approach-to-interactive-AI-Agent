@@ -3,42 +3,42 @@
   "apple-m1-8gb": {
    "ranked_by_us": 47,
    "ranked_by_both": 46,
-   "spearman": -0.591
+   "spearman": -0.592
   },
   "apple-m1-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.073
+   "spearman": -0.105
   },
   "apple-m1-pro-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.006
-  },
-  "apple-m1-pro-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
    "spearman": -0.02
   },
+  "apple-m1-pro-32gb": {
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.001
+  },
   "apple-m1-max-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
-   "spearman": 0.142
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.152
   },
   "apple-m1-max-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.151
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.192
   },
   "apple-m1-ultra-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.191
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.208
   },
   "apple-m1-ultra-128gb": {
-   "ranked_by_us": 122,
-   "ranked_by_both": 121,
-   "spearman": 0.157
+   "ranked_by_us": 121,
+   "ranked_by_both": 120,
+   "spearman": 0.174
   },
   "apple-m2-8gb": {
    "ranked_by_us": 47,
@@ -48,52 +48,52 @@
   "apple-m2-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.121
+   "spearman": -0.137
   },
   "apple-m2-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": -0.046
+   "spearman": -0.036
   },
   "apple-m2-pro-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.006
-  },
-  "apple-m2-pro-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
    "spearman": -0.02
   },
+  "apple-m2-pro-32gb": {
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.001
+  },
   "apple-m2-max-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
-   "spearman": 0.142
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.152
   },
   "apple-m2-max-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.151
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.192
   },
   "apple-m2-max-96gb": {
-   "ranked_by_us": 119,
-   "ranked_by_both": 118,
-   "spearman": 0.188
+   "ranked_by_us": 118,
+   "ranked_by_both": 117,
+   "spearman": 0.247
   },
   "apple-m2-ultra-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.191
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.208
   },
   "apple-m2-ultra-128gb": {
-   "ranked_by_us": 122,
-   "ranked_by_both": 121,
-   "spearman": 0.157
+   "ranked_by_us": 121,
+   "ranked_by_both": 120,
+   "spearman": 0.174
   },
   "apple-m2-ultra-192gb": {
-   "ranked_by_us": 123,
-   "ranked_by_both": 122,
-   "spearman": 0.145
+   "ranked_by_us": 122,
+   "ranked_by_both": 121,
+   "spearman": 0.161
   },
   "apple-m3-8gb": {
    "ranked_by_us": 47,
@@ -103,199 +103,199 @@
   "apple-m3-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.121
+   "spearman": -0.137
   },
   "apple-m3-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": -0.046
+   "spearman": -0.036
   },
   "apple-m3-pro-18gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.066
+   "spearman": -0.08
   },
   "apple-m3-pro-36gb": {
-   "ranked_by_us": 106,
-   "ranked_by_both": 106,
-   "spearman": -0.018
+   "ranked_by_us": 105,
+   "ranked_by_both": 105,
+   "spearman": 0.007
   },
   "apple-m3-max-30gpu-36gb": {
-   "ranked_by_us": 106,
-   "ranked_by_both": 106,
-   "spearman": 0.03
+   "ranked_by_us": 105,
+   "ranked_by_both": 105,
+   "spearman": 0.036
   },
   "apple-m3-max-30gpu-96gb": {
-   "ranked_by_us": 119,
-   "ranked_by_both": 118,
-   "spearman": 0.128
+   "ranked_by_us": 118,
+   "ranked_by_both": 117,
+   "spearman": 0.201
   },
   "apple-m3-max-40gpu-48gb": {
-   "ranked_by_us": 108,
-   "ranked_by_both": 108,
-   "spearman": 0.114
+   "ranked_by_us": 107,
+   "ranked_by_both": 107,
+   "spearman": 0.123
   },
   "apple-m3-max-40gpu-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.151
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.192
   },
   "apple-m3-max-40gpu-128gb": {
+   "ranked_by_us": 121,
+   "ranked_by_both": 120,
+   "spearman": 0.26
+  },
+  "apple-m3-ultra-96gb": {
+   "ranked_by_us": 118,
+   "ranked_by_both": 117,
+   "spearman": 0.195
+  },
+  "apple-m3-ultra-256gb": {
    "ranked_by_us": 122,
    "ranked_by_both": 121,
    "spearman": 0.189
   },
-  "apple-m3-ultra-96gb": {
-   "ranked_by_us": 119,
-   "ranked_by_both": 118,
-   "spearman": 0.181
-  },
-  "apple-m3-ultra-256gb": {
-   "ranked_by_us": 123,
-   "ranked_by_both": 122,
-   "spearman": 0.173
-  },
   "apple-m3-ultra-512gb": {
-   "ranked_by_us": 125,
-   "ranked_by_both": 123,
-   "spearman": 0.205
+   "ranked_by_us": 124,
+   "ranked_by_both": 122,
+   "spearman": 0.222
   },
   "apple-m4-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.171
+   "spearman": -0.182
   },
   "apple-m4-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": -0.103
+   "spearman": -0.087
   },
   "apple-m4-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
-   "spearman": 0.016
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.047
   },
   "apple-m4-pro-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": 0.025
+   "spearman": 0.005
   },
   "apple-m4-pro-48gb": {
-   "ranked_by_us": 108,
-   "ranked_by_both": 108,
-   "spearman": -0.025
+   "ranked_by_us": 107,
+   "ranked_by_both": 107,
+   "spearman": -0.021
   },
   "apple-m4-pro-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.069
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.133
   },
   "apple-m4-max-32gpu-36gb": {
-   "ranked_by_us": 106,
-   "ranked_by_both": 106,
-   "spearman": 0.146
+   "ranked_by_us": 105,
+   "ranked_by_both": 105,
+   "spearman": 0.156
   },
   "apple-m4-max-40gpu-48gb": {
-   "ranked_by_us": 108,
-   "ranked_by_both": 108,
-   "spearman": 0.153
+   "ranked_by_us": 107,
+   "ranked_by_both": 107,
+   "spearman": 0.165
   },
   "apple-m4-max-40gpu-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.124
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.134
   },
   "apple-m4-max-40gpu-128gb": {
-   "ranked_by_us": 122,
-   "ranked_by_both": 121,
-   "spearman": 0.122
+   "ranked_by_us": 121,
+   "ranked_by_both": 120,
+   "spearman": 0.156
   },
   "apple-m5-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.142
+   "spearman": -0.152
   },
   "apple-m5-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": -0.116
+   "spearman": -0.111
   },
   "apple-m5-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
-   "spearman": -0.022
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": 0.006
   },
   "apple-m5-pro-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": 0.086
+   "spearman": 0.067
   },
   "apple-m5-pro-48gb": {
-   "ranked_by_us": 108,
-   "ranked_by_both": 108,
-   "spearman": 0.009
+   "ranked_by_us": 107,
+   "ranked_by_both": 107,
+   "spearman": 0.014
   },
   "apple-m5-pro-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.095
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.152
   },
   "apple-m5-max-32gpu-36gb": {
-   "ranked_by_us": 106,
-   "ranked_by_both": 106,
-   "spearman": 0.162
+   "ranked_by_us": 105,
+   "ranked_by_both": 105,
+   "spearman": 0.174
   },
   "apple-m5-max-40gpu-48gb": {
-   "ranked_by_us": 108,
-   "ranked_by_both": 108,
-   "spearman": 0.185
+   "ranked_by_us": 107,
+   "ranked_by_both": 107,
+   "spearman": 0.2
   },
   "apple-m5-max-40gpu-64gb": {
-   "ranked_by_us": 114,
-   "ranked_by_both": 114,
-   "spearman": 0.136
+   "ranked_by_us": 113,
+   "ranked_by_both": 113,
+   "spearman": 0.147
   },
   "apple-m5-max-40gpu-128gb": {
-   "ranked_by_us": 122,
-   "ranked_by_both": 121,
-   "spearman": 0.119
+   "ranked_by_us": 121,
+   "ranked_by_both": 120,
+   "spearman": 0.147
   },
   "apple-m5-ultra-96gb": {
-   "ranked_by_us": 119,
-   "ranked_by_both": 118,
-   "spearman": 0.276
+   "ranked_by_us": 118,
+   "ranked_by_both": 117,
+   "spearman": 0.291
   },
   "apple-m5-ultra-256gb": {
-   "ranked_by_us": 123,
-   "ranked_by_both": 122,
-   "spearman": 0.284
+   "ranked_by_us": 122,
+   "ranked_by_both": 121,
+   "spearman": 0.298
   },
   "apple-m5-ultra-512gb": {
-   "ranked_by_us": 125,
-   "ranked_by_both": 123,
-   "spearman": 0.313
+   "ranked_by_us": 124,
+   "ranked_by_both": 122,
+   "spearman": 0.33
   },
   "apple-m6-16gb": {
    "ranked_by_us": 74,
    "ranked_by_both": 74,
-   "spearman": -0.142
+   "spearman": -0.152
   },
   "apple-m6-24gb": {
    "ranked_by_us": 83,
    "ranked_by_both": 83,
-   "spearman": -0.096
+   "spearman": -0.105
   },
   "apple-m6-32gb": {
-   "ranked_by_us": 105,
-   "ranked_by_both": 105,
-   "spearman": -0.023
+   "ranked_by_us": 104,
+   "ranked_by_both": 104,
+   "spearman": -0.005
   }
  },
  "spearman_summary": {
   "macs": 58,
-  "mean": 0.032,
+  "mean": 0.046,
   "min": -0.635,
-  "max": 0.313
+  "max": 0.33
  },
  "small_vs_gemma4_12b": {
   "cases": 110,
@@ -307,7 +307,7 @@
     "mac": "apple-m1-16gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 55,
+    "our_rank_small": 54,
     "our_rank_big": 1,
     "llmfit_small": 72.8,
     "llmfit_big": 77.2
@@ -316,8 +316,8 @@
     "mac": "apple-m1-16gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 54,
-    "our_rank_big": 7,
+    "our_rank_small": 53,
+    "our_rank_big": 13,
     "llmfit_small": 72.8,
     "llmfit_big": 75.3
    },
@@ -343,7 +343,7 @@
     "mac": "apple-m1-pro-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 13,
     "llmfit_small": 72.8,
     "llmfit_big": 84.3
@@ -352,7 +352,7 @@
     "mac": "apple-m1-pro-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
+    "our_rank_small": 85,
     "our_rank_big": 14,
     "llmfit_small": 72.8,
     "llmfit_big": 84.3
@@ -361,7 +361,7 @@
     "mac": "apple-m1-max-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 16,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -370,7 +370,7 @@
     "mac": "apple-m1-max-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
+    "our_rank_small": 85,
     "our_rank_big": 17,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -379,8 +379,8 @@
     "mac": "apple-m1-max-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
-    "our_rank_big": 20,
+    "our_rank_small": 95,
+    "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -388,8 +388,8 @@
     "mac": "apple-m1-max-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
-    "our_rank_big": 21,
+    "our_rank_small": 94,
+    "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -397,7 +397,7 @@
     "mac": "apple-m1-ultra-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 95,
     "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
@@ -406,7 +406,7 @@
     "mac": "apple-m1-ultra-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 94,
     "our_rank_big": 23,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
@@ -415,8 +415,8 @@
     "mac": "apple-m1-ultra-128gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 104,
-    "our_rank_big": 29,
+    "our_rank_small": 103,
+    "our_rank_big": 28,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -424,8 +424,8 @@
     "mac": "apple-m1-ultra-128gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 103,
-    "our_rank_big": 30,
+    "our_rank_small": 102,
+    "our_rank_big": 29,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -487,7 +487,7 @@
     "mac": "apple-m2-pro-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 13,
     "llmfit_small": 72.8,
     "llmfit_big": 84.3
@@ -496,7 +496,7 @@
     "mac": "apple-m2-pro-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
+    "our_rank_small": 85,
     "our_rank_big": 14,
     "llmfit_small": 72.8,
     "llmfit_big": 84.3
@@ -505,7 +505,7 @@
     "mac": "apple-m2-max-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 16,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -514,7 +514,7 @@
     "mac": "apple-m2-max-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
+    "our_rank_small": 85,
     "our_rank_big": 17,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -523,8 +523,8 @@
     "mac": "apple-m2-max-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
-    "our_rank_big": 20,
+    "our_rank_small": 95,
+    "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -532,8 +532,8 @@
     "mac": "apple-m2-max-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
-    "our_rank_big": 21,
+    "our_rank_small": 94,
+    "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -541,8 +541,8 @@
     "mac": "apple-m2-max-96gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 101,
-    "our_rank_big": 23,
+    "our_rank_small": 100,
+    "our_rank_big": 21,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -550,8 +550,8 @@
     "mac": "apple-m2-max-96gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 100,
-    "our_rank_big": 24,
+    "our_rank_small": 99,
+    "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -559,7 +559,7 @@
     "mac": "apple-m2-ultra-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 95,
     "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
@@ -568,7 +568,7 @@
     "mac": "apple-m2-ultra-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 94,
     "our_rank_big": 23,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
@@ -577,8 +577,8 @@
     "mac": "apple-m2-ultra-128gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 104,
-    "our_rank_big": 29,
+    "our_rank_small": 103,
+    "our_rank_big": 28,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -586,8 +586,8 @@
     "mac": "apple-m2-ultra-128gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 103,
-    "our_rank_big": 30,
+    "our_rank_small": 102,
+    "our_rank_big": 29,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -595,8 +595,8 @@
     "mac": "apple-m2-ultra-192gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 105,
-    "our_rank_big": 30,
+    "our_rank_small": 104,
+    "our_rank_big": 29,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -604,8 +604,8 @@
     "mac": "apple-m2-ultra-192gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 104,
-    "our_rank_big": 31,
+    "our_rank_small": 103,
+    "our_rank_big": 30,
     "llmfit_small": 72.8,
     "llmfit_big": 98.1
    },
@@ -667,8 +667,8 @@
     "mac": "apple-m3-pro-36gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 88,
-    "our_rank_big": 11,
+    "our_rank_small": 85,
+    "our_rank_big": 10,
     "llmfit_small": 72.8,
     "llmfit_big": 83.2
    },
@@ -676,8 +676,8 @@
     "mac": "apple-m3-pro-36gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 87,
-    "our_rank_big": 12,
+    "our_rank_small": 84,
+    "our_rank_big": 11,
     "llmfit_small": 72.8,
     "llmfit_big": 83.2
    },
@@ -685,7 +685,7 @@
     "mac": "apple-m3-max-30gpu-36gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 88,
+    "our_rank_small": 87,
     "our_rank_big": 16,
     "llmfit_small": 72.8,
     "llmfit_big": 86.6
@@ -694,7 +694,7 @@
     "mac": "apple-m3-max-30gpu-36gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 17,
     "llmfit_small": 72.8,
     "llmfit_big": 86.6
@@ -703,7 +703,7 @@
     "mac": "apple-m3-max-30gpu-96gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 101,
+    "our_rank_small": 97,
     "our_rank_big": 21,
     "llmfit_small": 72.8,
     "llmfit_big": 86.6
@@ -712,7 +712,7 @@
     "mac": "apple-m3-max-30gpu-96gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 100,
+    "our_rank_small": 96,
     "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 86.6
@@ -721,7 +721,7 @@
     "mac": "apple-m3-max-40gpu-48gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 90,
+    "our_rank_small": 89,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -730,7 +730,7 @@
     "mac": "apple-m3-max-40gpu-48gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 89,
+    "our_rank_small": 88,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
@@ -739,8 +739,8 @@
     "mac": "apple-m3-max-40gpu-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
-    "our_rank_big": 20,
+    "our_rank_small": 95,
+    "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -748,8 +748,8 @@
     "mac": "apple-m3-max-40gpu-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
-    "our_rank_big": 21,
+    "our_rank_small": 94,
+    "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -757,8 +757,8 @@
     "mac": "apple-m3-max-40gpu-128gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 104,
-    "our_rank_big": 25,
+    "our_rank_small": 103,
+    "our_rank_big": 23,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -766,8 +766,8 @@
     "mac": "apple-m3-max-40gpu-128gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 103,
-    "our_rank_big": 26,
+    "our_rank_small": 102,
+    "our_rank_big": 24,
     "llmfit_small": 72.8,
     "llmfit_big": 88.9
    },
@@ -775,7 +775,7 @@
     "mac": "apple-m3-ultra-96gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 101,
+    "our_rank_small": 100,
     "our_rank_big": 26,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -784,7 +784,7 @@
     "mac": "apple-m3-ultra-96gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 100,
+    "our_rank_small": 99,
     "our_rank_big": 27,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -793,7 +793,7 @@
     "mac": "apple-m3-ultra-256gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 105,
+    "our_rank_small": 104,
     "our_rank_big": 30,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -802,7 +802,7 @@
     "mac": "apple-m3-ultra-256gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 104,
+    "our_rank_small": 103,
     "our_rank_big": 31,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -811,7 +811,7 @@
     "mac": "apple-m3-ultra-512gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 106,
+    "our_rank_small": 105,
     "our_rank_big": 31,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -820,7 +820,7 @@
     "mac": "apple-m3-ultra-512gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 105,
+    "our_rank_small": 104,
     "our_rank_big": 32,
     "llmfit_small": 72.8,
     "llmfit_big": 98.6
@@ -848,7 +848,7 @@
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
     "our_rank_small": 65,
-    "our_rank_big": 3,
+    "our_rank_big": 2,
     "llmfit_small": 72.8,
     "llmfit_big": 77.9
    },
@@ -857,7 +857,7 @@
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
     "our_rank_small": 64,
-    "our_rank_big": 4,
+    "our_rank_big": 3,
     "llmfit_small": 72.8,
     "llmfit_big": 76.4
    },
@@ -865,8 +865,8 @@
     "mac": "apple-m4-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
-    "our_rank_big": 10,
+    "our_rank_small": 82,
+    "our_rank_big": 9,
     "llmfit_small": 72.8,
     "llmfit_big": 82.5
    },
@@ -874,8 +874,8 @@
     "mac": "apple-m4-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
-    "our_rank_big": 11,
+    "our_rank_small": 81,
+    "our_rank_big": 10,
     "llmfit_small": 72.8,
     "llmfit_big": 82.5
    },
@@ -901,7 +901,7 @@
     "mac": "apple-m4-pro-48gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 90,
+    "our_rank_small": 89,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 86.0
@@ -910,7 +910,7 @@
     "mac": "apple-m4-pro-48gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 89,
+    "our_rank_small": 88,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 86.0
@@ -919,7 +919,7 @@
     "mac": "apple-m4-pro-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 94,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 86.0
@@ -928,7 +928,7 @@
     "mac": "apple-m4-pro-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 93,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 86.0
@@ -937,7 +937,7 @@
     "mac": "apple-m4-max-32gpu-36gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 88,
+    "our_rank_small": 87,
     "our_rank_big": 16,
     "llmfit_small": 72.8,
     "llmfit_big": 89.2
@@ -946,7 +946,7 @@
     "mac": "apple-m4-max-32gpu-36gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 17,
     "llmfit_small": 72.8,
     "llmfit_big": 89.2
@@ -955,7 +955,7 @@
     "mac": "apple-m4-max-40gpu-48gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 90,
+    "our_rank_small": 89,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -964,7 +964,7 @@
     "mac": "apple-m4-max-40gpu-48gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 89,
+    "our_rank_small": 88,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -973,7 +973,7 @@
     "mac": "apple-m4-max-40gpu-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 95,
     "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -982,7 +982,7 @@
     "mac": "apple-m4-max-40gpu-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 94,
     "our_rank_big": 23,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -991,7 +991,7 @@
     "mac": "apple-m4-max-40gpu-128gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 104,
+    "our_rank_small": 103,
     "our_rank_big": 27,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -1000,7 +1000,7 @@
     "mac": "apple-m4-max-40gpu-128gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 103,
+    "our_rank_small": 102,
     "our_rank_big": 28,
     "llmfit_small": 72.8,
     "llmfit_big": 92.3
@@ -1028,7 +1028,7 @@
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
     "our_rank_small": 65,
-    "our_rank_big": 4,
+    "our_rank_big": 3,
     "llmfit_small": 72.8,
     "llmfit_big": 78.7
    },
@@ -1037,7 +1037,7 @@
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
     "our_rank_small": 64,
-    "our_rank_big": 5,
+    "our_rank_big": 4,
     "llmfit_small": 72.8,
     "llmfit_big": 77.2
    },
@@ -1045,8 +1045,8 @@
     "mac": "apple-m5-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
-    "our_rank_big": 11,
+    "our_rank_small": 85,
+    "our_rank_big": 10,
     "llmfit_small": 72.8,
     "llmfit_big": 83.3
    },
@@ -1054,8 +1054,8 @@
     "mac": "apple-m5-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
-    "our_rank_big": 12,
+    "our_rank_small": 84,
+    "our_rank_big": 11,
     "llmfit_small": 72.8,
     "llmfit_big": 83.3
    },
@@ -1081,7 +1081,7 @@
     "mac": "apple-m5-pro-48gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 90,
+    "our_rank_small": 89,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 86.8
@@ -1090,7 +1090,7 @@
     "mac": "apple-m5-pro-48gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 89,
+    "our_rank_small": 88,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 86.8
@@ -1099,7 +1099,7 @@
     "mac": "apple-m5-pro-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 94,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 86.8
@@ -1108,7 +1108,7 @@
     "mac": "apple-m5-pro-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 93,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 86.8
@@ -1117,7 +1117,7 @@
     "mac": "apple-m5-max-32gpu-36gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 88,
+    "our_rank_small": 87,
     "our_rank_big": 16,
     "llmfit_small": 72.8,
     "llmfit_big": 90.3
@@ -1126,7 +1126,7 @@
     "mac": "apple-m5-max-32gpu-36gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 17,
     "llmfit_small": 72.8,
     "llmfit_big": 90.3
@@ -1135,7 +1135,7 @@
     "mac": "apple-m5-max-40gpu-48gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 90,
+    "our_rank_small": 89,
     "our_rank_big": 18,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1144,7 +1144,7 @@
     "mac": "apple-m5-max-40gpu-48gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 89,
+    "our_rank_small": 88,
     "our_rank_big": 19,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1153,7 +1153,7 @@
     "mac": "apple-m5-max-40gpu-64gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 96,
+    "our_rank_small": 95,
     "our_rank_big": 22,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1162,7 +1162,7 @@
     "mac": "apple-m5-max-40gpu-64gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 95,
+    "our_rank_small": 94,
     "our_rank_big": 23,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1171,7 +1171,7 @@
     "mac": "apple-m5-max-40gpu-128gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 104,
+    "our_rank_small": 103,
     "our_rank_big": 27,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1180,7 +1180,7 @@
     "mac": "apple-m5-max-40gpu-128gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 103,
+    "our_rank_small": 102,
     "our_rank_big": 28,
     "llmfit_small": 72.8,
     "llmfit_big": 93.9
@@ -1189,7 +1189,7 @@
     "mac": "apple-m5-ultra-96gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 101,
+    "our_rank_small": 100,
     "our_rank_big": 26,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1198,7 +1198,7 @@
     "mac": "apple-m5-ultra-96gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 100,
+    "our_rank_small": 99,
     "our_rank_big": 27,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1207,7 +1207,7 @@
     "mac": "apple-m5-ultra-256gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 105,
+    "our_rank_small": 104,
     "our_rank_big": 30,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1216,7 +1216,7 @@
     "mac": "apple-m5-ultra-256gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 104,
+    "our_rank_small": 103,
     "our_rank_big": 31,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1225,7 +1225,7 @@
     "mac": "apple-m5-ultra-512gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 106,
+    "our_rank_small": 105,
     "our_rank_big": 31,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1234,7 +1234,7 @@
     "mac": "apple-m5-ultra-512gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 105,
+    "our_rank_small": 104,
     "our_rank_big": 32,
     "llmfit_small": 72.8,
     "llmfit_big": 99.8
@@ -1279,7 +1279,7 @@
     "mac": "apple-m6-32gb",
     "small": "qwen3.5:0.8b",
     "big": "gemma4:12b",
-    "our_rank_small": 87,
+    "our_rank_small": 86,
     "our_rank_big": 11,
     "llmfit_small": 72.8,
     "llmfit_big": 83.7
@@ -1288,7 +1288,7 @@
     "mac": "apple-m6-32gb",
     "small": "qwen3.5:0.8b-mtp-q8_0",
     "big": "gemma4:12b-it-q4_K_M",
-    "our_rank_small": 86,
+    "our_rank_small": 85,
     "our_rank_big": 12,
     "llmfit_small": 72.8,
     "llmfit_big": 83.7

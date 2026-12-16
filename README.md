@@ -5,7 +5,7 @@ English | [中文](README.zh-CN.md)
 **Find a local model that fits your Mac, then set the right context length for it.**
 
 Local models are often run with a context length that is either too small (Ollama's default for
-llama.cpp models is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
+llama.cpp models on a 16 GB Mac is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
 large (wasted memory, slow answers, and part of the model pushed onto the CPU). Local Model Config Helper shows you
 which models fit your Mac and what each context length really costs, so you can pick one that is big
 enough for your task and no bigger.
@@ -56,8 +56,8 @@ enough for your task and no bigger.
    running, downloads the model, and makes a copy of it with this num_ctx (e.g. `qwen3:8b-16k`).
    The command never changes Ollama's own settings: when the recommendation needs a q8_0 or q4_0
    KV cache, the page says so and gives the manual steps. For MLX models there is nothing to set:
-   you don't need to worry about the context length, and the page gives the command (download only)
-   straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
+   no context length is needed (long inputs still cost memory and time, which the page says), and the page
+   gives the command (download only) straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
 4. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
    memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on this
    Mac; for MLX models, our measurements. Technical explanations are folded and open on click.

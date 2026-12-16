@@ -112,25 +112,37 @@ class QualityModel:
         q = min(QUANT_CHOICES, key=lambda k: abs(self.qbytes[k] - bpw))
         return q, self.penalty(q), "inferred from size"
 
+    @staticmethod
+    def candidates(m: dict) -> list[str]:
+        """Names to look a model up by. hf_name is the release Ollama really serves (checked by
+        verify_models.py). llmfit's name and its GGUF repos are added only when they are the same release
+        (the organisation may differ, e.g. CohereForAI -> CohereLabs); for command-r and phi3 / phi3:14b
+        they belong to an older release (v01, 4k) and would give that release's score."""
+        hf = m.get("hf_name") or m["name"]
+        same = m["name"].split("/")[-1].lower() == hf.split("/")[-1].lower()
+        return [hf] + ([m["name"]] + list(m.get("gguf_sources") or []) if same else [])
+
     def evidence(self, m: dict, p_b: float | None):
         """Best evidence over the HuggingFace name and our GGUF source repos (highest confidence)."""
-        name = m["name"]
+        cands = self.candidates(m)
+        name = cands[0]
         best = None
-        for cand in [name] + list(m.get("gguf_sources") or []):
+        for cand in dict.fromkeys(cands):
             ev = self.lookup(cand, name if cand != name else None, self.scores, ci_index=self.ci,
                              line_index=self.line, line_bucket_index=self.buckets, actual_params_b=p_b,
                              name_index=self.names)
             if ev.score is not None and (best is None or ev.confidence > best[2]):
                 best = (float(ev.score), ev.source, float(ev.confidence), cand)
-        if best is None and name in self.base_models:          # option B: inherit the stated base's score
-            base = self.base_models[name]["base"]
+        bkey = next((c for c in (name, m["name"]) if c in self.base_models), None)
+        if best is None and bkey:                              # option B: inherit the stated base's score
+            base = self.base_models[bkey]["base"]
             bscore = self.scores.get(base, self.ci.get(base.lower()))
             if bscore is not None:
                 return (float(bscore), "base_model", 0.60, base)
         return best or (None, "none", 0.0, None)
 
     def active_params_b(self, m: dict, manual: dict) -> tuple[float | None, str]:
-        for cand in [m["name"]] + list(m.get("gguf_sources") or []):
+        for cand in self.candidates(m):
             im = self.index_models.get(cand.lower())
             if im and im.get("is_moe") and im.get("parameter_count_active"):
                 return im["parameter_count_active"] / 1e9, f"whichllm index ({im['id']})"

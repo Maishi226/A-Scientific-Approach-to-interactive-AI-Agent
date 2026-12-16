@@ -39,7 +39,7 @@ def build(ctx_arg: str | None = None) -> dict:
         q["active_params_b"] = None if act is None else round(act, 3)
         q["active_source"] = act_src
         q["runner"] = (m.get("ctx") or {}).get("runner") or "llamacpp"
-        q["hf_name"] = m["name"]
+        q["hf_name"] = m.get("hf_name") or m["name"]
         q["ranked"] = q["evidence"] != "none"
         quality[m["ollama_name"]] = q
 

@@ -140,8 +140,14 @@
       { title: "In an API request body", code: `"options": {"num_ctx": ${numCtx}}` },
     ];
     if (kv !== "f16") {
-      steps.unshift({ title: `First, restart Ollama with a ${kv} KV cache`,
-                      code: `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=${kv} ollama serve` });
+      // Ollama's FAQ (docs.ollama.com/faq): on macOS set variables with launchctl setenv, then restart the app.
+      // Running "ollama serve" by hand would clash with the app on the same port.
+      steps.unshift({ title: `First, set a ${kv} KV cache and restart the Ollama app`,
+                      code: `launchctl setenv OLLAMA_FLASH_ATTENTION 1\nlaunchctl setenv OLLAMA_KV_CACHE_TYPE ${kv}\n` +
+                            `osascript -e 'quit app "Ollama"'; sleep 3; open -a Ollama\n` +
+                            `# Applies to all models until you restart the Mac. To undo now:\n` +
+                            `# launchctl unsetenv OLLAMA_FLASH_ATTENTION; launchctl unsetenv OLLAMA_KV_CACHE_TYPE\n` +
+                            `# then quit and reopen Ollama the same way.` });
     }
     return steps;
   }

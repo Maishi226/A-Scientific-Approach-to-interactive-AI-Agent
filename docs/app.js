@@ -326,8 +326,8 @@ function stepTitle(t) {
   const zh = { "In an interactive session": "在交互式会话里", "In a Modelfile (then run ollama create)": "写进 Modelfile（然后运行 ollama create）",
                "In an API request body": "在 API 请求里" };
   if (zh[t]) return L(t, zh[t]);
-  const m = t.match(/^First, restart Ollama with a (\S+) KV cache$/);
-  return m ? L(t, `先用 ${m[1]} KV 缓存重启 Ollama`) : t;
+  const m = t.match(/^First, set a (\S+) KV cache and restart the Ollama app$/);
+  return m ? L(t, `先设置 ${m[1]} KV 缓存，再重启 Ollama 应用`) : t;
 }
 
 // ---------- 4. Memory by context length ----------
@@ -375,6 +375,25 @@ function renderModelHead(p, mlx) {
     `<a class="btn secondary" href="#find">${L("&larr; Choose another model", "&larr; 换一个模型")}</a></div>`;
 }
 
+// What happens without a context length. Newer Ollama versions choose the default from the GPU memory
+// (docs.ollama.com/context-length: < 24 GiB 4K, 24-48 GiB 32K, >= 48 GiB 256K); older ones always use 4,096.
+function defaultCtxNote(gpuGiB) {
+  const g = gb(gpuGiB);
+  const same = " Either way, the command below sets it to what your task needs.";
+  const sameZh = "无论哪种情况，下面的命令都会把它设成你的任务需要的长度。";
+  if (gpuGiB < 24) {
+    return { en: `If you don't set it, Ollama uses 4,096 tokens and refuses longer inputs with an error (measured with
+                  Gemma 4 12B on a 16 GB Mac; the default may differ with other Ollama versions).`,
+             zh: `如果不设置，Ollama 默认用 4,096 个 token，更长的输入会直接报错（在 16 GB 的 Mac 上用 Gemma 4 12B 实测；其他 Ollama 版本的默认值可能不同）。` };
+  }
+  const k = gpuGiB < 48 ? "32K" : "256K";
+  return { en: `If you don't set it, newer Ollama versions choose the default from the GPU memory: on this Mac (about
+                ${g} for the GPU) probably ${k} tokens. That is usually more than the task needs, and this model takes
+                the memory for all of it as soon as it loads, which can leave little for anything else or not fit at
+                all. Older Ollama versions use 4,096 and refuse longer inputs. Not measured on a Mac this size.${same}`,
+           zh: `如果不设置，较新的 Ollama 会按 GPU 内存选默认值：这台 Mac（GPU 约 ${g}）大概是 ${k} 个 token。这通常比任务需要的多得多，而这个模型一加载就按整个长度占用内存，可能挤占其他程序的内存，甚至放不下。较旧的 Ollama 默认用 4,096，更长的输入会报错。没有在这么大内存的 Mac 上实测过。${sameZh}` };
+}
+
 function renderPlan(need) {
   const model = selectedModel();
   showError("plan-error", "");
@@ -406,18 +425,18 @@ function renderPlan(need) {
                                           : L(`about ${pct}%, not tested`, `约 ${pct}%，未测试`));
 
   $("plan-engine").innerHTML = mlx
-    ? L(`<strong class="big">With this model you don't need to worry about the context length.</strong>
-         It reads your whole input and uses memory only for the text actually in the conversation.
-         <div class="small" style="margin-top:6px">Measured: with nothing set, Gemma 4 12B (MLX) read a 20,664-token
-         document and answered correctly.</div>`,
-        `<strong class="big">这个模型不需要操心上下文长度。</strong>它会完整读取你的输入，内存只随对话里实际的内容增长。<div class="small" style="margin-top:6px">实测：什么都不设，Gemma 4 12B（MLX）读完了 20,664 token 的文档，并回答正确。</div>`)
+    ? L(`<strong class="big">With this model you don't need to set a context length.</strong>
+         It reads your whole input. But memory still grows with the text in the conversation, and long inputs are
+         slow: on a Mac with little memory, don't paste very long documents in one go.
+         <div class="small" style="margin-top:6px">Measured on a 16 GB M4: with nothing set, Gemma 4 12B (MLX) read a
+         20,664-token document and answered correctly. At about 32,750 tokens of input it took about 7.5 minutes
+         before answering, and its memory grew from 7.7 to 9.2 GiB.</div>`,
+        `<strong class="big">这个模型不用设置上下文长度。</strong>它会完整读取你的输入。但内存仍会随对话里的内容增长，长输入也会很慢：内存小的 Mac 不要一次贴入很长的文档。<div class="small" style="margin-top:6px">在 16 GB 的 M4 上实测：什么都不设，Gemma 4 12B（MLX）读完了 20,664 token 的文档，并回答正确。输入约 32,750 token 时，它要等约 7.5 分钟才开始回答，内存从 7.7 GiB 涨到 9.2 GiB。</div>`)
     : L(`<strong class="big">This model needs a context length.</strong>
          It takes the memory for the whole context length as soon as it loads, however short your input is. So set
          it just big enough for your task: choose your task below and you get one command that sets it up.
-         <div class="small" style="margin-top:6px">If you don't set it, Ollama uses 4,096 tokens and refuses longer
-         inputs with an error (measured with Gemma 4 12B on a 16 GB Mac; the default may differ with other Ollama
-         versions or Macs).</div>`,
-        `<strong class="big">这个模型需要设置上下文长度。</strong>它一加载就按整个上下文长度占用内存，不管你的输入有多短。所以要设得刚好够你的任务用：在下面选择你的任务，就会得到一条完成设置的命令。<div class="small" style="margin-top:6px">如果不设置，Ollama 默认用 4,096 个 token，更长的输入会直接报错（在 16 GB 的 Mac 上用 Gemma 4 12B 实测；其他 Ollama 版本或 Mac 上默认值可能不同）。</div>`);
+         <div class="small" style="margin-top:6px">${defaultCtxNote(p.gpu_limit_gb).en}</div>`,
+        `<strong class="big">这个模型需要设置上下文长度。</strong>它一加载就按整个上下文长度占用内存，不管你的输入有多短。所以要设得刚好够你的任务用：在下面选择你的任务，就会得到一条完成设置的命令。<div class="small" style="margin-top:6px">${defaultCtxNote(p.gpu_limit_gb).zh}</div>`);
   $("plan-layout").innerHTML = !p.layout ? "" :
     `<details class="more"><summary>${L("Model details", "模型结构")}</summary><ul class="layout small">` +
     layoutLines(p.layout).map((l) => `<li>${esc(l)}</li>`).join("") + `</ul></details>`;

@@ -56,7 +56,8 @@ def tok_per_s(rb: float | None, runner: str, bandwidth_gbps: float | None, eff: 
 
 
 def speed_factor(tps: float | None) -> float:
-    """1 at or above the floor; below it sqrt(tps / floor) (whichllm's slow-model scaling). No bonus."""
+    """1 at or above the floor; below it tps / floor (linear, so a model at half the floor keeps half its
+    score; whichllm's own sqrt was too mild: a 4.8 tok/s model kept 77 %). No bonus."""
     if tps is None:
         return 1.0
-    return 1.0 if tps >= SPEED_FLOOR else (tps / SPEED_FLOOR) ** 0.5
+    return 1.0 if tps >= SPEED_FLOOR else tps / SPEED_FLOOR

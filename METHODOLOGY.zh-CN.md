@@ -10,7 +10,7 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 
 ## 排名：我们的和 llmfit 的
 
-网站按**我们的评分**给模型排序，并在旁边列出 llmfit 的评分和名次作对比。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.03；`model_rank/output/comparison.md`）。本节下面讲的都是 llmfit。
+网站按**我们的评分**给模型排序，并在旁边列出 llmfit 的评分和名次作对比。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.05；`model_rank/output/comparison.md`）。本节下面讲的都是 llmfit。
 
 [llmfit](https://github.com/AlexsJones/llmfit) 给每个模型一个分数（质量、估计速度、适配度和上下文长度），并使用 HuggingFace 名称，和我们的列表一样。本地模型配置助手只用它的排序。模型装不装得下始终由本地模型配置助手自己的公式决定，我们列表以外的模型从不显示。
 
@@ -53,7 +53,7 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 
 `ctx.checked` 本来要在条目被人工复核后设为 true；**到目前为止还没有任何条目复核过**。`ctx.ruler_effective` 所有模型都是空的。
 
-已知问题：如果 llmfit 的 `name` 对应的是比 Ollama 提供的版本更旧的发布（command-r、phi3、phi3:14b），第 1 页上 llmfit 的分数就是那个旧版本的。
+已知问题：如果 llmfit 的 `name` 对应的是比 Ollama 提供的版本更旧的发布（command-r、phi3、phi3:14b），第 1 页上 llmfit 的分数就是那个旧版本的。我们的评分用 `hf_name` 查成绩，不受这个问题影响。
 
 ## 工作原理
 
@@ -72,9 +72,9 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 
 - **内存数字是估计值，只在两个 llama.cpp 模型上核对过**（llama3.2:3b 和 deepseek-r1:14b，num_ctx 2K 到 32K，一台 Mac，每个设置一次），而且核对的对象是 **Ollama 报告的**大小（`ollama ps`），这是 Ollama 自己的数字，不是真实占用的内存：deepseek-r1:14b 在 2K 时是 7.86 GiB，比 8.37 GiB 的模型文件还小。和这个数字比，预测的总量高 1% 到 20%，主要是因为固定的 0.5 GiB 余量。按每个 token 算，模型完全跑在 GPU 上时公式是吻合的：deepseek-r1:14b 从 2K 到 8K 是每 token 193 对 192 KiB，llama3.2:3b 是 118 对 112。只有在 Ollama 把 deepseek-r1:14b 的一部分移到 CPU 之后（16K：94% 在 GPU，32K：73% 在 GPU），增长才变快，所以这些点不能用来检验公式。数据：`experiments/calibration/`。
 - **只为 llama.cpp（GGUF）模型预测内存。** 对 MLX 模型（在 gemma4:12b、qwen3.5:4b、qwen3.5:9b 上测过），输入在约 8K token 以内时内存符合公式。超过 8K 就不符合了：qwen3.5 的增长比公式快 1.2 到 1.3 倍，gemma4:12b 则按 0.3125 GiB（320 MiB）一级一级地跳：同样长度的重复测量有时落在不同的台阶上，例如约 9,760 token 时 7.90 对 8.22 GiB；台阶之间的增长和公式大致一样。我们还没弄清原因，所以 MLX 不显示预测的内存。第 1 页在模型本身装得下时列出 MLX 版本，并显示我们自己实测的内存（这三个模型，来自 `ctx.mlx_measured`），否则显示“无数据”。第 2 页显示那张实测表。这些测量来自一台 16 GB 的 M4，是请求刚结束时的内存，不是读入输入时的峰值；表里显示的是每个长度下最高的那次。
-- **q8_0 / q4_0 KV 缓存的数字没有实测。** 它们按 llama.cpp 的存储格式计算（每个值 1.0625 和 0.5625 字节，f16 是 2 字节），所以 KV 缓存本身应该是对的，但 Ollama 在这些设置下是否会额外占用内存（它还需要开启 Flash Attention）还没测过。网站只在默认的 f16 放不下时才推荐它们，并且总会说明必须用 `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=...` 重启 Ollama。
-- **默认设置只在一个模型上测过**（Gemma 4 12B，16 GB Mac，2026-12-03）：什么都不设置时，Ollama 的 llama.cpp 版本用的是 num_ctx 4,096，约 6,900 和约 20,700 token 的输入都报错拒绝；num_ctx 设为 32,768 时所有问题都答对了；MLX 版本什么都不设置也全部答对。其他 Ollama 版本或其他 Mac 上默认值可能不同。数据：`experiments/week4_runner_defaults_gemma4-12b/`。
-- **MLX 模型不用操心 num_ctx。** Ollama 的 MLX 引擎不使用它（实测：用 num_ctx 2048 发送约 4,000 token 的输入，三个模型都完整读入），内存只随对话里实际的文字增长。所以本地模型配置助手不给它们推荐 num_ctx。
+- **q8_0 / q4_0 KV 缓存的数字没有实测。** 它们按 llama.cpp 的存储格式计算（每个值 1.0625 和 0.5625 字节，f16 是 2 字节），所以 KV 缓存本身应该是对的，但 Ollama 在这些设置下是否会额外占用内存（它还需要开启 Flash Attention）还没测过。网站只在默认的 f16 放不下时才推荐它们，并且总会说明必须带着这些设置重启 Ollama：在 macOS 上先运行 `launchctl setenv OLLAMA_FLASH_ATTENTION 1` 和 `launchctl setenv OLLAMA_KV_CACHE_TYPE ...`，再退出并重新打开 Ollama 应用（Ollama 官方 FAQ 的做法），而不是在应用开着时另外运行 `ollama serve`。
+- **默认设置只在一个模型上测过**（Gemma 4 12B，16 GB Mac，2026-12-03）：什么都不设置时，Ollama 的 llama.cpp 版本用的是 num_ctx 4,096，约 6,900 和约 20,700 token 的输入都报错拒绝；num_ctx 设为 32,768 时所有问题都答对了；MLX 版本什么都不设置也全部答对。其他 Ollama 版本或其他 Mac 上默认值可能不同：Ollama 的文档现在按 GPU 内存选择默认值（24 GiB 以下 4K，24 到 48 GiB 32K，48 GiB 及以上 256K），而它的 FAQ 仍然写 4,096。在 36 GB 及以上的 Mac 上，风险可能是默认值太大而不是太小；第 2 页会按所选的 Mac 说明。没有实测过。数据：`experiments/week4_runner_defaults_gemma4-12b/`。
+- **MLX 模型不用操心 num_ctx。** Ollama 的 MLX 引擎不使用它（实测：用 num_ctx 2048 发送约 4,000 token 的输入，三个模型都完整读入），内存只随对话里实际的文字增长。所以本地模型配置助手不给它们推荐 num_ctx。但长输入仍然占内存、花时间：输入约 32,750 token 时，gemma4:12b 要等约 7.5 分钟才开始回答，内存从 7.7 GiB 涨到 9.2 GiB（`experiments/calibration/`）；第 2 页会提醒这一点。
 - 有些模型使用滑动窗口，但文件里没写哪些层用（Gemma 2/3、gpt-oss、Phi、Command A），这时每一层都按全注意力计算，会高估内存。第 1 页用“≥”标出这些模型。
 - 本地模型配置助手检查的是内存，**不是回答质量**。一个模型能在内存里放下 128K token，在这个长度下仍然可能答得很差（见 [README](README.zh-CN.md) 里关于 RULER 的提醒）。
 - MLX 模型只显示 f16 KV 缓存：Ollama 的 KV 缓存设置对 MLX 模型没有作用（实测：把 `OLLAMA_KV_CACHE_TYPE` 设为 q8_0 或 q4_0，qwen3.5:9b 占用的内存和 f16 完全一样）。

@@ -52,7 +52,7 @@ python3 -m unittest discover tests
 | 部分 | 取值 |
 |---|---|
 | 榜单成绩 | whichllm 合并后的综合分：Artificial Analysis Intelligence Index 和 LiveBench 在 AA 的尺度上取平均；已停止更新的 Open LLM Leaderboard v2 和 Chatbot Arena 只用于现行榜单都没有的模型。用 whichllm 自己的匹配器，按 HuggingFace 名称和 ctx_tool 记录的 GGUF 来源仓库查找（取证据最好的那个）。 |
-| 没有证据、但知道基础模型（方案 B） | 14 个没有榜单证据的条目，继承发布方所说的基础模型的成绩（`data/base_models.json`，附来源）：例如 deepseek-r1:8b -> Qwen3-8B，Qwen-VL 模型 -> 对应的 Qwen 文本模型，phi4-reasoning -> phi-4，exaone-deep -> EXAONE 3.5。用 whichllm 的“基础模型”证据：权重 0.55，折扣 ×0.78。 |
+| 没有证据、但知道基础模型（方案 B） | 13 个没有榜单证据的条目，继承发布方所说的基础模型的成绩（`data/base_models.json`，附来源）：例如 deepseek-r1:8b -> Qwen3-8B，Qwen-VL 模型 -> 对应的 Qwen 文本模型，phi4-reasoning -> phi-4，exaone-deep -> EXAONE 3.5。用 whichllm 的“基础模型”证据：权重 0.55，折扣 ×0.78。 |
 | 证据权重 / 折扣 | 直接 0.62 / ×1；变体 0.50、基础模型 0.55、同系列插值 0.40 / ×0.78；自报成绩 0.30 / ×0.55；没有证据 0 / ×0.55 |
 | 大小分 | 4.2 × log2(以 B 为单位的参数量) + 9，最多 35（按总参数量，MoE 也一样） |
 | 量化扣分 | 按条目在 Ollama 仓库里的真实格式查 whichllm 的表（`data/ollama_quant.json`），例如 Q4_K_M 5%、Q4_0 6%、Q8_0 1%、NVFP4 5%；只有格式未知时才按文件大小推断 |
@@ -65,19 +65,19 @@ python3 -m unittest discover tests
 每个 token 读取的字节数 = Ollama 下载文件里的权重大小；混合专家（MoE）模型再乘以 激活参数 / 总参数（激活参数来自 whichllm 的索引，或 `data/moe_active_params.json`）。
 效率在一台 Apple M4 16 GB（120 GB/s）上用 6 个实测模型校准（`data/speed_measurements_m4_16gb.csv`，取 ctx_tool 第 3 周实验的中位数，100% 在 GPU 上）：llama.cpp 0.677（范围 0.495–0.732），MLX 1.455（范围 0.935–1.46）。
 
-速度系数 = 每秒 8 个 token 及以上为 1（不加分），低于时为 sqrt(tok/s / 8)（whichllm 对慢模型的缩放方法）。
+速度系数 = 每秒 8 个 token 及以上为 1（不加分），低于时为 tok/s / 8（线性；2026-12-16 从 whichllm 的 sqrt(tok/s / 8) 改过来，原来的扣得太轻：在 Apple M4 24 GB 上，qwen3.8:27b-q4_K_M 估计每秒只有 4.8 个 token，却保留了 77% 的质量分，排第 1）。
 
 ## 结果（2026-12-16）— `output/comparison.md`
 
-- 142 个 Ollama 条目（129 个不同的模型）：榜单证据为直接 105、基础模型 14、同系列插值 11、变体 1、没有 11（按条目计；没有证据的不排名）。
-- 我们的排名和 llmfit 的几乎不一致：58 台 Mac 上的 Spearman 秩相关平均 0.04（最低 −0.64，最高 0.32）。
-- Apple M4 16 GB（排名 74 个，未排名 9 个），llmfit 前 10 名 -> 我们的名次：deepseek-r1:7b 1 -> 48，llama3.2:1b 2 -> 63，deepseek-r1:8b 3 -> 36，qwen2:1.5b 4 -> 66，gemma4:12b 5 -> 1。我们的前 3 名：gemma4:12b（MLX 和 llama.cpp 两个版本）、falcon3:7b（见局限 1）。
+- 142 个 Ollama 条目（129 个不同的模型）：榜单证据为直接 105、基础模型 13、同系列插值 11、变体 1、没有 12（按条目计；没有证据的不排名）。
+- 我们的排名和 llmfit 的几乎不一致：58 台 Mac 上的 Spearman 秩相关平均 0.05（最低 −0.64，最高 0.33）。
+- Apple M4 16 GB（排名 74 个，未排名 9 个），llmfit 前 10 名 -> 我们的名次：deepseek-r1:7b 1 -> 48，llama3.2:1b 2 -> 63，deepseek-r1:8b 3 -> 37，qwen2:1.5b 4 -> 66，gemma4:12b 5 -> 1。我们的前 3 名：gemma4:12b（MLX 和 llama.cpp 两个版本）、falcon3:7b（见局限 1）。
 - 在两者都装得下的每台 Mac 上，Qwen 3.5 0.8B 都排在 Gemma 4 12B 后面（110 对里 110 对）。
 
 ## 已知局限（之后一起改；这里的内容都还没定）
 
 ### 1. 已停止更新的旧榜单可能抬高旧模型
-- **现象：** falcon3:7b 的榜单成绩是 54.6，比 gemma4:12b（53.6）还高。在 Apple M4 16 GB 上它在我们这里排第 3，在 llmfit 那里排第 74。
+- **现象：** falcon3:7b 的榜单成绩是 54.6，比 gemma4:12b（53.6）还高。在 Apple M4 16 GB 上它在我们这里排第 3，在 llmfit 那里排第 66；在 8 GB 的 M1、M2、M3 上它在我们这里排第 1。
 - **原因：** Falcon3-7B 既不在 Artificial Analysis 也不在 LiveBench 里，所以它的成绩很可能来自已停止更新的 Open LLM Leaderboard v2（2024 年的题目）。whichllm 用自己的规则把这个榜单换算到综合尺度（OLLB 平均分 / 52 × 100，最高 78，再对旧系列乘一个时间系数），这是经验规则，不是校准。旧榜单的 54.6 和现行榜单的 53.6 其实没法直接比。
 - **影响：** 只有旧榜单覆盖的老模型可能排得太高。
 - **可能的改法：** 记录每个成绩来自哪个榜单（现行还是旧榜），给旧榜单成绩打折，或者在分数旁边标“旧榜单”。
@@ -94,7 +94,7 @@ python3 -m unittest discover tests
 - whichllm 没有 8-bit MX 这一项：mxfp8 按 FP8（2%）处理。
 
 ### 4. 基础模型的成绩只是替代（方案 B）
-- **内容：** 14 个条目用的是发布方所说的基础模型的成绩（deepseek-r1:8b -> Qwen3-8B，Qwen-VL -> 对应的 Qwen 文本模型，phi4-reasoning -> phi-4 等）。
+- **内容：** 13 个条目用的是发布方所说的基础模型的成绩（deepseek-r1:8b -> Qwen3-8B，Qwen-VL -> 对应的 Qwen 文本模型，phi4-reasoning -> phi-4 等）。
 - **为什么要注意：** 这些模型在基础模型上又训练过。推理模型通常数学更好，聊天更差或更啰嗦；视觉模型加了看图能力，文字能力也可能变化。0.55 的权重和 ×0.78 的折扣反映了这种不确定，但名次只是大概。Qwen3-VL 按大小的对应关系（例如 2B VL -> Qwen3-1.7B）是我们自己定的，技术报告没有逐个尺寸写明。
 - **可能的改法：** 有模型自己公布的成绩就用（whichllm 把它当作较弱的“自报”证据），或者我们自己测。
 
@@ -104,7 +104,8 @@ python3 -m unittest discover tests
 
 ### 其他
 - 榜单数据是 whichllm 2026-12-15 的索引；更新的模型需要新的索引文件。
-- 11 个条目完全没有榜单数据，不排名（方案 C）。
+- 12 个条目完全没有榜单数据，不排名（方案 C）。
+- 用 `hf_name`（Ollama 实际提供的版本）查成绩，而不是 llmfit 的 `name`（2026-12-16 修复）：llmfit 的名称对 phi3 / phi3:14b（4k 而不是 128k）和 command-r（v01 而不是 08-2024）指向的是更旧的版本。现在 phi3 和 phi3:14b 用的是 128k 版的成绩；command-r 08-2024 没有榜单成绩。
 
 ## 文件
 

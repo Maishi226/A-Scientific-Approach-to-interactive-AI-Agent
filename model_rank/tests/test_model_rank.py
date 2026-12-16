@@ -31,7 +31,7 @@ class Formula(unittest.TestCase):
     def test_speed_floor(self):
         self.assertEqual(speed_factor(30), 1.0)            # no bonus above the floor
         self.assertEqual(speed_factor(8), 1.0)
-        self.assertAlmostEqual(speed_factor(2), 0.5)       # sqrt(2/8)
+        self.assertAlmostEqual(speed_factor(2), 0.25)      # 2/8, linear
         self.assertEqual(speed_factor(None), 1.0)
 
     def test_spearman(self):
@@ -70,6 +70,12 @@ class Output(unittest.TestCase):
         q = self.d["quality"]["deepseek-r1:8b"]
         self.assertEqual(q["evidence"], "base_model")
         self.assertEqual(q["matched"], "Qwen/Qwen3-8B")
+
+    def test_release_ollama_serves(self):
+        # looked up by hf_name, not llmfit's older release (4k / v01)
+        self.assertEqual(self.d["quality"]["phi3"]["matched"], "microsoft/Phi-3-mini-128k-instruct")
+        self.assertEqual(self.d["quality"]["phi3:14b"]["matched"], "microsoft/Phi-3-medium-128k-instruct")
+        self.assertEqual(self.d["quality"]["command-r"]["evidence"], "none")
 
     def test_real_quant_type(self):
         q = self.d["quality"]["qwen3.5:4b"]          # MLX build, registry says nvfp4

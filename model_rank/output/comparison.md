@@ -4,68 +4,68 @@ Inputs: output/rankings.json (2026-12-16), ctx_tool data/llmfit_rankings.json (l
 
 ## Agreement (Spearman rank correlation, models both rank)
 
-58 Macs: mean 0.032, min -0.635, max 0.313.
+58 Macs: mean 0.046, min -0.635, max 0.33.
 
 | Mac | ranked by us | ranked by both | Spearman |
 |---|---|---|---|
-| apple-m1-8gb | 47 | 46 | -0.591 |
-| apple-m1-16gb | 74 | 74 | -0.073 |
-| apple-m1-pro-16gb | 74 | 74 | -0.006 |
-| apple-m1-pro-32gb | 105 | 105 | -0.02 |
-| apple-m1-max-32gb | 105 | 105 | 0.142 |
-| apple-m1-max-64gb | 114 | 114 | 0.151 |
-| apple-m1-ultra-64gb | 114 | 114 | 0.191 |
-| apple-m1-ultra-128gb | 122 | 121 | 0.157 |
+| apple-m1-8gb | 47 | 46 | -0.592 |
+| apple-m1-16gb | 74 | 74 | -0.105 |
+| apple-m1-pro-16gb | 74 | 74 | -0.02 |
+| apple-m1-pro-32gb | 104 | 104 | 0.001 |
+| apple-m1-max-32gb | 104 | 104 | 0.152 |
+| apple-m1-max-64gb | 113 | 113 | 0.192 |
+| apple-m1-ultra-64gb | 113 | 113 | 0.208 |
+| apple-m1-ultra-128gb | 121 | 120 | 0.174 |
 | apple-m2-8gb | 47 | 46 | -0.635 |
-| apple-m2-16gb | 74 | 74 | -0.121 |
-| apple-m2-24gb | 83 | 83 | -0.046 |
-| apple-m2-pro-16gb | 74 | 74 | -0.006 |
-| apple-m2-pro-32gb | 105 | 105 | -0.02 |
-| apple-m2-max-32gb | 105 | 105 | 0.142 |
-| apple-m2-max-64gb | 114 | 114 | 0.151 |
-| apple-m2-max-96gb | 119 | 118 | 0.188 |
-| apple-m2-ultra-64gb | 114 | 114 | 0.191 |
-| apple-m2-ultra-128gb | 122 | 121 | 0.157 |
-| apple-m2-ultra-192gb | 123 | 122 | 0.145 |
+| apple-m2-16gb | 74 | 74 | -0.137 |
+| apple-m2-24gb | 83 | 83 | -0.036 |
+| apple-m2-pro-16gb | 74 | 74 | -0.02 |
+| apple-m2-pro-32gb | 104 | 104 | 0.001 |
+| apple-m2-max-32gb | 104 | 104 | 0.152 |
+| apple-m2-max-64gb | 113 | 113 | 0.192 |
+| apple-m2-max-96gb | 118 | 117 | 0.247 |
+| apple-m2-ultra-64gb | 113 | 113 | 0.208 |
+| apple-m2-ultra-128gb | 121 | 120 | 0.174 |
+| apple-m2-ultra-192gb | 122 | 121 | 0.161 |
 | apple-m3-8gb | 47 | 46 | -0.635 |
-| apple-m3-16gb | 74 | 74 | -0.121 |
-| apple-m3-24gb | 83 | 83 | -0.046 |
-| apple-m3-pro-18gb | 74 | 74 | -0.066 |
-| apple-m3-pro-36gb | 106 | 106 | -0.018 |
-| apple-m3-max-30gpu-36gb | 106 | 106 | 0.03 |
-| apple-m3-max-30gpu-96gb | 119 | 118 | 0.128 |
-| apple-m3-max-40gpu-48gb | 108 | 108 | 0.114 |
-| apple-m3-max-40gpu-64gb | 114 | 114 | 0.151 |
-| apple-m3-max-40gpu-128gb | 122 | 121 | 0.189 |
-| apple-m3-ultra-96gb | 119 | 118 | 0.181 |
-| apple-m3-ultra-256gb | 123 | 122 | 0.173 |
-| apple-m3-ultra-512gb | 125 | 123 | 0.205 |
-| apple-m4-16gb | 74 | 74 | -0.171 |
-| apple-m4-24gb | 83 | 83 | -0.103 |
-| apple-m4-32gb | 105 | 105 | 0.016 |
-| apple-m4-pro-24gb | 83 | 83 | 0.025 |
-| apple-m4-pro-48gb | 108 | 108 | -0.025 |
-| apple-m4-pro-64gb | 114 | 114 | 0.069 |
-| apple-m4-max-32gpu-36gb | 106 | 106 | 0.146 |
-| apple-m4-max-40gpu-48gb | 108 | 108 | 0.153 |
-| apple-m4-max-40gpu-64gb | 114 | 114 | 0.124 |
-| apple-m4-max-40gpu-128gb | 122 | 121 | 0.122 |
-| apple-m5-16gb | 74 | 74 | -0.142 |
-| apple-m5-24gb | 83 | 83 | -0.116 |
-| apple-m5-32gb | 105 | 105 | -0.022 |
-| apple-m5-pro-24gb | 83 | 83 | 0.086 |
-| apple-m5-pro-48gb | 108 | 108 | 0.009 |
-| apple-m5-pro-64gb | 114 | 114 | 0.095 |
-| apple-m5-max-32gpu-36gb | 106 | 106 | 0.162 |
-| apple-m5-max-40gpu-48gb | 108 | 108 | 0.185 |
-| apple-m5-max-40gpu-64gb | 114 | 114 | 0.136 |
-| apple-m5-max-40gpu-128gb | 122 | 121 | 0.119 |
-| apple-m5-ultra-96gb | 119 | 118 | 0.276 |
-| apple-m5-ultra-256gb | 123 | 122 | 0.284 |
-| apple-m5-ultra-512gb | 125 | 123 | 0.313 |
-| apple-m6-16gb | 74 | 74 | -0.142 |
-| apple-m6-24gb | 83 | 83 | -0.096 |
-| apple-m6-32gb | 105 | 105 | -0.023 |
+| apple-m3-16gb | 74 | 74 | -0.137 |
+| apple-m3-24gb | 83 | 83 | -0.036 |
+| apple-m3-pro-18gb | 74 | 74 | -0.08 |
+| apple-m3-pro-36gb | 105 | 105 | 0.007 |
+| apple-m3-max-30gpu-36gb | 105 | 105 | 0.036 |
+| apple-m3-max-30gpu-96gb | 118 | 117 | 0.201 |
+| apple-m3-max-40gpu-48gb | 107 | 107 | 0.123 |
+| apple-m3-max-40gpu-64gb | 113 | 113 | 0.192 |
+| apple-m3-max-40gpu-128gb | 121 | 120 | 0.26 |
+| apple-m3-ultra-96gb | 118 | 117 | 0.195 |
+| apple-m3-ultra-256gb | 122 | 121 | 0.189 |
+| apple-m3-ultra-512gb | 124 | 122 | 0.222 |
+| apple-m4-16gb | 74 | 74 | -0.182 |
+| apple-m4-24gb | 83 | 83 | -0.087 |
+| apple-m4-32gb | 104 | 104 | 0.047 |
+| apple-m4-pro-24gb | 83 | 83 | 0.005 |
+| apple-m4-pro-48gb | 107 | 107 | -0.021 |
+| apple-m4-pro-64gb | 113 | 113 | 0.133 |
+| apple-m4-max-32gpu-36gb | 105 | 105 | 0.156 |
+| apple-m4-max-40gpu-48gb | 107 | 107 | 0.165 |
+| apple-m4-max-40gpu-64gb | 113 | 113 | 0.134 |
+| apple-m4-max-40gpu-128gb | 121 | 120 | 0.156 |
+| apple-m5-16gb | 74 | 74 | -0.152 |
+| apple-m5-24gb | 83 | 83 | -0.111 |
+| apple-m5-32gb | 104 | 104 | 0.006 |
+| apple-m5-pro-24gb | 83 | 83 | 0.067 |
+| apple-m5-pro-48gb | 107 | 107 | 0.014 |
+| apple-m5-pro-64gb | 113 | 113 | 0.152 |
+| apple-m5-max-32gpu-36gb | 105 | 105 | 0.174 |
+| apple-m5-max-40gpu-48gb | 107 | 107 | 0.2 |
+| apple-m5-max-40gpu-64gb | 113 | 113 | 0.147 |
+| apple-m5-max-40gpu-128gb | 121 | 120 | 0.147 |
+| apple-m5-ultra-96gb | 118 | 117 | 0.291 |
+| apple-m5-ultra-256gb | 122 | 121 | 0.298 |
+| apple-m5-ultra-512gb | 124 | 122 | 0.33 |
+| apple-m6-16gb | 74 | 74 | -0.152 |
+| apple-m6-24gb | 83 | 83 | -0.105 |
+| apple-m6-32gb | 104 | 104 | -0.005 |
 
 ## Biggest disagreements on apple-m4-16gb (rank among the 74 models both score)
 
