@@ -1,0 +1,893 @@
+{
+ "about": "Real quantization type of every Ollama entry (tools/fetch_quant.py).",
+ "read": "2026-12-16",
+ "offline": false,
+ "errors": [],
+ "models": {
+  "command-r": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "command-r-plus": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "command-a": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:1.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:14b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-coder-v2:16b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:32b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:70b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-r1:671b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "deepseek-v3": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "exaone-deep:7.8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "exaone-deep:32b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon3:1b": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon3:3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon3:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon:40b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "falcon:180b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3:270m": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3:1b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma2:2b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3:4b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:e2b": {
+   "runner": "mlx",
+   "file_type": "nvfp4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:e2b-it-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3n:e2b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:e4b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algo": "NVFP4"
+   },
+   "source": "Ollama registry"
+  },
+  "gemma4:e4b-it-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma2:9b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:12b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algo": "NVFP4"
+   },
+   "source": "Ollama registry"
+  },
+  "gemma4:12b-it-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3:12b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:26b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algos": {
+     "MXFP8": 42,
+     "NVFP4": 194
+    },
+    "quant_algo": "MIXED"
+   },
+   "source": "Ollama registry (config.json quantization_config, tools/dump_mlx_config.py)"
+  },
+  "gemma4:26b-a4b-it-mtp-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma2:27b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma3:27b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gemma4:31b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algo": "NVFP4"
+   },
+   "source": "Ollama registry"
+  },
+  "gemma4:31b-it-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "glm4:9b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gpt-oss:20b": {
+   "runner": "llamacpp",
+   "file_type": "MXFP4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "gpt-oss:120b": {
+   "runner": "llamacpp",
+   "file_type": "MXFP4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:350m-h": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:350m": {
+   "runner": "llamacpp",
+   "file_type": "BF16",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:1b-h": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:1b": {
+   "runner": "llamacpp",
+   "file_type": "BF16",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:micro-h": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:micro": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4.2:3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:tiny-h": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4.2:8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4.2:30b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "granite4:small-h": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "lfm2.5-thinking:1.2b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "lfm2:24b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.2:1b": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.2:3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama2:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.1:8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3:8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.2-vision:11b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.1:70b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.3:70b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama4:scout": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama4:maverick": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "llama3.1:405b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral-nemo": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "devstral": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral-small:24b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "devstral-small-2:24b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral-small3.1": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mixtral:8x7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral-large": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mistral-medium-3.5:128b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "mixtral:8x22b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "nemotron:70b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "olmo2:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "olmo2:13b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi3.5": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi3": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi4-mini": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi4-mini-reasoning": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "orca2:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "orca2:13b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi3:14b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi4-reasoning": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "phi4": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5-coder:0.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:0.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:0.6b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:0.8b": {
+   "runner": "mlx",
+   "file_type": "mxfp8",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:0.8b-mtp-q8_0": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2:1.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5-coder:1.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:1.5b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:1.7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-vl:2b-instruct": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:2b": {
+   "runner": "mlx",
+   "file_type": "mxfp8",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:2b-q8_0": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5vl:3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:4b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-vl:4b-instruct": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:4b": {
+   "runner": "mlx",
+   "file_type": "nvfp4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:4b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5-coder:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:8b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5vl:7b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-vl:8b-instruct": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:9b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algos": {
+     "MXFP8": 34,
+     "NVFP4": 168
+    },
+    "quant_algo": "MIXED"
+   },
+   "source": "Ollama registry (config.json quantization_config, tools/dump_mlx_config.py)"
+  },
+  "qwen3.5:9b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:14b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5-coder:14b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:14b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:27b": {
+   "runner": "mlx",
+   "file_type": "nvfp4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:27b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.8:27b": {
+   "runner": "mlx",
+   "file_type": "nvfp4",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algo": "NVFP4"
+   },
+   "source": "Ollama registry"
+  },
+  "qwen3.8:27b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:30b-a3b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-coder": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-vl:30b-a3b-instruct": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwq": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:32b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5-coder:32b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:32b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-vl:32b-instruct": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:35b": {
+   "runner": "mlx",
+   "file_type": "nvfp4",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:35b-a3b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen4:35b-a3b": {
+   "runner": "mlx",
+   "file_type": "",
+   "mlx_quantization": {
+    "quant_method": "modelopt",
+    "quant_algos": {
+     "MXFP8": 466,
+     "NVFP4": 168
+    },
+    "quant_algo": "MIXED"
+   },
+   "source": "Ollama registry (config.json quantization_config, tools/dump_mlx_config.py)"
+  },
+  "qwen4:35b-a3b-q4_K_M": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5:72b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen2.5vl:72b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3-coder-next": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3.5:122b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "qwen3:235b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_K_M",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "smollm2:135m": {
+   "runner": "llamacpp",
+   "file_type": "F16",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "smollm2:1.7b": {
+   "runner": "llamacpp",
+   "file_type": "Q8_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "yi:6b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  },
+  "yi:34b": {
+   "runner": "llamacpp",
+   "file_type": "Q4_0",
+   "mlx_quantization": null,
+   "source": "Ollama registry"
+  }
+ }
+}

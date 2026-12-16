@@ -1,0 +1,9 @@
+__pycache__/
+.DS_Store
+# scratch: whichllm test runs, a copy of whichllm's source (install it with pip instead), raw MLX configs
+whichllm_test/
+# whichllm's benchmark index is not published here (third-party benchmark data); fetch it with
+# tools/fetch_whichllm_index.py, README.md gives the SHA-256 of the copy used
+data/whichllm_index_*.json.gz
+# the parent .gitignore ignores *.csv; our measurement files are published
+!data/*.csv

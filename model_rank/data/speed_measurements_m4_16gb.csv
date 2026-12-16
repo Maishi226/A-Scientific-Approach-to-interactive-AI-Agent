@@ -1,0 +1,7 @@
+measured_model,runner,size_entry,runs,median_tok_per_s,min,max,source
+deepseek-r1:14b,llamacpp,deepseek-r1:14b,16,9.04,5.06,11.78,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)
+gemma4:12b,mlx,gemma4:12b,37,22.84,15.44,25.04,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)
+hf.co/unsloth/gemma-4-12b-it-GGUF:Q4_K_M,llamacpp,gemma4:12b-it-q4_K_M,19,8.06,6.53,8.83,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)
+llama3.2:3b,llamacpp,llama3.2:3b,19,43.54,39.35,45.07,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)
+qwen3.5:4b,mlx,qwen3.5:4b,37,28.4,27.08,29.15,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)
+qwen3.5:9b,mlx,qwen3.5:9b,37,22.98,15.39,27.85,ctx_tool experiments/week3_gpu_threads/gpu_thread_results.csv + week3_context_window/window_only_results.csv (rows at 100% GPU)

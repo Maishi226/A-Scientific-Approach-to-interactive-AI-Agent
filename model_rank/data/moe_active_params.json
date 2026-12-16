@@ -1,0 +1,9 @@
+{
+  "about": "Active parameters per token for mixture-of-experts models that whichllm's index does not list. Used only for the speed estimate. Every other model's active count comes from whichllm's index (field parameter_count_active); a model found in neither is treated as dense.",
+  "models": {
+    "mistralai/Mixtral-8x7B-Instruct-v0.1": {"active_b": 12.9, "source": "Mistral AI, 'Mixtral of experts' announcement (2023-12-11): uses 12.9B parameters per token"},
+    "mistralai/Mixtral-8x22B-Instruct-v0.1": {"active_b": 39.0, "source": "Mistral AI, 'Cheaper, Better, Faster, Stronger' announcement (2024-04-17): 39B active parameters out of 141B"},
+    "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct": {"active_b": 2.4, "source": "DeepSeek-Coder-V2 model card: Lite has 16B total, 2.4B active parameters"},
+    "LiquidAI/LFM2-24B-A2B": {"active_b": 2.0, "source": "model name (A2B = about 2B active); not checked against the model card"}
+  }
+}

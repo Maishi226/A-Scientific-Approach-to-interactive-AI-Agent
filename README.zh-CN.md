@@ -54,6 +54,7 @@
 | `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
 | `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | `experiments/` | 实验的原始数据和脚本 |
+| [`model_rank/`](model_rank/) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；仍在开发中，网站暂未使用（英文） |
 | `METHODOLOGY.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设（英文） |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 相关内容的版权声明 |
 
