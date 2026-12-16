@@ -1,12 +1,37 @@
 # model_rank
 
 Our own ranking of local models for each Mac. It lives in the `model_rank/` folder of Local Model Config
-Helper and is meant to sit next to llmfit's ranking on the website later, but it is **not used by the
-website yet**: it only reads the parent folder's data files and writes its own output (`output/`).
+Helper and orders the website's list of models that fit (page 1); llmfit's score and rank are shown beside
+it for comparison. It reads the parent folder's data files and writes its own output (`output/`);
+`tools/build_site.py` copies the part the website needs to `docs/data/our_rankings.json`.
 
-Why: llmfit's score gives speed 15-40 % of the weight, so tiny models rank near the top
-(on an Apple M4 16 GB, llmfit's top 10 has four models of 1.5B parameters or less, e.g. llama3.2:1b #2).
-Here quality comes first and speed only counts when a model is too slow.
+## Why not just use llmfit or whichllm?
+
+Each of them has half of what we need.
+
+- **llmfit** ranks for a given computer, but its quality term is its own estimate (from the model's size
+  and family), not a benchmark result, and speed gets 15-40 % of the weight, with faster always scoring
+  higher. So tiny models rank near the top: on an Apple M4 16 GB, llmfit's top 10 has four models of
+  1.5B parameters or less (llama3.2:1b #2, qwen2:1.5b #4). It also counts all of a Mac's memory as
+  usable by the GPU and sizes models at a different quantization than Ollama downloads.
+- **whichllm** takes quality from real benchmark results (Artificial Analysis, LiveBench, and the
+  frozen Open LLM Leaderboard and Chatbot Arena), which is what we want. But its command line does not
+  know our list: only 17 of our 142 entries matched a benchmark directly, it first filters models by its
+  own judgement of the hardware and adjusts the scores for it, and it does not know the real
+  quantization of each Ollama download (for example the mixed NVFP4/MXFP8 MLX builds).
+
+So this ranking takes the part each does well and adds our own:
+
+| Part | From |
+|---|---|
+| Quality: benchmark results and the quality formula | whichllm (its index and lookup, called on every one of our 142 entries) |
+| Whether a model fits | this tool's own memory formula, with the measured 74 % GPU-usable memory |
+| Quantization type | read from the Ollama registry for every entry |
+| Speed | our own estimate, used only as a floor (below 8 tokens/s); no bonus for being fast |
+| Which Macs | all 58 configurations, computed in advance |
+
+It is not yet checked against our own tests (see limitation 5): for now it is better founded, not
+proven better.
 
 ## Run
 
