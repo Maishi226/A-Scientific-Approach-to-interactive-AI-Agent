@@ -2,9 +2,11 @@
 
 # 本地模型配置助手（Local Model Config Helper）
 
+课程项目 *A Scientific Approach to interactive AI Agent* 的一部分。
+
 **找到适合你电脑（Mac 或 Windows）的本地模型，再为它设置合适的上下文长度。**
 
-本地模型的上下文长度常常设得不对：要么太小（在 16 GB 的 Mac 上，Ollama 对 llama.cpp 模型默认只有 4,096 个 token，我们测试时更长的输入直接报错），要么太大（浪费内存、回答变慢，还会有一部分模型被挤到 CPU 上运行）。本工具告诉你哪些模型装得下你的 Mac，以及每种上下文长度实际要花多少内存，让你选一个刚好够任务用、又不浪费的设置。
+本地模型的上下文长度常常设得不对：要么太小（在 16 GB 的 Mac 上，Ollama 对 llama.cpp 模型默认只有 4,096 个 token，我们测试时更长的输入直接报错），要么太大（浪费内存、回答变慢，还会有一部分模型被挤到 CPU 上运行）。本工具告诉你哪些模型能装进你的电脑，以及每种上下文长度实际要花多少内存，让你选一个刚好够任务用、又不浪费的设置。
 
 **它是一个网页：不用安装，也不会读取你电脑上的任何信息。** 你选择自己的电脑（Mac：芯片和内存；Windows：显卡和显存），其余数据都来自我们的数据文件。
 
@@ -12,7 +14,7 @@
 
 ## 怎么用
 
-- **在线：** <https://maishi226.github.io/A-Scientific-Approach-to-interactive-AI-Agent/>（GitHub Pages，来自 `main` 分支的 `docs/` 文件夹）。网页右上角可以切换中文和英文。
+- **在线：** <https://maishi226.github.io/local-model-config-helper/>（GitHub Pages，来自 `main` 分支的 `docs/` 文件夹）。网页右上角可以切换中文和英文。
 - **在自己电脑上：** 运行 `python3 -m http.server -d docs 8000`，然后打开 `http://localhost:8000`。（直接双击打开 `docs/index.html` 不行：浏览器会阻止它读取数据文件。）
 
 ## 两个页面

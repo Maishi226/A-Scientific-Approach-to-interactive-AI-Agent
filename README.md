@@ -2,6 +2,8 @@ English | [中文](README.zh-CN.md)
 
 # Local Model Config Helper
 
+Part of the course project *A Scientific Approach to interactive AI Agent*.
+
 **Find a local model that fits your Mac or Windows PC, then set the right context length for it.**
 
 Local models are often run with a context length that is either too small (Ollama's default for
@@ -26,7 +28,7 @@ enough for your task and no bigger.
 
 ## Use it
 
-- **Online:** <https://maishi226.github.io/A-Scientific-Approach-to-interactive-AI-Agent/> (GitHub Pages,
+- **Online:** <https://maishi226.github.io/local-model-config-helper/> (GitHub Pages,
   served from the `docs/` folder of the `main` branch). English and Chinese: switch at the top right of the page.
 - **On your computer:** `python3 -m http.server -d docs 8000`, then open `http://localhost:8000`.
   (Opening `docs/index.html` directly from disk does not work: the browser blocks loading the data files.)
