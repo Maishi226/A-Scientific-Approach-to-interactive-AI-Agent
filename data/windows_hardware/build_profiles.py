@@ -22,7 +22,8 @@ OUT = HERE / "llmfit_profiles"
 
 
 def profile_name(chip: dict, gb: int) -> str:
-    return f"nvidia-{chip['id']}" if chip["id"].endswith((f"{gb}gb", f"{gb}gb-laptop")) else f"nvidia-{chip['id']}-{gb}gb"
+    base = f"{chip['brand'].lower()}-{chip['id']}"
+    return base if chip["id"].endswith((f"{gb}gb", f"{gb}gb-laptop")) else f"{base}-{gb}gb"
 
 
 def verify(chips: list) -> None:
@@ -33,6 +34,8 @@ def verify(chips: list) -> None:
         if rate is not None:
             calculated = c["memory_interface_bit"] * rate / 8
             assert abs(calculated - c["bandwidth_gbps"]) < 1, f"{c['id']}: {calculated} GB/s from the data rate"
+        assert c["brand"] in ("NVIDIA", "AMD"), c["id"]
+        assert (c["brand"] == "AMD") == ("ollama_windows" in c), c["id"]
         assert c["memory_sources"] and c["bandwidth_sources"] and c["bandwidth_as_written"], c["id"]
 
 
@@ -59,7 +62,7 @@ def build() -> list:
                 },
             }
             (OUT / f"{name}.json").write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
-            index.append({"profile": name, "chip_id": chip["id"], "chip": chip["chip"], "form": chip["form"],
+            index.append({"profile": name, "chip_id": chip["id"], "brand": chip["brand"], "chip": chip["chip"], "form": chip["form"],
                           "bins": chip["bins"], "memory_gb": gb, "gpu_usable_gb": usable_gb,
                           "gpu_usable_measured": False, "bandwidth_gbps": bw,
                           "bandwidth_official": chip["bandwidth_official"]})

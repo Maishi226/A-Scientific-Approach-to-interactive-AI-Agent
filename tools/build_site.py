@@ -7,7 +7,7 @@ Writes:
   docs/data/macs.json             every Mac configuration (from data/mac_hardware/), with sources
   docs/data/llmfit_rankings.json  copy of data/llmfit_rankings.json (made by tools/rank_all_macs.py), if present
   docs/data/our_rankings.json     our own ranking per Mac, from model_rank/output/rankings.json, if present
-  docs/data/windows.json          every NVIDIA card (from data/windows_hardware/), in the same format as macs.json
+  docs/data/windows.json          every graphics card (NVIDIA and AMD, from data/windows_hardware/), in the same format as macs.json
   docs/data/llmfit_rankings_windows.json, our_rankings_windows.json   the two rankings per card (only what the site shows)
 
 Edit the files in data/, never the copies in docs/data/. Run this after every change to data/.
@@ -47,12 +47,14 @@ def windows() -> dict:
     return {
         "checked": cards["checked"],
         "gpu_usable": {"fraction": usable["fraction"], "measured": None, "measured_elsewhere": usable["measured_elsewhere"]},
-        "chips": [{"id": c["id"], "chip": c["chip"], "form": c["form"], "bins": c["bins"],
+        "chips": [{"id": c["id"], "brand": c["brand"], "chip": c["chip"], "form": c["form"], "bins": c["bins"],
                    "bandwidth_official": c["bandwidth_official"],
                    "bandwidth_as_written": c["bandwidth_as_written"],
                    "bandwidth_source": c["bandwidth_sources"][0],
                    "memory_source": c["memory_sources"][0]["url"],
-                   "notes": c.get("notes")} for c in cards["chips"]],
+                   "notes": c.get("notes"),
+                   **({"ollama_windows": c["ollama_windows"]} if "ollama_windows" in c else {})}
+                  for c in cards["chips"]],
         "configs": [dict(e, memory_type=by_id[e["chip_id"]]["memory_type"]) for e in index],
     }
 

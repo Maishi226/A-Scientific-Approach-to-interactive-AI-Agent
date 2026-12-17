@@ -2,10 +2,11 @@ English | [中文](README.zh-CN.md)
 
 # Windows graphics card profiles for llmfit
 
-One [llmfit](https://github.com/AlexsJones/llmfit) hardware profile per NVIDIA GeForce card and memory size, the
+One [llmfit](https://github.com/AlexsJones/llmfit) hardware profile per graphics card and memory size, the
 Windows counterpart of [`../mac_hardware/`](../mac_hardware/README.md). The website uses it when the visitor chooses Windows.
 
-Checked: 2026-12-17. Covers GeForce RTX 30, 40 and 50, desktop and laptop: **49 card entries, 53 profiles.**
+Checked: 2026-12-17. Desktop and laptop cards: NVIDIA GeForce RTX 30, 40 and 50 (49 entries, 53 profiles) and
+AMD Radeon RX 6000, 7000 and 9000 (48 entries, 50 profiles). **97 card entries, 103 profiles.**
 
 ## Files
 
@@ -23,7 +24,7 @@ edit the profiles by hand.
 
 | Mac | Windows |
 |---|---|
-| Chip, CPU / GPU cores | Card, CUDA cores, desktop or laptop, laptop power range |
+| Chip, CPU / GPU cores | Card, CUDA cores or stream processors, desktop or laptop, laptop power range |
 | Memory sizes (shared by CPU and GPU) | The card's own memory (VRAM), memory type, interface width |
 | Memory bandwidth, official or not | The same |
 | Source page and wording for every figure | The same |
@@ -43,12 +44,18 @@ are computed in advance and need one fixed figure.
 
 ## Rules
 
-- Memory sizes, memory type, interface width, CUDA cores and laptop power: **NVIDIA's own pages only.**
-- Bandwidth: NVIDIA where we found it there (23 of 49 entries). The other 26 come from Tom's Hardware, TechPowerUp
+- **AMD: every figure, bandwidth included, comes from AMD's [Graphics Specifications](https://www.amd.com/en/products/specifications/graphics.html)
+  table.** Where AMD leaves out the interface width (RX 7900 XTX, 7900 XT, 7900M, 7800M), it is worked out from AMD's
+  memory speed and bandwidth. Compared with TechPowerUp: four cards differ (RX 9060, 7400, 6650M, 6500M); AMD's figure
+  is used and the difference is in `notes`.
+- AMD cards have `ollama_windows`: `rocm_list` if they are on
+  [Ollama's list for Windows](https://docs.ollama.com/gpu), otherwise `not_in_list` (Ollama would have to use Vulkan).
+- NVIDIA memory sizes, memory type, interface width, CUDA cores and laptop power: **NVIDIA's own pages only.**
+- NVIDIA bandwidth: NVIDIA where we found it there (23 of 49 entries). The other 26 come from Tom's Hardware, TechPowerUp
   or Wikipedia and are marked `bandwidth_official: false`.
-- Same name, different bandwidth → separate entries: RTX 4070, 3060 Ti, 3080, 3060, 3050.
+- Same name, different bandwidth → separate entries: RTX 4070, 3060 Ti, 3080, 3060, 3050, RX 9050.
 - Where a data rate is known, the script checks interface width × data rate / 8 = bandwidth.
-- NVIDIA's "effective" bandwidth for the RTX 4060 and 4060 Ti (453 and 554 GB/s) counts the cache and is not used.
+- "Effective" bandwidth counts the cache and is not used (NVIDIA: RTX 4060 and 4060 Ti, 453 and 554 GB/s; AMD: many cards).
 
 ## Known limits
 
@@ -58,7 +65,7 @@ are computed in advance and need one fixed figure.
 - **RTX 4070 GDDR6:** the 480 GB/s is our own calculation (20 Gb/s × 192 bit / 8).
 - **RTX 3060 8 GB and RTX 3050 6 GB Laptop:** sources disagree; see `notes` in `gpu_cards.json`.
 - **RTX 30 laptops** can have slower memory in thin models; the higher figure is stored, with a note.
-- Not covered: AMD, Intel, workstation cards, RTX 20 / GTX, cards sold only in China, PCs without a graphics card.
+- Not covered: Intel, AMD graphics built into the processor, RX 5000 and older, RX 6300M (2 GB), workstation cards, RTX 20 / GTX, cards sold only in China, PCs without a graphics card.
 - **Read through a tool.** Pages were read with web search and fetch tools; nobody has compared every figure by hand yet.
 - The list of cards was cross-checked with [FitLLM](https://github.com/click6067-ship-it/fitllm-engine) (MIT); no
   data was copied from it.

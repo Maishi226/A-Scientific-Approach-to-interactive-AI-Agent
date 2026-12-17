@@ -7,6 +7,8 @@ fully on the GPU, models without benchmark evidence are listed under "unranked".
   - only llama.cpp models: on Windows, Ollama uses llama.cpp by default, not MLX;
   - GPU-usable memory = 74% of the card's memory, NOT tested on any graphics card (see gpu_cards.json);
   - the speed estimate uses the llama.cpp efficiency calibrated on an Apple M4, NOT tested on graphics cards.
+    Published llama.cpp results for Radeon RX 7000 and 9000 cards (Llama 2 7B Q4_0, collected by whichllm) work out
+    at about 0.56 to 0.79, around our 0.677, so AMD uses the same value.
 The quality scores are taken from output/rankings.json, so whichllm and its index are not needed here.
 """
 from __future__ import annotations

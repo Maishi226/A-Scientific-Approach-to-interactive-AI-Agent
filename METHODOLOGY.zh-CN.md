@@ -30,7 +30,7 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 
 ## Windows 数据：`data/windows_hardware/`
 
-NVIDIA GeForce RTX 30、40、50 系的台式和笔记本显卡：49 个显卡条目，53 种显卡和显存的组合，每个数字都附来源。其中 23 个带宽是 NVIDIA 官方数字，另外 26 个来自其他来源，页面会写明是哪里。llmfit 的评分（`tools/rank_all_windows.py`）和我们的评分（`model_rank/rank_windows.py`）的算法和 Mac 一样，只算 129 个 llama.cpp 条目，因为 Ollama 在这些显卡上用的是 llama.cpp。我们的速度估算用的是在一台 Mac 上测得的效率，所以在显卡上也没有测试过。详见 [`data/windows_hardware/README.zh-CN.md`](data/windows_hardware/README.zh-CN.md)。
+台式和笔记本显卡：NVIDIA GeForce RTX 30、40、50 系（49 个条目，53 种显卡和显存的组合）和 AMD Radeon RX 6000、7000、9000 系（48 个条目，50 种组合），每个数字都附来源。AMD 的带宽全部是官方数字；NVIDIA 有 23 个是官方数字，另外 26 个来自其他来源，页面会写明是哪里。Ollama 的 Windows 名单（ROCm）里只有一部分 AMD 显卡，其他的应该通过 Vulkan 运行，页面上会说明。llmfit 的评分（`tools/rank_all_windows.py`）和我们的评分（`model_rank/rank_windows.py`）的算法和 Mac 一样，只算 129 个 llama.cpp 条目，因为 Ollama 在这些显卡上用的是 llama.cpp。我们的速度估算用的是在一台 Mac 上测得的效率，所以在显卡上也没有测试过。公开的 llama.cpp 测速里，RX 7000 和 9000 系（Llama 2 7B Q4_0，由 whichllm 收集）换算出来约为 0.56 到 0.79，我们用的是 0.677。这不会改变名次：AMD 显卡上有评分的模型，最慢的估算也有每秒 17.5 个 token，是扣分线（8 个）的两倍多。详见 [`data/windows_hardware/README.zh-CN.md`](data/windows_hardware/README.zh-CN.md)。
 
 ## 模型列表：`data/models.json`
 

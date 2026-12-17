@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "amd-rx-6500m-4gb",
+  "match": {
+    "gpu_name_contains": "AMD Radeon RX 6500M"
+  },
+  "hardware": {
+    "total_ram_gb": 2.96,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 128.0,
+    "ddr_bandwidth_gbps": 128.0
+  }
+}

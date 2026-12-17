@@ -38,7 +38,7 @@ enough for your task and no bigger.
 **Page 1 · Find a model**
 
 1. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
-   Windows: desktop or laptop, then the NVIDIA card, then its memory (VRAM). Not sure? A pop-up shows how to find
+   Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM). Not sure? A pop-up shows how to find
    them (About This Mac, or Task Manager on Windows). The page
    shows the memory, how much of it the GPU can use (about 74%, see "Main limitations") and the memory bandwidth,
    each with its source.
@@ -69,13 +69,13 @@ enough for your task and no bigger.
 
 **Memory size decides how large a model fits. Memory bandwidth mostly decides how fast it writes.**
 
-| | Mac (unified memory) | Windows PC (NVIDIA card) |
+| | Mac (unified memory) | Windows PC (graphics card) |
 |---|---|---|
 | Memory the GPU can use | **Large**: shared with the whole system, 8–512 GB in total | **Small**: only the card's own memory (VRAM), 4–32 GB |
-| Bandwidth | **Usually lower**: 68–614 GB/s (Ultra chips: 800–1,200) | **Usually higher**: 168–1,792 GB/s, and half of the cards have 448 or more |
+| Bandwidth | **Usually lower**: 68–614 GB/s (Ultra chips: 800–1,200) | **Usually higher**: 128–1,792 GB/s, and half of the cards have 384 or more |
 | So | Fits larger models, but usually writes more slowly | Usually writes faster, but cannot fit very large models |
 
-The figures are the specifications of the Macs and the RTX 30, 40 and 50 cards in our data. Which one is faster is
+The figures are the specifications of the Macs and the NVIDIA and AMD cards in our data. Which one is faster is
 worked out from the bandwidth; we have not tested a Windows PC.
 
 ## Main limitations
@@ -84,7 +84,10 @@ worked out from the bandwidth; we have not tested a Windows PC.
   for every other Mac it is an untested suggestion, and the page says so.
 - **Windows is not tested at all.** The same 74% is used for the memory of every graphics card, and fit, speed and
   rankings are calculated. The PowerShell command has not been tried on a Windows PC. Only NVIDIA GeForce RTX 30, 40
-  and 50 cards are supported for now: no AMD, no Intel, and no PC without such a card.
+  and 50 and AMD Radeon RX 6000, 7000 and 9000 cards are supported for now: no Intel, and no PC without such a card.
+- **Many AMD cards are not on Ollama's list for Windows** (read 2026-12-17: only the desktop RX 7600, 7600 XT,
+  7700 XT, 7800 XT, 7900 GRE, 7900 XT and 7900 XTX are).
+  The others should work through Vulkan; the page says which cards these are.
 - **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models we show our own
   measurements (one M4, 16 GB) where we have them; above about 8K tokens MLX memory did not follow the
   formula.
@@ -110,7 +113,7 @@ measurement: [`experiments/`](experiments/).
 | `data/mac_hardware/` | Every Apple silicon Mac configuration, with sources, and its llmfit profile |
 | `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
 | `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
-| `data/windows_hardware/` | NVIDIA RTX 30, 40 and 50 cards (53 card and memory combinations), with sources, and their llmfit profiles |
+| `data/windows_hardware/` | NVIDIA RTX 30, 40, 50 and AMD RX 6000, 7000, 9000 cards (103 card and memory combinations), with sources, and their llmfit profiles |
 | `data/llmfit_rankings_windows.json`, `tools/rank_all_windows.py` | llmfit's scores for every graphics card, and the script that makes them |
 | `tools/build_site.py` | Copies `data/` into `docs/data/` |
 | `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |

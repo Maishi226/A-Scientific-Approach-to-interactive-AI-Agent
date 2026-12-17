@@ -53,13 +53,14 @@ function renderAll() {
 const OS_KEY = { mac: "ctx_tool_mac", windows: "ctx_tool_windows" };
 const FORMS = { desktop: ["Desktop PC", "台式电脑"], laptop: ["Laptop", "笔记本电脑"] };
 const chipOf = (cfg) => state.hw.chips.find((c) => c.id === cfg.chip_id);
-const shortGpu = (name) => name.replace("NVIDIA GeForce ", "");
+const BRANDS = { NVIDIA: "NVIDIA GeForce", AMD: "AMD Radeon" };
+const shortGpu = (name) => name.replace(/^(NVIDIA GeForce|AMD Radeon) /, "");
 
 // What the first list offers. Mac: one entry per chip. Windows: one entry per card name; versions of a card with the
 // same name (other memory size or type) are chosen in the memory list.
 function chipOptions() {
   if (!isWin()) return state.hw.chips.map((c) => ({ value: c.id, label: `${c.chip} (${L(c.bins, zhBins(c.bins))})` }));
-  const names = state.hw.chips.filter((c) => c.form === $("form").value).map((c) => c.chip);
+  const names = state.hw.chips.filter((c) => c.brand === $("brand").value && c.form === $("form").value).map((c) => c.chip);
   return [...new Set(names)].map((n) => ({ value: n, label: shortGpu(n) }));
 }
 function configsOf(chip) {
@@ -94,20 +95,26 @@ function renderPicker(keep) {
   if (!state.os) return;
   const cfg = state.config, win = isWin();
   $("hw-picker").classList.toggle("win", win);
+  $("brand-box").classList.toggle("hidden", !win);
   $("form-box").classList.toggle("hidden", !win);
   $("win-support").classList.toggle("hidden", !win);
   $("hw-help-question").textContent = win ? L("Not sure which graphics card your PC has?", "不确定你的电脑是什么显卡？")
                                           : L("Not sure which chip and memory your Mac has?", "不确定你的 Mac 是什么芯片、多少内存？");
   $("chip-label").textContent = win ? L("Graphics card", "显卡") : L("Chip", "芯片");
   $("memory-label").textContent = win ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存");
+  const brand = cfg ? cfg.brand : (keep ? keep.brand : $("brand").value);
+  $("brand").innerHTML = `<option value="">${L("NVIDIA or AMD...", "NVIDIA 还是 AMD…")}</option>` +
+    Object.entries(BRANDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("brand").value = brand || "";
   const form = cfg ? cfg.form : (keep ? keep.form : $("form").value);
+  $("form").disabled = !$("brand").value;
   $("form").innerHTML = `<option value="">${L("Desktop or laptop...", "台式还是笔记本…")}</option>` +
     Object.entries(FORMS).map(([k, [en, zh]]) => `<option value="${k}">${L(en, zh)}</option>`).join("");
   $("form").value = form || "";
   const chip = cfg ? (win ? cfg.chip : cfg.chip_id) : (keep ? keep.chip : "");
   $("chip").disabled = win && !$("form").value;
   $("chip").innerHTML = `<option value="">${!win ? L("Choose your chip...", "选择芯片…")
-      : $("form").value ? L("Choose your graphics card...", "选择显卡…") : L("Choose desktop or laptop first", "请先选台式或笔记本")}</option>` +
+      : $("form").value ? L("Choose your graphics card...", "选择显卡…") : L("Choose brand and type first", "请先选品牌和类型")}</option>` +
     chipOptions().map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
   $("chip").value = chip || "";
   const configs = $("chip").value ? configsOf($("chip").value) : [];
@@ -128,7 +135,7 @@ function chooseConfig(profile, keep) {
 
 function sourceName(url) {
   const host = new URL(url).hostname.replace(/^www\.|^images\.|^en\./, "");
-  return { "nvidia.com": "NVIDIA", "tomshardware.com": "Tom's Hardware", "techpowerup.com": "TechPowerUp",
+  return { "nvidia.com": "NVIDIA", "amd.com": "AMD", "tomshardware.com": "Tom's Hardware", "techpowerup.com": "TechPowerUp",
            "wikipedia.org": "Wikipedia" }[host] || host;
 }
 
@@ -136,6 +143,7 @@ function renderHardware() {
   const cfg = state.config, win = isWin();
   $("mac-facts").classList.toggle("hidden", !cfg);
   $("usable-note").classList.toggle("hidden", !cfg);
+  $("gpu-support").classList.add("hidden");
   if (!cfg) return;
   const chip = chipOf(cfg);
   const u = state.hw.gpu_usable;
@@ -144,16 +152,17 @@ function renderHardware() {
                              (s ? `<div class="s">${s}</div>` : "") + `</div>`;
   const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
   const speed = L("; sets how fast the model writes", "；决定模型生成的速度");
+  const maker = win ? cfg.brand : "Apple";
   const notPublished = win
     ? (/our own calculation/.test(chip.notes || "")
         ? L(`Our own calculation from ${link(chip.bandwidth_source, "the memory speed")}`, `我们按${link(chip.bandwidth_source, "显存速度")}算的`)
-        : L(`Not found on NVIDIA's pages; figure from ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`,
-            `NVIDIA 页面上没找到；数字来自 ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`))
+        : L(`Not found on ${maker}'s pages; figure from ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`,
+            `${maker} 页面上没找到；数字来自 ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`))
     : L(`Not published by Apple; ${link(chip.bandwidth_source, "AnandTech's figure")}`,
         `Apple 没有公布；${link(chip.bandwidth_source, "AnandTech 的数据")}`);
   $("mac-facts").innerHTML =
     fact(win ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存"), `${cfg.memory_gb} GB`,
-         link(chip.memory_source, win ? L("NVIDIA specs", "NVIDIA 规格") : L("Apple Tech Specs", "Apple 技术规格"))) +
+         link(chip.memory_source, win ? L(`${maker} specs`, `${maker} 规格`) : L("Apple Tech Specs", "Apple 技术规格"))) +
     fact(L("GPU can use (about)", "GPU 可用（约）"), gb(cfg.gpu_usable_gb),
          cfg.gpu_usable_measured
            ? `<span class="tag-ok">${L("Measured", "实测")}</span> ${L(`on this Mac type (${pct}%)`, `在这种 Mac 上（${pct}%）`)}`
@@ -161,7 +170,16 @@ function renderHardware() {
                ? L(`${pct}% of the graphics memory, suggested`, `按显存的 ${pct}% 估计`)
                : L(`${pct}% of memory, suggested`, `按内存的 ${pct}% 估计`)}`) +
     fact(win ? L("Graphics memory bandwidth", "显存带宽") : L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`,
-         chip.bandwidth_official ? link(chip.bandwidth_source, win ? "NVIDIA" : "Apple") + speed : notPublished);
+         chip.bandwidth_official ? link(chip.bandwidth_source, maker) + speed : notPublished);
+  $("gpu-support").classList.toggle("hidden", !chip.ollama_windows);
+  const gpuDocs = (text) => link("https://docs.ollama.com/gpu", text);
+  if (chip.ollama_windows) $("gpu-support").innerHTML = chip.ollama_windows === "rocm_list"
+    ? L(`This card is on ${gpuDocs("Ollama's list of AMD cards for Windows")}. It needs a recent AMD driver. Not tested by us.`,
+        `这张显卡在 ${gpuDocs("Ollama 的 Windows AMD 显卡名单")}里，需要较新的 AMD 驱动。我们没有测试过。`)
+    : L(`<strong>This card is not on ${gpuDocs("Ollama's list of AMD cards for Windows")}.</strong> Ollama should be able to use it through
+         Vulkan, which is on by default, but we have not tested it. After starting a model, run <code>ollama ps</code>: it should say 100% GPU.`,
+        `<strong>这张显卡不在 ${gpuDocs("Ollama 的 Windows AMD 显卡名单")}里。</strong>Ollama 应该可以通过默认开启的 Vulkan 使用它，但我们没有测试过。
+         启动模型后运行 <code>ollama ps</code>，显示 100% GPU 就说明用上了显卡。`);
   const m = u.measured || u.measured_elsewhere;
   const measured = gb(m.memory_gb * u.fraction);
   $("usable-note").innerHTML = win
@@ -671,8 +689,8 @@ const MAC_HELP = [
 const WINDOWS_HELP = [
   [`Press <strong>Ctrl + Shift + Esc</strong> to open <strong>Task Manager</strong>, then choose <strong>Performance</strong> on the left.`,
    `按 <strong>Ctrl + Shift + Esc</strong> 打开<strong>任务管理器</strong>，然后在左边选择<strong>性能</strong>。`],
-  [`Click <strong>GPU</strong>. If there are two (GPU 0 and GPU 1), choose the one that says <strong>NVIDIA</strong>. Its name is in the top-right corner, for example "NVIDIA GeForce RTX 4060 Laptop GPU". If the name ends with "Laptop GPU", choose <strong>Laptop</strong> on this page.`,
-   `点 <strong>GPU</strong>。如果有两个（GPU 0 和 GPU 1），选写着 <strong>NVIDIA</strong> 的那个。右上角就是显卡型号，例如“NVIDIA GeForce RTX 4060 Laptop GPU”。名字里有“Laptop GPU”的，在本页选<strong>笔记本电脑</strong>。`],
+  [`Click <strong>GPU</strong>. If there are two (GPU 0 and GPU 1), choose the one that says <strong>NVIDIA GeForce RTX</strong> or <strong>AMD Radeon RX</strong>. Its name is in the top-right corner, for example "NVIDIA GeForce RTX 4060 Laptop GPU" or "AMD Radeon RX 7600M XT". Choose <strong>Laptop</strong> on this page if an NVIDIA name ends with "Laptop GPU", or if an AMD number is followed by M or S (7600M XT, 7700S). A name without RX, such as "AMD Radeon Graphics" or "Radeon 780M", is a graphics chip built into the processor and is not supported yet.`,
+   `点 <strong>GPU</strong>。如果有两个（GPU 0 和 GPU 1），选写着 <strong>NVIDIA GeForce RTX</strong> 或 <strong>AMD Radeon RX</strong> 的那个。右上角就是显卡型号，例如“NVIDIA GeForce RTX 4060 Laptop GPU”或“AMD Radeon RX 7600M XT”。NVIDIA 名字里有“Laptop GPU”的，或者 AMD 数字后面带 M 或 S 的（7600M XT、7700S），在本页选<strong>笔记本电脑</strong>。名字里没有 RX 的，比如“AMD Radeon Graphics”或“Radeon 780M”，是处理器自带的集成显卡，暂时还不支持。`],
   [`Below the graphs, <strong>Dedicated GPU memory</strong> shows two numbers, for example "1.2/8.0 GB". The second one is the graphics memory. Don't use "Shared GPU memory".`,
    `图表下面的<strong>专用 GPU 内存</strong>有两个数字，例如“1.2/8.0 GB”，后面那个就是显存。不要看“共享 GPU 内存”。`],
 ];
@@ -693,10 +711,11 @@ for (const b of document.querySelectorAll(".langs button")) b.addEventListener("
 for (const b of document.querySelectorAll("#os-choice button")) b.addEventListener("click", () => {
   if (state.data && b.dataset.os !== state.os) setOS(b.dataset.os);
 });
-$("form").addEventListener("change", () => chooseConfig(null, { form: $("form").value, chip: "" }));
+$("brand").addEventListener("change", () => chooseConfig(null, { brand: $("brand").value, form: $("form").value, chip: "" }));
+$("form").addEventListener("change", () => chooseConfig(null, { brand: $("brand").value, form: $("form").value, chip: "" }));
 $("chip").addEventListener("change", () => {
   const chip = $("chip").value, configs = chip ? configsOf(chip) : [];
-  chooseConfig(configs.length ? configs[0].profile : null, { form: $("form").value, chip });
+  chooseConfig(configs.length ? configs[0].profile : null, { brand: $("brand").value, form: $("form").value, chip });
 });
 $("memory").addEventListener("change", () => chooseConfig($("memory").value || null));
 $("fl-filter").addEventListener("input", renderFitList);

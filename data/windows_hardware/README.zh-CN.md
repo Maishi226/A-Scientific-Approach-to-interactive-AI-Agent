@@ -2,9 +2,9 @@
 
 # 给 llmfit 用的 Windows 显卡说明书
 
-每种 NVIDIA GeForce 显卡（型号 + 显存大小）对应一份 [llmfit](https://github.com/AlexsJones/llmfit) 硬件说明书，和 [`../mac_hardware/`](../mac_hardware/README.zh-CN.md) 对应。用户在网站上选择 Windows 时使用这些数据。
+每种显卡（型号 + 显存大小）对应一份 [llmfit](https://github.com/AlexsJones/llmfit) 硬件说明书，和 [`../mac_hardware/`](../mac_hardware/README.zh-CN.md) 对应。用户在网站上选择 Windows 时使用这些数据。
 
-核对日期：2026-12-17。覆盖 GeForce RTX 30、40、50 系的台式和笔记本显卡：**49 个显卡条目，53 份说明书。**
+核对日期：2026-12-17。台式和笔记本显卡：NVIDIA GeForce RTX 30、40、50 系（49 个条目，53 份说明书）和 AMD Radeon RX 6000、7000、9000 系（48 个条目，50 份说明书）。**一共 97 个显卡条目，103 份说明书。**
 
 ## 文件
 
@@ -21,7 +21,7 @@
 
 | Mac | Windows |
 |---|---|
-| 芯片、CPU / GPU 核心数 | 显卡、CUDA 核心数、台式或笔记本、笔记本功耗范围 |
+| 芯片、CPU / GPU 核心数 | 显卡、CUDA 核心数或流处理器数、台式或笔记本、笔记本功耗范围 |
 | 内存大小（CPU 和 GPU 共用） | 显卡自己的显存、显存类型、接口宽度 |
 | 内存带宽，是否官方 | 相同 |
 | 每个数字的来源页面和原文 | 相同 |
@@ -36,11 +36,13 @@
 
 ## 规则
 
-- 显存大小、显存类型、接口宽度、CUDA 核心数和笔记本功耗：**只用 NVIDIA 自己的页面。**
-- 带宽：在 NVIDIA 页面上找到的就用官方的（49 个条目里有 23 个）。其余 26 个来自 Tom's Hardware、TechPowerUp 或 Wikipedia，标记为 `bandwidth_official: false`。
-- 同名但带宽不同的卡分成不同条目：RTX 4070、3060 Ti、3080、3060、3050。
+- **AMD：所有数字（包括带宽）都来自 AMD 的[显卡规格表](https://www.amd.com/en/products/specifications/graphics.html)。** AMD 没写接口宽度的（RX 7900 XTX、7900 XT、7900M、7800M），用 AMD 的显存速度和带宽算出来。和 TechPowerUp 对照过：有四张卡不同（RX 9060、7400、6650M、6500M），用的是 AMD 的数字，差别写在 `notes` 里。
+- AMD 显卡有 `ollama_windows`：在 [Ollama 的 Windows 名单](https://docs.ollama.com/gpu)里的是 `rocm_list`，不在的是 `not_in_list`（Ollama 要通过 Vulkan 使用）。
+- NVIDIA 的显存大小、显存类型、接口宽度、CUDA 核心数和笔记本功耗：**只用 NVIDIA 自己的页面。**
+- NVIDIA 的带宽：在 NVIDIA 页面上找到的就用官方的（49 个条目里有 23 个）。其余 26 个来自 Tom's Hardware、TechPowerUp 或 Wikipedia，标记为 `bandwidth_official: false`。
+- 同名但带宽不同的卡分成不同条目：RTX 4070、3060 Ti、3080、3060、3050、RX 9050。
 - 知道显存速度时，脚本会检查：接口宽度 × 显存速度 / 8 = 带宽。
-- NVIDIA 给 RTX 4060 和 4060 Ti 宣传的“等效”带宽（453 和 554 GB/s）算上了缓存，这里不用。
+- “等效”带宽算上了缓存，这里不用（NVIDIA：RTX 4060 和 4060 Ti 的 453 和 554 GB/s；AMD：很多卡都有）。
 
 ## 已知局限
 
@@ -48,6 +50,6 @@
 - **RTX 4070 GDDR6 版：** 480 GB/s 是我们自己算的（20 Gb/s × 192 位 / 8）。
 - **RTX 3060 8 GB 和 RTX 3050 6 GB 笔记本版：** 不同来源写法不一致，见 `gpu_cards.json` 里的 `notes`。
 - **RTX 30 系笔记本：** 有些轻薄本用更慢的显存；这里存的是较高的数字，并附了说明。
-- 没有包括：AMD、Intel、工作站显卡、RTX 20 / GTX、只在中国卖的型号、没有独立显卡的电脑。
+- 没有包括：Intel、处理器自带的 AMD 集成显卡、RX 5000 及更旧的卡、RX 6300M（2 GB）、工作站显卡、RTX 20 / GTX、只在中国卖的型号、没有独立显卡的电脑。
 - **是通过工具读取的。** 页面是用网页搜索和抓取工具读的，还没有人逐个数字手工核对。
 - 显卡名单和 [FitLLM](https://github.com/click6067-ship-it/fitllm-engine)（MIT）对照过；没有复制它的数据。

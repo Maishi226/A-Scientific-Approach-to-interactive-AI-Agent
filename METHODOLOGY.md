@@ -72,11 +72,15 @@ Apple never published (AnandTech's figure, marked). Details in
 
 ## The Windows data: `data/windows_hardware/`
 
-NVIDIA GeForce RTX 30, 40 and 50 cards, desktop and laptop: 49 card entries, 53 combinations of card and memory,
-with the source of every figure. 23 of the bandwidths are NVIDIA's own; for the other 26 the page names the other
-source. llmfit's scores (`tools/rank_all_windows.py`) and ours (`model_rank/rank_windows.py`) are computed the same
+NVIDIA GeForce RTX 30, 40 and 50 (49 card entries, 53 combinations of card and memory) and AMD Radeon RX 6000, 7000
+and 9000 (48 entries, 50 combinations), desktop and laptop, with the source of every figure. All AMD bandwidths are
+AMD's own; 23 of the NVIDIA ones are NVIDIA's, and for the other 26 the page names the other source. Ollama lists only
+some AMD cards for Windows (with ROCm); the others should run through Vulkan, and the page says so. llmfit's scores (`tools/rank_all_windows.py`) and ours (`model_rank/rank_windows.py`) are computed the same
 way as for Macs, for the 129 llama.cpp entries only: Ollama uses llama.cpp on these cards. Our speed estimate uses the
-efficiency measured on one Mac, so on graphics cards it is untested too. Details in
+efficiency measured on one Mac, so on graphics cards it is untested too.
+Published llama.cpp results for RX 7000 and 9000 cards (Llama 2 7B Q4_0, collected by whichllm) work out at about 0.56 to
+0.79 against our 0.677. It does not change the order: the slowest ranked model on any AMD card is estimated at 17.5
+tokens/s, more than twice the 8 tokens/s below which the score drops. Details in
 [`data/windows_hardware/README.md`](data/windows_hardware/README.md).
 
 ## The model list: `data/models.json`

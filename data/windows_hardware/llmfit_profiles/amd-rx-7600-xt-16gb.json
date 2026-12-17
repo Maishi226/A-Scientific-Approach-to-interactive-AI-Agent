@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "amd-rx-7600-xt-16gb",
+  "match": {
+    "gpu_name_contains": "AMD Radeon RX 7600 XT"
+  },
+  "hardware": {
+    "total_ram_gb": 11.84,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 288.0,
+    "ddr_bandwidth_gbps": 288.0
+  }
+}

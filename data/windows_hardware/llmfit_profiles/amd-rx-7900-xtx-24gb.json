@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "amd-rx-7900-xtx-24gb",
+  "match": {
+    "gpu_name_contains": "AMD Radeon RX 7900 XTX"
+  },
+  "hardware": {
+    "total_ram_gb": 17.76,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 960.0,
+    "ddr_bandwidth_gbps": 960.0
+  }
+}

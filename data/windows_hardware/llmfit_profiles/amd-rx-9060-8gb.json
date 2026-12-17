@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "amd-rx-9060-8gb",
+  "match": {
+    "gpu_name_contains": "AMD Radeon RX 9060"
+  },
+  "hardware": {
+    "total_ram_gb": 5.92,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 288.0,
+    "ddr_bandwidth_gbps": 288.0
+  }
+}

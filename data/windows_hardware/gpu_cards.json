@@ -1,13 +1,16 @@
 {
- "about": "NVIDIA GeForce RTX 30, 40 and 50 graphics cards for Windows PCs (desktop and laptop), with memory size (VRAM) and memory bandwidth. Same structure as ../mac_hardware/mac_chips.json. 'as_written' is the wording or figure on the source page.",
+ "about": "Graphics cards for Windows PCs: NVIDIA GeForce RTX 30, 40 and 50, and AMD Radeon RX 6000, 7000 and 9000 (desktop and laptop), with memory size (VRAM) and memory bandwidth. Same structure as ../mac_hardware/mac_chips.json. 'as_written' is the wording or figure on the source page.",
  "checked": "2026-12-17",
- "units": "memory_gb as NVIDIA writes it ('8 GB'); the card's 'GB' is GiB (Ollama's log shows 12.0 GiB for an RTX 4070). bandwidth_gbps in GB/s. data_rate_gbps is filled in only where a source gives it.",
+ "units": "memory_gb as the maker writes it ('8 GB'); the card's 'GB' is GiB (Ollama's log shows 12.0 GiB for an RTX 4070). bandwidth_gbps in GB/s. data_rate_gbps is filled in only where a source gives it.",
  "rules": [
-  "Memory sizes, memory type, interface width, CUDA cores and laptop power come from NVIDIA's own comparison pages for every entry.",
-  "Bandwidth comes from NVIDIA where NVIDIA publishes it (bandwidth_official: true). Where we found no NVIDIA page with the figure, it comes from Tom's Hardware, TechPowerUp or Wikipedia and is marked bandwidth_official: false.",
-  "A card is split into several entries only where versions with the same name have a different bandwidth (RTX 4070, 3060 Ti, 3080, 3060, 3050). Sizes with the same bandwidth are one entry.",
+  "NVIDIA: memory sizes, memory type, interface width, CUDA cores and laptop power come from NVIDIA's own comparison pages for every entry.",
+  "NVIDIA: bandwidth comes from NVIDIA where NVIDIA publishes it (bandwidth_official: true). Where we found no NVIDIA page with the figure, it comes from Tom's Hardware, TechPowerUp or Wikipedia and is marked bandwidth_official: false.",
+  "A card is split into several entries only where versions with the same name have a different bandwidth (RTX 4070, 3060 Ti, 3080, 3060, 3050, RX 9050). Sizes with the same bandwidth are one entry.",
   "Desktop and laptop cards with the same name are different cards and always separate entries.",
-  "Where the data rate is known, build_profiles.py checks interface width x data rate / 8 = bandwidth."
+  "Where the data rate is known, build_profiles.py checks interface width x data rate / 8 = bandwidth.",
+  "AMD: every figure comes from AMD's Graphics Specifications table, bandwidth included; the interface width is worked out where AMD leaves it out (see notes). AMD's 'effective' bandwidth counts the cache and is not used. Compared with TechPowerUp (dbgpu 2025 data); differences are in notes.",
+  "AMD, left out: RX 6300M (2 GB, too small) and RX 6800 XT Midnight Black (same figures as the RX 6800 XT).",
+  "ollama_windows (AMD only): 'rocm_list' = on Ollama's list of AMD cards supported on Windows with ROCm (docs.ollama.com/gpu, read 2026-12-17); 'not_in_list' = not on it, so Ollama would have to use Vulkan. Neither was tested by us."
  ],
  "gpu_usable": {
   "fraction": 0.74,
@@ -45,6 +48,7 @@
  "chips": [
   {
    "id": "rtx-5090",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5090",
    "form": "desktop",
    "bins": "desktop, 21760 CUDA cores, 512-bit GDDR7",
@@ -71,6 +75,7 @@
   },
   {
    "id": "rtx-5080",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5080",
    "form": "desktop",
    "bins": "desktop, 10752 CUDA cores, 256-bit GDDR7",
@@ -97,6 +102,7 @@
   },
   {
    "id": "rtx-5070-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5070 Ti",
    "form": "desktop",
    "bins": "desktop, 8960 CUDA cores, 256-bit GDDR7",
@@ -123,6 +129,7 @@
   },
   {
    "id": "rtx-5070",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5070",
    "form": "desktop",
    "bins": "desktop, 6144 CUDA cores, 192-bit GDDR7",
@@ -149,6 +156,7 @@
   },
   {
    "id": "rtx-5060-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5060 Ti",
    "form": "desktop",
    "bins": "desktop, 4608 CUDA cores, 128-bit GDDR7",
@@ -175,6 +183,7 @@
   },
   {
    "id": "rtx-5060",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5060",
    "form": "desktop",
    "bins": "desktop, 3840 CUDA cores, 128-bit GDDR7",
@@ -200,6 +209,7 @@
   },
   {
    "id": "rtx-5050",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5050",
    "form": "desktop",
    "bins": "desktop, 2560 CUDA cores, 128-bit GDDR6",
@@ -225,6 +235,7 @@
   },
   {
    "id": "rtx-4090",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4090",
    "form": "desktop",
    "bins": "desktop, 16384 CUDA cores, 384-bit GDDR6X",
@@ -251,6 +262,7 @@
   },
   {
    "id": "rtx-4080-super",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4080 SUPER",
    "form": "desktop",
    "bins": "desktop, 10240 CUDA cores, 256-bit GDDR6X",
@@ -276,6 +288,7 @@
   },
   {
    "id": "rtx-4080",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4080",
    "form": "desktop",
    "bins": "desktop, 9728 CUDA cores, 256-bit GDDR6X",
@@ -302,6 +315,7 @@
   },
   {
    "id": "rtx-4070-ti-super",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070 Ti SUPER",
    "form": "desktop",
    "bins": "desktop, 8448 CUDA cores, 256-bit GDDR6X",
@@ -328,6 +342,7 @@
   },
   {
    "id": "rtx-4070-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070 Ti",
    "form": "desktop",
    "bins": "desktop, 7680 CUDA cores, 192-bit GDDR6X",
@@ -353,6 +368,7 @@
   },
   {
    "id": "rtx-4070-super",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070 SUPER",
    "form": "desktop",
    "bins": "desktop, 7168 CUDA cores, 192-bit GDDR6X",
@@ -379,6 +395,7 @@
   },
   {
    "id": "rtx-4070",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070",
    "form": "desktop",
    "bins": "desktop, 5888 CUDA cores, 192-bit GDDR6X",
@@ -405,6 +422,7 @@
   },
   {
    "id": "rtx-4070-gddr6",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070",
    "form": "desktop",
    "bins": "desktop, 5888 CUDA cores, 192-bit GDDR6",
@@ -431,6 +449,7 @@
   },
   {
    "id": "rtx-4060-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4060 Ti",
    "form": "desktop",
    "bins": "desktop, 4352 CUDA cores, 128-bit GDDR6",
@@ -458,6 +477,7 @@
   },
   {
    "id": "rtx-4060",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4060",
    "form": "desktop",
    "bins": "desktop, 3072 CUDA cores, 128-bit GDDR6",
@@ -485,6 +505,7 @@
   },
   {
    "id": "rtx-3090-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3090 Ti",
    "form": "desktop",
    "bins": "desktop, 10752 CUDA cores, 384-bit GDDR6X",
@@ -510,6 +531,7 @@
   },
   {
    "id": "rtx-3090",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3090",
    "form": "desktop",
    "bins": "desktop, 10496 CUDA cores, 384-bit GDDR6X",
@@ -535,6 +557,7 @@
   },
   {
    "id": "rtx-3080-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3080 Ti",
    "form": "desktop",
    "bins": "desktop, 10240 CUDA cores, 384-bit GDDR6X",
@@ -560,6 +583,7 @@
   },
   {
    "id": "rtx-3080-12gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3080",
    "form": "desktop",
    "bins": "desktop, 8960 CUDA cores, 384-bit GDDR6X",
@@ -585,6 +609,7 @@
   },
   {
    "id": "rtx-3080-10gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3080",
    "form": "desktop",
    "bins": "desktop, 8704 CUDA cores, 320-bit GDDR6X",
@@ -610,6 +635,7 @@
   },
   {
    "id": "rtx-3070-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3070 Ti",
    "form": "desktop",
    "bins": "desktop, 6144 CUDA cores, 256-bit GDDR6X",
@@ -635,6 +661,7 @@
   },
   {
    "id": "rtx-3070",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3070",
    "form": "desktop",
    "bins": "desktop, 5888 CUDA cores, 256-bit GDDR6",
@@ -660,6 +687,7 @@
   },
   {
    "id": "rtx-3060-ti",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3060 Ti",
    "form": "desktop",
    "bins": "desktop, 4864 CUDA cores, 256-bit GDDR6",
@@ -686,6 +714,7 @@
   },
   {
    "id": "rtx-3060-ti-gddr6x",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3060 Ti",
    "form": "desktop",
    "bins": "desktop, 4864 CUDA cores, 256-bit GDDR6X",
@@ -712,6 +741,7 @@
   },
   {
    "id": "rtx-3060-12gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3060",
    "form": "desktop",
    "bins": "desktop, 3584 CUDA cores, 192-bit GDDR6",
@@ -738,6 +768,7 @@
   },
   {
    "id": "rtx-3060-8gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3060",
    "form": "desktop",
    "bins": "desktop, 3584 CUDA cores, 128-bit GDDR6",
@@ -764,6 +795,7 @@
   },
   {
    "id": "rtx-3050-8gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3050",
    "form": "desktop",
    "bins": "desktop, 2560 CUDA cores, 128-bit GDDR6",
@@ -790,6 +822,7 @@
   },
   {
    "id": "rtx-3050-6gb",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3050",
    "form": "desktop",
    "bins": "desktop, 2304 CUDA cores, 96-bit GDDR6",
@@ -815,6 +848,7 @@
   },
   {
    "id": "rtx-5090-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5090 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 10496 CUDA cores, 256-bit GDDR7, 95-150 W",
@@ -840,6 +874,7 @@
   },
   {
    "id": "rtx-5080-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5080 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 7680 CUDA cores, 256-bit GDDR7, 80-150 W",
@@ -865,6 +900,7 @@
   },
   {
    "id": "rtx-5070-ti-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 5888 CUDA cores, 192-bit GDDR7, 60-115 W",
@@ -890,6 +926,7 @@
   },
   {
    "id": "rtx-5070-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5070 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 4608 CUDA cores, 128-bit GDDR7, 50-100 W",
@@ -916,6 +953,7 @@
   },
   {
    "id": "rtx-5060-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5060 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 3328 CUDA cores, 128-bit GDDR7, 45-100 W",
@@ -941,6 +979,7 @@
   },
   {
    "id": "rtx-5050-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 5050 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 2560 CUDA cores, 128-bit GDDR7, 35-100 W",
@@ -966,6 +1005,7 @@
   },
   {
    "id": "rtx-4090-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4090 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 9728 CUDA cores, 256-bit GDDR6, 80-150 W",
@@ -991,6 +1031,7 @@
   },
   {
    "id": "rtx-4080-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4080 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 7424 CUDA cores, 192-bit GDDR6, 60-150 W",
@@ -1016,6 +1057,7 @@
   },
   {
    "id": "rtx-4070-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4070 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 4608 CUDA cores, 128-bit GDDR6, 35-115 W",
@@ -1041,6 +1083,7 @@
   },
   {
    "id": "rtx-4060-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4060 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 3072 CUDA cores, 128-bit GDDR6, 35-115 W",
@@ -1066,6 +1109,7 @@
   },
   {
    "id": "rtx-4050-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 4050 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 2560 CUDA cores, 96-bit GDDR6, 35-115 W",
@@ -1091,6 +1135,7 @@
   },
   {
    "id": "rtx-3080-ti-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 7424 CUDA cores, 256-bit GDDR6, 80-150 W",
@@ -1117,6 +1162,7 @@
   },
   {
    "id": "rtx-3080-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3080 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 6144 CUDA cores, 256-bit GDDR6, 80-150 W",
@@ -1144,6 +1190,7 @@
   },
   {
    "id": "rtx-3070-ti-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 5888 CUDA cores, 256-bit GDDR6, 80-125 W",
@@ -1170,6 +1217,7 @@
   },
   {
    "id": "rtx-3070-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3070 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 5120 CUDA cores, 256-bit GDDR6, 80-125 W",
@@ -1196,6 +1244,7 @@
   },
   {
    "id": "rtx-3060-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3060 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 3840 CUDA cores, 192-bit GDDR6, 60-115 W",
@@ -1222,6 +1271,7 @@
   },
   {
    "id": "rtx-3050-ti-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 2560 CUDA cores, 128-bit GDDR6, 35-80 W",
@@ -1247,6 +1297,7 @@
   },
   {
    "id": "rtx-3050-4gb-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3050 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 2048-2560 CUDA cores, 128-bit GDDR6, 35-80 W",
@@ -1273,6 +1324,7 @@
   },
   {
    "id": "rtx-3050-6gb-laptop",
+   "brand": "NVIDIA",
    "chip": "NVIDIA GeForce RTX 3050 Laptop GPU",
    "form": "laptop",
    "bins": "laptop, 2048-2560 CUDA cores, 96-bit GDDR6, 35-80 W",
@@ -1296,6 +1348,1316 @@
     }
    ],
    "notes": "Wikipedia lists 144 GB/s (12 GT/s). TechPowerUp's 168 (14 Gbps) is used."
+  },
+  {
+   "id": "rx-9070-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9070 XT",
+   "form": "desktop",
+   "bins": "desktop, 4096 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 640,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 640 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-9070-gre",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9070 GRE",
+   "form": "desktop",
+   "bins": "desktop, 3072 stream processors, 192-bit GDDR6",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 432,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 432 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-9070",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9070",
+   "form": "desktop",
+   "bins": "desktop, 3584 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 640,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 640 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-9060-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9060 XT",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8,
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 320,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 320 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB / 16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD lists the two memory sizes as two rows with the same bandwidth."
+  },
+  {
+   "id": "rx-9060-xt-lp",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9060 XT LP",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 320,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 320 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-9060",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9060",
+   "form": "desktop",
+   "bins": "desktop, 1792 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "TechPowerUp gives 322 GB/s; AMD gives 18 Gbps and 288 GB/s, which is used."
+  },
+  {
+   "id": "rx-9050",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9050",
+   "form": "desktop",
+   "bins": "desktop, 1024 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-9050-4gb",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 9050",
+   "form": "desktop",
+   "bins": "desktop, 1024 stream processors, 64-bit GDDR6",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 144,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 144 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-7900-xtx",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7900 XTX",
+   "form": "desktop",
+   "bins": "desktop, 6144 stream processors, 384-bit GDDR6",
+   "memory_gb": [
+    24
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 384,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 960,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 960 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "24 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list",
+   "notes": "AMD's table leaves out the interface width; 384-bit is worked out from AMD's memory speed and bandwidth."
+  },
+  {
+   "id": "rx-7900-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7900 XT",
+   "form": "desktop",
+   "bins": "desktop, 5376 stream processors, 320-bit GDDR6",
+   "memory_gb": [
+    20
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 320,
+   "data_rate_gbps": 20,
+   "bandwidth_gbps": 800,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 800 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "20 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list",
+   "notes": "AMD's table leaves out the interface width; 320-bit is worked out from AMD's memory speed and bandwidth."
+  },
+  {
+   "id": "rx-7900-gre",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7900 GRE",
+   "form": "desktop",
+   "bins": "desktop, 5120 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 576,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 576 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list"
+  },
+  {
+   "id": "rx-7800-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7800 XT",
+   "form": "desktop",
+   "bins": "desktop, 3840 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 19.5,
+   "bandwidth_gbps": 624,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 624 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list"
+  },
+  {
+   "id": "rx-7700-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7700 XT",
+   "form": "desktop",
+   "bins": "desktop, 3456 stream processors, 192-bit GDDR6",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 432,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 432 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list"
+  },
+  {
+   "id": "rx-7700",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7700",
+   "form": "desktop",
+   "bins": "desktop, 2560 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 19.5,
+   "bandwidth_gbps": 624,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 624 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-7600-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7600 XT",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list"
+  },
+  {
+   "id": "rx-7600",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7600",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "rocm_list"
+  },
+  {
+   "id": "rx-7400",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7400",
+   "form": "desktop",
+   "bins": "desktop, 1792 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 10.8,
+   "bandwidth_gbps": 173,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 173 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "TechPowerUp gives 288 GB/s; AMD gives 10.8 Gbps and 173 GB/s, which is used."
+  },
+  {
+   "id": "rx-6950-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6950 XT",
+   "form": "desktop",
+   "bins": "desktop, 5120 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 576,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 576 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6900-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6900 XT",
+   "form": "desktop",
+   "bins": "desktop, 5120 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 512,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 512 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6800-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6800 XT",
+   "form": "desktop",
+   "bins": "desktop, 4608 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 512,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 512 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6800",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6800",
+   "form": "desktop",
+   "bins": "desktop, 3840 stream processors, 256-bit GDDR6",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 512,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 512 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6750-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6750 XT",
+   "form": "desktop",
+   "bins": "desktop, 2560 stream processors, 192-bit GDDR6",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 432,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 432 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6700-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6700 XT",
+   "form": "desktop",
+   "bins": "desktop, 2560 stream processors, 192-bit GDDR6",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 384,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 384 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6700",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6700",
+   "form": "desktop",
+   "bins": "desktop, 2304 stream processors, 160-bit GDDR6",
+   "memory_gb": [
+    10
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 160,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 320,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 320 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "10 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD's table gives two memory speeds (16 and 14 Gbps); the bandwidth of 320 GB/s matches 16."
+  },
+  {
+   "id": "rx-6650-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6650 XT",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 17.5,
+   "bandwidth_gbps": 280,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 280 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6600-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6600 XT",
+   "form": "desktop",
+   "bins": "desktop, 2048 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6600",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6600",
+   "form": "desktop",
+   "bins": "desktop, 1792 stream processors, 128-bit GDDR6",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 14,
+   "bandwidth_gbps": 224,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 224 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6500-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6500 XT",
+   "form": "desktop",
+   "bins": "desktop, 1024 stream processors, 64-bit GDDR6",
+   "memory_gb": [
+    4,
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 144,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 144 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB / 8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD lists the two memory sizes as two rows with the same bandwidth."
+  },
+  {
+   "id": "rx-6400",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6400",
+   "form": "desktop",
+   "bins": "desktop, 768 stream processors, 64-bit GDDR6",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 128,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 128 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-7900m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7900M",
+   "form": "laptop",
+   "bins": "laptop, 4608 stream processors, 256-bit GDDR6, up to 180 W",
+   "memory_gb": [
+    16
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 256,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 576,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 576 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "16 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD's table leaves out the interface width; 256-bit is worked out from AMD's memory speed and bandwidth."
+  },
+  {
+   "id": "rx-7800m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7800M",
+   "form": "laptop",
+   "bins": "laptop, 3840 stream processors, 192-bit GDDR6, up to 180 W",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 432,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 432 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD's table leaves out the interface width; 192-bit is worked out from AMD's memory speed and bandwidth."
+  },
+  {
+   "id": "rx-7700s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7700S",
+   "form": "laptop",
+   "bins": "laptop, 32 compute units, 128-bit GDDR6, up to 100 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "AMD's table leaves out the stream processors."
+  },
+  {
+   "id": "rx-7600m-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7600M XT",
+   "form": "laptop",
+   "bins": "laptop, 2048 stream processors, 128-bit GDDR6, up to 120 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 288,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 288 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-7600m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7600M",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 90 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-7600s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 7600S",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 75 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6850m-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6850M XT",
+   "form": "laptop",
+   "bins": "laptop, 2560 stream processors, 192-bit GDDR6, up to 165 W",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 432,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 432 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6800m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6800M",
+   "form": "laptop",
+   "bins": "laptop, 2560 stream processors, 192-bit GDDR6, 145+ W",
+   "memory_gb": [
+    12
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 192,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 384,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 384 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "12 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6800s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6800S",
+   "form": "laptop",
+   "bins": "laptop, 2048 stream processors, 128-bit GDDR6, up to 100 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6700m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6700M",
+   "form": "laptop",
+   "bins": "laptop, 2304 stream processors, 160-bit GDDR6, up to 135 W",
+   "memory_gb": [
+    10
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 160,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 320,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 320 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "10 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6700s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6700S",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 80 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 14,
+   "bandwidth_gbps": 224,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 224 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6650m-xt",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6650M XT",
+   "form": "laptop",
+   "bins": "laptop, 2048 stream processors, 128-bit GDDR6, up to 120 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6650m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6650M",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 120 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 256,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 256 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "TechPowerUp gives 224 GB/s; AMD gives 16 Gbps and 256 GB/s, which is used."
+  },
+  {
+   "id": "rx-6600m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6600M",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 100 W",
+   "memory_gb": [
+    8
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 14,
+   "bandwidth_gbps": 224,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 224 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "8 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6600s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6600S",
+   "form": "laptop",
+   "bins": "laptop, 1792 stream processors, 128-bit GDDR6, up to 80 W",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 128,
+   "data_rate_gbps": 14,
+   "bandwidth_gbps": 224,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 224 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6550m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6550M",
+   "form": "laptop",
+   "bins": "laptop, 1024 stream processors, 64-bit GDDR6, up to 80 W",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 18,
+   "bandwidth_gbps": 144,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 144 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6550s",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6550S",
+   "form": "laptop",
+   "bins": "laptop, 1024 stream processors, 64-bit GDDR6, up to 50 W",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 128,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 128 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
+  },
+  {
+   "id": "rx-6500m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6500M",
+   "form": "laptop",
+   "bins": "laptop, 1024 stream processors, 64-bit GDDR6, up to 50 W",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": null,
+   "bandwidth_gbps": 128,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 128 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list",
+   "notes": "TechPowerUp gives 144 GB/s; AMD gives 128 GB/s, which is used."
+  },
+  {
+   "id": "rx-6450m",
+   "brand": "AMD",
+   "chip": "AMD Radeon RX 6450M",
+   "form": "laptop",
+   "bins": "laptop, 768 stream processors, 64-bit GDDR6, up to 50 W",
+   "memory_gb": [
+    4
+   ],
+   "memory_type": "GDDR6",
+   "memory_interface_bit": 64,
+   "data_rate_gbps": 16,
+   "bandwidth_gbps": 128,
+   "bandwidth_official": true,
+   "bandwidth_as_written": "Up to 128 GB/s",
+   "bandwidth_sources": [
+    "https://www.amd.com/en/products/specifications/graphics.html"
+   ],
+   "memory_sources": [
+    {
+     "page": "AMD, Graphics Specifications",
+     "url": "https://www.amd.com/en/products/specifications/graphics.html",
+     "as_written": "4 GB, GDDR6"
+    }
+   ],
+   "ollama_windows": "not_in_list"
   }
  ]
 }

@@ -227,7 +227,7 @@
   .picker { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 14px; }
   .picker label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; margin-bottom: 4px; }
   .picker select { width: 100%; }
-  #hw-picker.win .picker { grid-template-columns: 1fr 1.4fr 1fr; }
+  #hw-picker.win .picker { grid-template-columns: 1fr 1fr 1.3fr 1fr; }
   .os-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; }
   .os-choice button { padding: 14px; font-size: 17px; font-weight: 600; border-radius: 14px; background: rgba(255,255,255,.65);
                       color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
@@ -335,17 +335,19 @@
     <p class="sub"><span id="hw-help-question"></span>
        <a href="#" class="help" id="mac-help-open"><span class="en">See how to check</span><span class="zh">看看怎么查</span></a></p>
     <div class="picker">
+      <div class="hidden" id="brand-box"><label for="brand"><span class="en">Brand</span><span class="zh">品牌</span></label><select id="brand"></select></div>
       <div class="hidden" id="form-box"><label for="form"><span class="en">Type</span><span class="zh">类型</span></label><select id="form"></select></div>
       <div><label for="chip" id="chip-label"></label><select id="chip"><option value="">Loading...</option></select></div>
       <div><label for="memory" id="memory-label"></label><select id="memory" disabled><option value=""></option></select></div>
     </div>
-    <p class="small muted hidden" id="win-support"><span class="en">Only NVIDIA GeForce RTX 30, 40 and 50 cards for now. With an AMD or Intel card, or no graphics card, this tool cannot help yet.</span><span class="zh">目前只支持 NVIDIA GeForce RTX 30、40、50 系显卡。AMD、Intel 显卡或没有独立显卡的电脑，暂时还不支持。</span></p>
+    <p class="small muted hidden" id="win-support"><span class="en">Only NVIDIA GeForce RTX 30, 40, 50 and AMD Radeon RX 6000, 7000, 9000 cards for now. With another card (such as Intel Arc), or no graphics card of its own, this tool cannot help yet.</span><span class="zh">目前只支持 NVIDIA GeForce RTX 30、40、50 系和 AMD Radeon RX 6000、7000、9000 系显卡。其他显卡（比如 Intel Arc）或没有独立显卡的电脑，暂时还不支持。</span></p>
     </div>
     <div class="facts hidden" id="mac-facts"></div>
+    <p class="small muted hidden" id="gpu-support" style="margin:10px 0 0"></p>
     <div class="tech hidden" id="usable-note"></div>
     <details class="tech" id="mac-vs-windows"><summary><span class="en">Mac or Windows: what is the difference?</span><span class="zh">Mac 和 Windows 有什么差别？</span></summary>
-      <div class="en"><p><strong>Memory size decides how large a model fits. Memory bandwidth mostly decides how fast it writes.</strong></p><table><tr><th></th><th>Mac</th><th>Windows (NVIDIA card)</th></tr><tr><td>Memory the GPU can use</td><td><strong>Large</strong>: shared with the whole system, 8–512 GB in total</td><td><strong>Small</strong>: only the card's own memory (VRAM), 4–32 GB</td></tr><tr><td>Bandwidth</td><td><strong>Usually lower</strong>: 68–614 GB/s (Ultra chips: 800–1,200)</td><td><strong>Usually higher</strong>: 168–1,792 GB/s</td></tr><tr><td>So</td><td>Fits larger models, but usually writes more slowly</td><td>Usually writes faster, but cannot fit very large models</td></tr></table><p>Specifications of the Macs and cards in our data. Which one is faster is worked out from the bandwidth; we have not tested a Windows PC.</p></div>
-      <div class="zh"><p><strong>内存大小决定能装下多大的模型，内存带宽主要决定生成得多快。</strong></p><table><tr><th></th><th>Mac</th><th>Windows（NVIDIA 显卡）</th></tr><tr><td>GPU 能用的内存</td><td><strong>大</strong>：和整个系统共用，总共 8–512 GB</td><td><strong>小</strong>：只能用显卡自己的显存，4–32 GB</td></tr><tr><td>带宽</td><td><strong>通常较小</strong>：68–614 GB/s（Ultra 芯片是 800–1,200）</td><td><strong>通常较大</strong>：168–1,792 GB/s</td></tr><tr><td>所以</td><td>能装下更大的模型，但通常生成较慢</td><td>通常生成更快，但装不下很大的模型</td></tr></table><p>数字是我们数据里的 Mac 和显卡的规格。谁快谁慢是按带宽推算的，我们没有测试过 Windows 电脑。</p></div>
+      <div class="en"><p><strong>Memory size decides how large a model fits. Memory bandwidth mostly decides how fast it writes.</strong></p><table><tr><th></th><th>Mac</th><th>Windows (graphics card)</th></tr><tr><td>Memory the GPU can use</td><td><strong>Large</strong>: shared with the whole system, 8–512 GB in total</td><td><strong>Small</strong>: only the card's own memory (VRAM), 4–32 GB</td></tr><tr><td>Bandwidth</td><td><strong>Usually lower</strong>: 68–614 GB/s (Ultra chips: 800–1,200)</td><td><strong>Usually higher</strong>: 128–1,792 GB/s</td></tr><tr><td>So</td><td>Fits larger models, but usually writes more slowly</td><td>Usually writes faster, but cannot fit very large models</td></tr></table><p>Specifications of the Macs and cards in our data. Which one is faster is worked out from the bandwidth; we have not tested a Windows PC.</p></div>
+      <div class="zh"><p><strong>内存大小决定能装下多大的模型，内存带宽主要决定生成得多快。</strong></p><table><tr><th></th><th>Mac</th><th>Windows（独立显卡）</th></tr><tr><td>GPU 能用的内存</td><td><strong>大</strong>：和整个系统共用，总共 8–512 GB</td><td><strong>小</strong>：只能用显卡自己的显存，4–32 GB</td></tr><tr><td>带宽</td><td><strong>通常较小</strong>：68–614 GB/s（Ultra 芯片是 800–1,200）</td><td><strong>通常较大</strong>：128–1,792 GB/s</td></tr><tr><td>所以</td><td>能装下更大的模型，但通常生成较慢</td><td>通常生成更快，但装不下很大的模型</td></tr></table><p>数字是我们数据里的 Mac 和显卡的规格。谁快谁慢是按带宽推算的，我们没有测试过 Windows 电脑。</p></div>
     </details>
   </section>
 
@@ -550,7 +552,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2026-12-17"></script>
-<script src="app.js?v=2026-12-17"></script>
+<script src="calc.js?v=2026-12-17b"></script>
+<script src="app.js?v=2026-12-17b"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@
 
 **第 1 页 · 找模型**
 
-1. **你的电脑**：先选 **Mac** 或 **Windows**（一开始都不选）。Mac 选芯片和内存大小；Windows 选台式或笔记本，再选 NVIDIA 显卡型号和显存。不确定的话，点链接会弹出窗口教你怎么查（Mac 看“关于本机”，Windows 看任务管理器）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
+1. **你的电脑**：先选 **Mac** 或 **Windows**（一开始都不选）。Mac 选芯片和内存大小；Windows 先选 NVIDIA 或 AMD，再选台式或笔记本、显卡型号和显存。不确定的话，点链接会弹出窗口教你怎么查（Mac 看“关于本机”，Windows 看任务管理器）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
 2. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，并排显示这台电脑上的两个排名：**我们的评分**（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）和 [llmfit](https://github.com/AlexsJones/llmfit) 的评分，模型按我们的评分排序，llmfit 的评分和名次列在旁边作对比。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 2 页。
 
 **第 2 页 · 设置上下文长度**（页面最上面显示你选的模型）
@@ -33,18 +33,19 @@
 
 **内存大小决定能装下多大的模型，内存带宽主要决定生成得多快。**
 
-| | Mac（统一内存） | Windows 电脑（NVIDIA 显卡） |
+| | Mac（统一内存） | Windows 电脑（独立显卡） |
 |---|---|---|
 | GPU 能用的内存 | **大**：和整个系统共用，总共 8–512 GB | **小**：只能用显卡自己的显存，4–32 GB |
-| 带宽 | **通常较小**：68–614 GB/s（Ultra 芯片是 800–1,200） | **通常较大**：168–1,792 GB/s，一半的显卡在 448 以上（含 448） |
+| 带宽 | **通常较小**：68–614 GB/s（Ultra 芯片是 800–1,200） | **通常较大**：128–1,792 GB/s，一半的显卡在 384 以上（含 384） |
 | 所以 | 能装下更大的模型，但通常生成较慢 | 通常生成更快，但装不下很大的模型 |
 
-数字是我们数据里的 Mac 和 RTX 30、40、50 系显卡的规格。谁快谁慢是按带宽推算的，我们没有测试过 Windows 电脑。
+数字是我们数据里的 Mac、NVIDIA 和 AMD 显卡的规格。谁快谁慢是按带宽推算的，我们没有测试过 Windows 电脑。
 
 ## 主要局限
 
 - **按 Mac 内存的约 74% 估计 GPU 可用内存。** 只在一台 Mac（M4，16 GB）上实测过；其他 Mac 都是未经测试的建议值，页面上也会注明。
-- **Windows 完全没有测试过。** 每张显卡的显存也按 74% 计算；能不能放下、速度和排名都是算出来的，PowerShell 命令也没有在 Windows 电脑上试过。目前只支持 NVIDIA GeForce RTX 30、40、50 系显卡，不支持 AMD、Intel 显卡和没有这类显卡的电脑。
+- **Windows 完全没有测试过。** 每张显卡的显存也按 74% 计算；能不能放下、速度和排名都是算出来的，PowerShell 命令也没有在 Windows 电脑上试过。目前只支持 NVIDIA GeForce RTX 30、40、50 系和 AMD Radeon RX 6000、7000、9000 系显卡，不支持 Intel 显卡和没有这类显卡的电脑。
+- **很多 AMD 显卡不在 Ollama 的 Windows 名单里**（2026-12-17 查看：只有台式的 RX 7600、7600 XT、7700 XT、7800 XT、7900 GRE、7900 XT、7900 XTX 在）。其他的应该可以通过 Vulkan 使用；页面上会写明是哪些卡。
 - **只对 llama.cpp（GGUF）模型预测内存。** MLX 模型显示我们自己的实测数据（一台 16 GB 的 M4），有数据的才显示；超过约 8K token 后，MLX 的内存就不再符合公式。
 - **公式只在两个 llama.cpp 模型上核对过**，对比的是 Ollama 报告的大小，每个设置只测了一次。
 - **两个排名都不决定模型装不装得下。** llmfit（1.1.22，为每种 Mac 和显卡预先算好）偏爱小模型，估算时用的量化版本也比 Ollama 下载的更高。我们的评分（[`model_rank/`](model_rank/README.zh-CN.md)）用的是 whichllm 合并的公开榜单成绩；没有榜单成绩的模型不打分，而且还没用我们自己的实验验证过。
@@ -63,7 +64,7 @@
 | `data/mac_hardware/` | 每种 Apple 芯片 Mac 配置的数据（附来源），以及对应的 llmfit 说明书 |
 | `data/llmfit_rankings.json` | 每种 Mac 配置的 llmfit 评分（由 `tools/rank_all_macs.py --merge` 从 `llmfit_rankings_llamacpp.json` 和 `llmfit_rankings_mlx.json` 合并而成） |
 | `tools/rank_all_macs.py` | 为每种 Mac 配置运行一次 llmfit |
-| `data/windows_hardware/` | NVIDIA RTX 30、40、50 系显卡的数据（53 种型号 + 显存组合，附来源），以及对应的 llmfit 说明书 |
+| `data/windows_hardware/` | NVIDIA RTX 30、40、50 系和 AMD RX 6000、7000、9000 系显卡的数据（103 种型号 + 显存组合，附来源），以及对应的 llmfit 说明书 |
 | `data/llmfit_rankings_windows.json`、`tools/rank_all_windows.py` | 每种显卡的 llmfit 评分，以及生成它的脚本 |
 | `tools/build_site.py` | 把 `data/` 复制到 `docs/data/` |
 | `tools/check_calc.py` | 检查 `docs/calc.js` 和 Python 公式的结果是否完全一致 |
