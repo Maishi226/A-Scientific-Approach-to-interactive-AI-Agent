@@ -2,16 +2,16 @@ English | [中文](README.zh-CN.md)
 
 # Local Model Config Helper
 
-**Find a local model that fits your Mac, then set the right context length for it.**
+**Find a local model that fits your Mac or Windows PC, then set the right context length for it.**
 
 Local models are often run with a context length that is either too small (Ollama's default for
 llama.cpp models on a 16 GB Mac is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
 large (wasted memory, slow answers, and part of the model pushed onto the CPU). Local Model Config Helper shows you
-which models fit your Mac and what each context length really costs, so you can pick one that is big
+which models fit your computer and what each context length really costs, so you can pick one that is big
 enough for your task and no bigger.
 
-**It is a website: nothing to install, and nothing is read from your computer.** You choose your Mac
-(chip and memory); everything else comes from our data files.
+**It is a website: nothing to install, and nothing is read from your computer.** You choose your computer
+(a Mac: chip and memory; a Windows PC: graphics card and its memory); everything else comes from our data files.
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
 > use. NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER) tests models with synthetic tasks
@@ -35,16 +35,17 @@ enough for your task and no bigger.
 
 **Page 1 · Find a model**
 
-1. **Your Mac**: choose the chip and the memory size (not sure? a pop-up shows step by step how to find
-   them in About This Mac). The page
+1. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
+   Windows: desktop or laptop, then the NVIDIA card, then its memory (VRAM). Not sure? A pop-up shows how to find
+   them (About This Mac, or Task Manager on Windows). The page
    shows the memory, how much of it the GPU can use (about 74%, see "Main limitations") and the memory bandwidth,
    each with its source.
-2. **Models that fit this Mac**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
-   Phi, gpt-oss, Granite and others) that fit fully on this Mac's GPU with at least 4K tokens of
-   context, with two rankings side by side for this Mac: **our score** (benchmark quality first, speed
+2. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
+   Phi, gpt-oss, Granite and others) that fit fully on its GPU with at least 4K tokens of
+   context, with two rankings side by side for this computer: **our score** (benchmark quality first, speed
    only counts when a model is too slow; see [`model_rank/`](model_rank/)) and the score of
    [llmfit](https://github.com/AlexsJones/llmfit). Models are ordered by our score; llmfit's score and rank
-   are shown for comparison. Each row shows the
+   are shown for comparison. On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
 
@@ -52,26 +53,29 @@ enough for your task and no bigger.
 
 3. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
    request needs (input + output) and get a recommended context length (`num_ctx` in Ollama), plus
-   **one command** to paste into Terminal: it checks that Ollama is installed and
+   **one command** to paste into Terminal (Mac) or PowerShell (Windows): it checks that Ollama is installed and
    running, downloads the model, and makes a copy of it with this num_ctx (e.g. `qwen3:8b-16k`).
    The command never changes Ollama's own settings: when the recommendation needs a q8_0 or q4_0
    KV cache, the page says so and gives the manual steps. For MLX models there is nothing to set:
    no context length is needed (long inputs still cost memory and time, which the page says), and the page
    gives the command (download only) straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
 4. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
-   memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on this
-   Mac; for MLX models, our measurements. Technical explanations are folded and open on click.
+   memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
+   computer; for MLX models, our measurements. Technical explanations are folded and open on click.
 
 ## Main limitations
 
 - **About 74% of a Mac's memory is assumed usable by the GPU.** Measured on one Mac only (M4, 16 GB);
   for every other Mac it is an untested suggestion, and the page says so.
+- **Windows is not tested at all.** The same 74% is used for the memory of every graphics card, and fit, speed and
+  rankings are calculated. The PowerShell command has not been tried on a Windows PC. Only NVIDIA GeForce RTX 30, 40
+  and 50 cards are supported for now: no AMD, no Intel, and no PC without such a card.
 - **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models we show our own
   measurements (one M4, 16 GB) where we have them; above about 8K tokens MLX memory did not follow the
   formula.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
   each.
-- **Two rankings, neither decides fit.** llmfit (1.1.22, computed in advance for every Mac) ranks small
+- **Two rankings, neither decides fit.** llmfit (1.1.22, computed in advance for every Mac and graphics card) ranks small
   models high and sizes models at a higher quantization than Ollama downloads. Our score
   ([`model_rank/`](model_rank/)) uses public benchmark results merged by whichllm; models without a
   benchmark result are not scored, and it is not yet checked against our own tests.
@@ -91,11 +95,13 @@ measurement: [`experiments/`](experiments/).
 | `data/mac_hardware/` | Every Apple silicon Mac configuration, with sources, and its llmfit profile |
 | `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
 | `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
+| `data/windows_hardware/` | NVIDIA RTX 30, 40 and 50 cards (53 card and memory combinations), with sources, and their llmfit profiles |
+| `data/llmfit_rankings_windows.json`, `tools/rank_all_windows.py` | llmfit's scores for every graphics card, and the script that makes them |
 | `tools/build_site.py` | Copies `data/` into `docs/data/` |
 | `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |
 | `ctx_planner.py` | Memory and KV cache formulas, and the website's logic in Python (reference for `docs/calc.js`) |
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
-| `.github/workflows/check.yml` | Runs on every push: checks the Mac profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
+| `.github/workflows/check.yml` | Runs on every push: checks the Mac and graphics card profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
 | [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 1 |
 | `README.zh-CN.md` | This README in Chinese |

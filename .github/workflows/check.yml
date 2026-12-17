@@ -1,5 +1,5 @@
 # Runs on every push and pull request. Fails if:
-#   - a Mac hardware profile does not match llmfit's schema, or the profiles are out of date with mac_chips.json
+#   - a Mac or graphics card hardware profile does not match llmfit's schema, or the profiles are out of date with mac_chips.json / gpu_cards.json
 #   - docs/data/ (the website's copy of data/) is out of date: run python3 tools/build_site.py and commit
 #   - the website's calculations (docs/calc.js) differ from the Python formulas (ctx_planner.py)
 name: Check
@@ -28,6 +28,10 @@ jobs:
         run: |
           python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json
           git diff --exit-code -- data/mac_hardware
+      - name: Graphics card profiles are valid and up to date
+        run: |
+          python3 data/windows_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json
+          git diff --exit-code -- data/windows_hardware
       - name: docs/data is up to date
         run: |
           python3 tools/build_site.py

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-5090-laptop-24gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 5090 Laptop GPU"
+  },
+  "hardware": {
+    "total_ram_gb": 17.76,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 896.0,
+    "ddr_bandwidth_gbps": 896.0
+  }
+}

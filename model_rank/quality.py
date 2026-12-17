@@ -12,6 +12,8 @@ popularity, source-trust and generation bonuses (small tie-breakers), and its ru
   with whichllm's own matcher (lookup_benchmark_evidence) for the HuggingFace name and our GGUF sources.
 - models with no evidence that are listed in data/base_models.json inherit the score of the model the
   publisher says they were built from (whichllm's 'base_model' evidence).
+- old models of families whichllm does not know (Falcon, EXAONE, Orca 2, ...) get the x0.55 that whichllm gives
+  other old models with only frozen-leaderboard scores (data/old_models.json).
 - evidence weight / discount: direct 0.62 / x1, variant 0.50, base_model 0.55, line_interp 0.40 / x0.78,
   self_reported 0.30 / x0.55, none 0 / x0.55 (whichllm's values).
 - size score: 4.2 x log2(parameters in B) + 9, at most 35 (total parameters, also for MoE).
@@ -31,7 +33,7 @@ import gzip
 import json
 import math
 
-from common import BASE_MODELS, GIB, OLLAMA_QUANT, WHICHLLM_INDEX, import_whichllm, params_b
+from common import BASE_MODELS, GIB, OLD_MODELS, OLLAMA_QUANT, WHICHLLM_INDEX, import_whichllm, params_b
 
 SOURCE_WEIGHTS = {"direct": 0.62, "base_model": 0.55, "variant": 0.50, "line_interp": 0.40,
                   "self_reported": 0.30, "none": 0.0}
@@ -78,6 +80,10 @@ class QualityModel:
         self.names = bi.build_score_name_index(self.scores)
         self.index_models = {m["id"].lower(): m for m in idx["models"]}
         self.base_models = json.loads(BASE_MODELS.read_text())["models"] if BASE_MODELS.exists() else {}
+
+        old = json.loads(OLD_MODELS.read_text())
+        self.old_factor = float(old["factor"])
+        self.old_models = {name.lower() for name in old["models"]}
 
     def penalty(self, qtype: str) -> float:
         """whichllm's own lookup (engine/quantization.py quant_quality_penalty)."""
@@ -154,9 +160,14 @@ class QualityModel:
         p_b = params_b(m.get("parameter_count"))
         c = m.get("ctx") or {}
         bench, source, conf, matched = self.evidence(m, p_b)
+        factor = self.old_factor if bench is not None and (matched or "").lower() in self.old_models else 1.0
+        raw = bench
+        if factor != 1.0:
+            bench = round(bench * factor, 1)               # rounded like whichllm's own discount
         qtype, qpen, qsrc = self.quant(m["ollama_name"], c.get("weights_gib"), p_b)
         q = quality_core(bench, source, p_b or 0.5, qpen)
-        return {"quality": round(q, 2), "benchmark": None if bench is None else round(bench, 2),
+        extra = {} if factor == 1.0 else {"benchmark_before_discount": round(raw, 2), "old_model_factor": factor}
+        return {**extra, "quality": round(q, 2), "benchmark": None if bench is None else round(bench, 2),
                 "evidence": source, "confidence": round(conf, 2), "matched": matched,
                 "params_b": p_b, "quant": qtype, "quant_source": qsrc, "quant_penalty": qpen,
                 "size_score": round(size_score(p_b or 0.5), 2)}

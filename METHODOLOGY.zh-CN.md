@@ -8,9 +8,11 @@
 
 Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分（Metal 的 `recommendedMaxWorkingSetSize`，Ollama 判断模型能不能放进 GPU 时也用这个上限）。**我们只测了一台 Mac：** 16 GB 的 M4，上限是 12,713,115,648 字节 = **11.84 GiB，74%**（2026-12-10）。在这台 Mac 上，本地模型配置助手为 deepseek-r1:14b 预测的最大值是 num_ctx 14,336，用这个值时模型 100% 跑在 GPU 上。**其他 Mac 没有测过**：网站对它们假设同样是 74%，并会说明这一点。真实值可能略高或略低，特别是 8 GB 的 Mac 和内存特别大的 Mac。
 
+**Windows：没有测试过。** Windows 电脑的上限是显卡自己的显存，其中一部分会被 Windows、屏幕显示和打开的软件占用。我们没有 Windows 电脑，所以网站对每张显卡也用 74%，作为比较保守的估计，并标注“未测试”。实际空闲的往往更多，所以有些没列出来的模型可能也放得下。
+
 ## 排名：我们的和 llmfit 的
 
-网站按**我们的评分**给模型排序，并在旁边列出 llmfit 的评分和名次作对比。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.05；`model_rank/output/comparison.md`）。本节下面讲的都是 llmfit。
+网站按**我们的评分**给模型排序，并在旁边列出 llmfit 的评分和名次作对比。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.07；`model_rank/output/comparison.md`）。本节下面讲的都是 llmfit。
 
 [llmfit](https://github.com/AlexsJones/llmfit) 给每个模型一个分数（质量、估计速度、适配度和上下文长度），并使用 HuggingFace 名称，和我们的列表一样。本地模型配置助手只用它的排序。模型装不装得下始终由本地模型配置助手自己的公式决定，我们列表以外的模型从不显示。
 
@@ -25,6 +27,10 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 ## Mac 数据：`data/mac_hardware/`
 
 所有在 Mac 上卖过的 Apple 芯片（M1 到 M6，包括 Pro、Max 和 Ultra）：23 个芯片条目，58 种配置（芯片 + 内存大小）。内存大小和带宽来自 Apple 技术规格页面和 Newsroom，每个数字都附页面和原文；唯一的例外是 M1 的带宽，Apple 从没公布过（用 AnandTech 的数字，并作了标记）。详见 [`data/mac_hardware/README.zh-CN.md`](data/mac_hardware/README.zh-CN.md)。
+
+## Windows 数据：`data/windows_hardware/`
+
+NVIDIA GeForce RTX 30、40、50 系的台式和笔记本显卡：49 个显卡条目，53 种显卡和显存的组合，每个数字都附来源。其中 23 个带宽是 NVIDIA 官方数字，另外 26 个来自其他来源，页面会写明是哪里。llmfit 的评分（`tools/rank_all_windows.py`）和我们的评分（`model_rank/rank_windows.py`）的算法和 Mac 一样，只算 129 个 llama.cpp 条目，因为 Ollama 在这些显卡上用的是 llama.cpp。我们的速度估算用的是在一台 Mac 上测得的效率，所以在显卡上也没有测试过。详见 [`data/windows_hardware/README.zh-CN.md`](data/windows_hardware/README.zh-CN.md)。
 
 ## 模型列表：`data/models.json`
 
@@ -101,8 +107,9 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 | 改了什么 | 运行 |
 |---|---|
 | 新的 Mac（`data/mac_hardware/mac_chips.json`） | `python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`，然后运行下面两行 |
-| 新增或修改了模型（`data/models.json`），或者 llmfit 出了新版本 | 用同一个 llmfit 版本，在 Linux 和 Mac 上各运行一次 `python3 tools/rank_all_macs.py`，然后运行 `python3 tools/rank_all_macs.py --merge`，再运行下面一行 |
-| 新增或修改了模型，或者有更新的 whichllm 榜单索引（我们的评分） | 在 `model_rank/` 里：如果模型有变化，先运行 `python3 tools/fetch_quant.py`，再运行 `python3 rank.py` 和 `python3 compare.py`（见 [`model_rank/README.zh-CN.md`](model_rank/README.zh-CN.md)），然后运行下面一行 |
+| 新的显卡（`data/windows_hardware/gpu_cards.json`） | `python3 data/windows_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`，然后在 Linux 上运行 `python3 tools/rank_all_windows.py`，在 `model_rank/` 里运行 `python3 rank_windows.py`，最后运行最后一行 |
+| 新增或修改了模型（`data/models.json`），或者 llmfit 出了新版本 | 用同一个 llmfit 版本，在 Linux 和 Mac 上各运行一次 `python3 tools/rank_all_macs.py`，然后运行 `python3 tools/rank_all_macs.py --merge`，在 Linux 上再运行 `python3 tools/rank_all_windows.py`，然后运行下面一行 |
+| 新增或修改了模型，或者有更新的 whichllm 榜单索引（我们的评分） | 在 `model_rank/` 里：如果模型有变化，先运行 `python3 tools/fetch_quant.py`，再运行 `python3 rank.py`、`python3 compare.py` 和 `python3 rank_windows.py`（见 [`model_rank/README.zh-CN.md`](model_rank/README.zh-CN.md)），然后运行下面一行 |
 | 每次最后都要做 | `python3 tools/build_site.py`（把 `data/` 复制到 `docs/data/`） |
 
-修改公式之后，运行 `python3 tools/check_calc.py`：它检查网站的计算（`docs/calc.js`）在每种 Mac 配置和每个模型上都和 Python 公式（`ctx_planner.py`）给出完全相同的结果。提交并推送后，GitHub Pages 会更新网站。
+修改公式之后，运行 `python3 tools/check_calc.py`：它检查网站的计算（`docs/calc.js`）在每种 Mac 配置、每张显卡和每个模型上都和 Python 公式（`ctx_planner.py`）给出完全相同的结果。提交并推送后，GitHub Pages 会更新网站。

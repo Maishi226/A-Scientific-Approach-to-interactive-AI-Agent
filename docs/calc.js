@@ -1,4 +1,4 @@
-// Local Model Config Helper calculations: which models fit a Mac, memory by context length, and the num_ctx to set.
+// Local Model Config Helper calculations: which models fit a computer, memory by context length, and the num_ctx to set.
 // Pure functions, no page code, so the same file runs in the browser and in Node (tools/check_calc.py
 // compares every result with the Python formulas in ctx_planner.py).
 //
@@ -89,9 +89,9 @@
     return { input_tokens: top.input_tokens, max_gb: top.max_gb, max_gib: top.max_gib, device: m.device };
   }
 
-  // ---------------- page 1: models that fit this Mac ----------------
-  // usableGb: the GPU-usable memory of the chosen Mac (memory x 74%), in GiB.
-  // scores: {Ollama name: {score, use_case}} for this Mac, or null when there is no ranking.
+  // ---------------- page 1: models that fit this computer ----------------
+  // usableGb: the GPU-usable memory of the chosen Mac or graphics card (memory x 74%), in GiB.
+  // scores: {Ollama name: {score, use_case}} for this computer, or null when there is no ranking.
   function fitList(models, usableGb, scores) {
     const bpe = BPE.f16;
     const fits = [];
@@ -133,13 +133,21 @@
   }
 
   // ---------------- page 2: memory by context length, and the num_ctx to set ----------------
-  function applySteps(model, numCtx, kv) {
+  function applySteps(model, numCtx, kv, os) {
     const steps = [
       { title: "In an interactive session", code: `ollama run ${model}\n/set parameter num_ctx ${numCtx}` },
       { title: "In a Modelfile (then run ollama create)", code: `FROM ${model}\nPARAMETER num_ctx ${numCtx}` },
       { title: "In an API request body", code: `"options": {"num_ctx": ${numCtx}}` },
     ];
-    if (kv !== "f16") {
+    if (kv !== "f16" && os === "windows") {
+      // Ollama's FAQ: on Windows Ollama reads the user's environment variables; quit it from the taskbar, then start it again.
+      const set = (name, value) => `[Environment]::SetEnvironmentVariable('${name}', ${value}, 'User')`;
+      steps.unshift({ title: `First, set a ${kv} KV cache and restart the Ollama app`,
+                      code: `# In PowerShell:\n${set("OLLAMA_FLASH_ATTENTION", "'1'")}\n${set("OLLAMA_KV_CACHE_TYPE", `'${kv}'`)}\n` +
+                            `# Then quit Ollama from its icon in the taskbar, and open it again from the Start menu.\n` +
+                            `# Applies to all models. To undo, run these two lines and restart Ollama the same way:\n` +
+                            `# ${set("OLLAMA_FLASH_ATTENTION", "$null")}\n# ${set("OLLAMA_KV_CACHE_TYPE", "$null")}` });
+    } else if (kv !== "f16") {
       // Ollama's FAQ (docs.ollama.com/faq): on macOS set variables with launchctl setenv, then restart the app.
       // Running "ollama serve" by hand would clash with the app on the same port.
       steps.unshift({ title: `First, set a ${kv} KV cache and restart the Ollama app`,
@@ -168,7 +176,7 @@
       `${num(native)}. Shorten the input (split it, summarise it, or retrieve only the relevant parts).` };
   }
 
-  function plan(model, usableGb, need) {
+  function plan(model, usableGb, need, os) {
     const c = model.ctx || {};
     const layout = layoutOf(model);
     const runner = c.runner || "llamacpp";
@@ -236,7 +244,7 @@
         const kv = kvNames.find((k) => capacity[k] >= numCtx);
         if (kv == null) {
           rec = { need, fits: false, reason: "too_big", num_ctx: numCtx, max: Math.max(...Object.values(capacity)),
-                  message: `The task needs about ${fmtK(numCtx)} tokens, more than this Mac can ` +
+                  message: `The task needs about ${fmtK(numCtx)} tokens, more than this computer can ` +
                   `hold for this model (at most ${num(Math.max(...Object.values(capacity)))} tokens). Shorten the ` +
                   "input or use a smaller model." };
         } else {
@@ -249,7 +257,7 @@
               "storage format but have not been checked by measurement yet): with the default f16 cache it would " +
               "not fit.";
           rec = { need, fits: true, reason: kv === "f16" ? "f16" : "quant", num_ctx: numCtx, kv_type: kv, kv_gb: kvGb, total_gb: modelGb + OVERHEAD + kvGb,
-                  message, steps: applySteps(model.ollama_name, numCtx, kv) };
+                  message, steps: applySteps(model.ollama_name, numCtx, kv, os) };
         }
       }
     }

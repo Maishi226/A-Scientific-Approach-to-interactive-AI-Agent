@@ -53,6 +53,7 @@ python3 -m unittest discover tests
 |---|---|
 | 榜单成绩 | whichllm 合并后的综合分：Artificial Analysis Intelligence Index 和 LiveBench 在 AA 的尺度上取平均；已停止更新的 Open LLM Leaderboard v2 和 Chatbot Arena 只用于现行榜单都没有的模型。用 whichllm 自己的匹配器，按 HuggingFace 名称和 ctx_tool 记录的 GGUF 来源仓库查找（取证据最好的那个）。 |
 | 没有证据、但知道基础模型（方案 B） | 13 个没有榜单证据的条目，继承发布方所说的基础模型的成绩（`data/base_models.json`，附来源）：例如 deepseek-r1:8b -> Qwen3-8B，Qwen-VL 模型 -> 对应的 Qwen 文本模型，phi4-reasoning -> phi-4，exaone-deep -> EXAONE 3.5。用 whichllm 的“基础模型”证据：权重 0.55，折扣 ×0.78。 |
+| 老模型（2026-12-17 加入） | 只有旧榜单成绩的模型，whichllm 每落后一代扣 12%，最低 ×0.55，但只对它认识的模型家族这样做。其他家族里 2023 或 2024 年发布的 14 个条目（Falcon、EXAONE 3.5、Orca 2、SmolLM2、Mistral Nemo、Command R+），我们同样乘 0.55：`data/old_models.json` |
 | 证据权重 / 折扣 | 直接 0.62 / ×1；变体 0.50、基础模型 0.55、同系列插值 0.40 / ×0.78；自报成绩 0.30 / ×0.55；没有证据 0 / ×0.55 |
 | 大小分 | 4.2 × log2(以 B 为单位的参数量) + 9，最多 35（按总参数量，MoE 也一样） |
 | 量化扣分 | 按条目在 Ollama 仓库里的真实格式查 whichllm 的表（`data/ollama_quant.json`），例如 Q4_K_M 5%、Q4_0 6%、Q8_0 1%、NVFP4 5%；只有格式未知时才按文件大小推断 |
@@ -67,20 +68,20 @@ python3 -m unittest discover tests
 
 速度系数 = 每秒 8 个 token 及以上为 1（不加分），低于时为 tok/s / 8（线性；2026-12-16 从 whichllm 的 sqrt(tok/s / 8) 改过来，原来的扣得太轻：在 Apple M4 24 GB 上，qwen3.8:27b-q4_K_M 估计每秒只有 4.8 个 token，却保留了 77% 的质量分，排第 1）。
 
-## 结果（2026-12-16）— `output/comparison.md`
+## 结果（2026-12-17）— `output/comparison.md`
 
 - 142 个 Ollama 条目（129 个不同的模型）：榜单证据为直接 105、基础模型 13、同系列插值 11、变体 1、没有 12（按条目计；没有证据的不排名）。
-- 我们的排名和 llmfit 的几乎不一致：58 台 Mac 上的 Spearman 秩相关平均 0.05（最低 −0.64，最高 0.33）。
-- Apple M4 16 GB（排名 74 个，未排名 9 个），llmfit 前 10 名 -> 我们的名次：deepseek-r1:7b 1 -> 48，llama3.2:1b 2 -> 63，deepseek-r1:8b 3 -> 37，qwen2:1.5b 4 -> 66，gemma4:12b 5 -> 1。我们的前 3 名：gemma4:12b（MLX 和 llama.cpp 两个版本）、falcon3:7b（见局限 1）。
+- 我们的排名和 llmfit 的几乎不一致：58 台 Mac 上的 Spearman 秩相关平均 0.07（最低 −0.60，最高 0.35）。
+- Apple M4 16 GB（排名 74 个，未排名 9 个），llmfit 前 10 名 -> 我们的名次：deepseek-r1:7b 1 -> 46，llama3.2:1b 2 -> 61，deepseek-r1:8b 3 -> 34，qwen2:1.5b 4 -> 66，gemma4:12b 5 -> 1。我们的前 3 名：gemma4:12b（MLX 和 llama.cpp 两个版本）、qwen3.5:9b。
 - 在两者都装得下的每台 Mac 上，Qwen 3.5 0.8B 都排在 Gemma 4 12B 后面（110 对里 110 对）。
 
 ## 已知局限（之后一起改；这里的内容都还没定）
 
-### 1. 已停止更新的旧榜单可能抬高旧模型
-- **现象：** falcon3:7b 的榜单成绩是 54.6，比 gemma4:12b（53.6）还高。在 Apple M4 16 GB 上它在我们这里排第 3，在 llmfit 那里排第 66；在 8 GB 的 M1、M2、M3 上它在我们这里排第 1。
-- **原因：** Falcon3-7B 既不在 Artificial Analysis 也不在 LiveBench 里，所以它的成绩很可能来自已停止更新的 Open LLM Leaderboard v2（2024 年的题目）。whichllm 用自己的规则把这个榜单换算到综合尺度（OLLB 平均分 / 52 × 100，最高 78，再对旧系列乘一个时间系数），这是经验规则，不是校准。旧榜单的 54.6 和现行榜单的 53.6 其实没法直接比。
-- **影响：** 只有旧榜单覆盖的老模型可能排得太高。
-- **可能的改法：** 记录每个成绩来自哪个榜单（现行还是旧榜），给旧榜单成绩打折，或者在分数旁边标“旧榜单”。
+### 1. 已停止更新的旧榜单可能抬高旧模型（2026-12-17 已部分修正）
+- **原来的现象：** falcon3:7b 的榜单成绩是 54.6，比 gemma4:12b（53.6）还高。它在 Apple M4 16 GB 上排第 3，在 8 GB 的 M1、M2、M3 上排第 1。
+- **原因：** 只有旧榜单（Open LLM Leaderboard v2）成绩的模型，whichllm 会按“落后几代”打折，但它的辈分表（`data/lineage.py`）里没有 Falcon 家族，不认识的家族一律不打折。同年的 Qwen2.5-7B 从约 55.6 降到 30.6（×0.55），Falcon3-7B 却保持 54.6。
+- **修正：** 给这类家族的 14 个老条目同样乘 0.55（`data/old_models.json`）。falcon3:7b 的榜单成绩变成 30.0，在 Apple M4 16 GB 上排第 25；8 GB Mac 的第 1 名现在是 qwen3.5:4b。
+- **还没解决：** ×0.55 是 whichllm 的经验规则，不是校准。名单是手工列的，以后加入这类老模型时要手工补上。我们也没有标出哪些成绩来自旧榜单。
 
 ### 2. 速度估算比较粗（大约 ±30%）
 - **现象：** 用 6 个实测反推出的效率，同一种运行器内部差别很大：llama.cpp 0.495–0.732，MLX 0.935–1.46。
@@ -118,6 +119,8 @@ python3 -m unittest discover tests
 | `data/whichllm_index_2026-12-15.json.gz` | whichllm 每日索引的固定副本（榜单成绩、模型数据）；只在本地，不放进 git |
 | `data/speed_measurements_m4_16gb.csv` | 校准用的速度实测数据 |
 | `data/moe_active_params.json` | whichllm 索引里缺少的 MoE 模型的激活参数 |
+| `data/old_models.json` | whichllm 没有打折的老模型，以及我们给它们的折扣 |
+| `rank_windows.py`、`output/rankings_windows.json` | Windows 显卡的同一套排名（网站在选择 Windows 时显示） |
 | `data/base_models.json` | 方案 B：没有榜单证据的模型对应的基础模型（附来源） |
 | `data/ollama_quant.json`、`tools/fetch_quant.py` | 每个条目的真实量化格式，读自 Ollama 仓库 |
 | `tools/fetch_whichllm_index.py` | 下载 whichllm 的榜单索引（不放进 git） |

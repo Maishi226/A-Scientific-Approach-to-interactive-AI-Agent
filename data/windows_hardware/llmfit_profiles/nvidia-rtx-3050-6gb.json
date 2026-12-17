@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-3050-6gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 3050"
+  },
+  "hardware": {
+    "total_ram_gb": 4.44,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 168.0,
+    "ddr_bandwidth_gbps": 168.0
+  }
+}

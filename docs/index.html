@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Model Config Helper · Find a local model for your Mac and set its context length</title>
+<title>Local Model Config Helper · Find a local model for your computer and set its context length</title>
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -227,7 +227,13 @@
   .picker { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 14px; }
   .picker label { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; margin-bottom: 4px; }
   .picker select { width: 100%; }
-  @media (max-width: 640px) { .picker { grid-template-columns: 1fr; } }
+  #hw-picker.win .picker { grid-template-columns: 1fr 1.4fr 1fr; }
+  .os-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; }
+  .os-choice button { padding: 14px; font-size: 17px; font-weight: 600; border-radius: 14px; background: rgba(255,255,255,.65);
+                      color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+  .os-choice button:hover { background: #fff; }
+  .os-choice button.active { background: #fff; color: var(--accent); border: 2px solid var(--accent); padding: 13px; }
+  @media (max-width: 640px) { .picker, #hw-picker.win .picker { grid-template-columns: 1fr; } }
   /* ---------- section 4 layout ---------- */
   .plan-facts { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
   .plan-facts .fact { padding: 10px 14px; }
@@ -295,8 +301,8 @@
   </div>
   <header>
     <h1><span class="en">Local Model Config Helper</span><span class="zh">本地模型配置助手</span></h1>
-    <p><span class="en">Find a local model that fits your Mac, then set the right context length for it.</span>
-       <span class="zh">找到适合你 Mac 的本地模型，再为它设置合适的上下文长度。</span></p>
+    <p><span class="en">Find a local model that fits your Mac or Windows PC, then set the right context length for it.</span>
+       <span class="zh">找到适合你电脑（Mac 或 Windows）的本地模型，再为它设置合适的上下文长度。</span></p>
   </header>
 
   <nav class="tabs" aria-label="Pages">
@@ -309,23 +315,31 @@
   <div class="callout">
     <strong class="en">How it works</strong><strong class="zh">怎么用</strong>
     <ol class="en">
-      <li><strong>Page 1:</strong> choose your Mac, then select a model that fits.</li>
+      <li><strong>Page 1:</strong> choose your computer, then select a model that fits.</li>
       <li><strong>Page 2:</strong> pick your task and copy one command to set it up.</li>
     </ol>
     <ol class="zh">
-      <li><strong>第 1 页：</strong>选择你的 Mac，再选一个装得下的模型。</li>
+      <li><strong>第 1 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
       <li><strong>第 2 页：</strong>选择你的任务，复制一条命令完成设置。</li>
     </ol>
   </div>
 
-  <!-- 1. Your Mac -->
+  <!-- 1. Your computer -->
   <section class="card" id="mac-card">
-    <h2><span class="step">1</span><span class="en">Your Mac</span><span class="zh">你的 Mac</span></h2>
-    <p class="sub"><span class="en">Not sure which chip and memory your Mac has?</span><span class="zh">不确定你的 Mac 是什么芯片、多少内存？</span>
+    <h2><span class="step">1</span><span class="en">Your computer</span><span class="zh">你的电脑</span></h2>
+    <div class="os-choice" id="os-choice" role="group" aria-label="Mac or Windows">
+      <button type="button" data-os="mac" aria-pressed="false">Mac</button>
+      <button type="button" data-os="windows" aria-pressed="false">Windows</button>
+    </div>
+    <div class="hidden" id="hw-picker">
+    <p class="sub"><span id="hw-help-question"></span>
        <a href="#" class="help" id="mac-help-open"><span class="en">See how to check</span><span class="zh">看看怎么查</span></a></p>
     <div class="picker">
-      <div><label for="chip"><span class="en">Chip</span><span class="zh">芯片</span></label><select id="chip"><option value="">Loading...</option></select></div>
-      <div><label for="memory"><span class="en">Memory</span><span class="zh">内存</span></label><select id="memory" disabled><option value=""></option></select></div>
+      <div class="hidden" id="form-box"><label for="form"><span class="en">Type</span><span class="zh">类型</span></label><select id="form"></select></div>
+      <div><label for="chip" id="chip-label"></label><select id="chip"><option value="">Loading...</option></select></div>
+      <div><label for="memory" id="memory-label"></label><select id="memory" disabled><option value=""></option></select></div>
+    </div>
+    <p class="small muted hidden" id="win-support"><span class="en">Only NVIDIA GeForce RTX 30, 40 and 50 cards for now. With an AMD or Intel card, or no graphics card, this tool cannot help yet.</span><span class="zh">目前只支持 NVIDIA GeForce RTX 30、40、50 系显卡。AMD、Intel 显卡或没有独立显卡的电脑，暂时还不支持。</span></p>
     </div>
     <div class="facts hidden" id="mac-facts"></div>
     <div class="tech hidden" id="usable-note"></div>
@@ -333,20 +347,20 @@
 
   <!-- 2. Models that fit -->
   <section class="card" id="fl-card">
-    <h2><span class="step">2</span><span class="en">Models that fit this Mac</span><span class="zh">这台 Mac 装得下的模型</span></h2>
+    <h2><span class="step">2</span><span class="en">Models that fit your computer</span><span class="zh">你的电脑装得下的模型</span></h2>
     <p class="sub en">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
        that Ollama can download. Whether a model fits is checked with this tool's own memory formula. Models are
        ordered by <strong>our score</strong> (benchmark results first, speed only counts when a model is too slow);
        <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a>'s score and rank are
        shown beside it for comparison. You choose what to download.</p>
     <p class="sub zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断。模型按<strong>我们的评分</strong>排序（以榜单成绩为主，速度只在太慢时才扣分）；旁边列出 <a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">llmfit</a> 的评分和名次，方便对比。下载哪个由你决定。</p>
-    <p class="muted" id="fl-choose"><span class="en">Choose your Mac above first.</span><span class="zh">请先在上面选择你的 Mac。</span></p>
+    <p class="muted" id="fl-choose"><span class="en">Choose your computer above first.</span><span class="zh">请先在上面选择你的电脑。</span></p>
     <div class="hidden" id="fl-body">
       <div id="fl-status" class="small muted"></div>
       <div class="row" style="margin-top:8px">
         <input type="search" id="fl-filter" aria-label="Filter models">
       </div>
-      <div style="overflow-x:auto"><table class="fl" id="fl-table" aria-label="Models that fit this Mac"></table></div>
+      <div style="overflow-x:auto"><table class="fl" id="fl-table" aria-label="Models that fit your computer"></table></div>
       <div class="row" style="margin-top:8px"><button class="secondary hidden" id="fl-more" type="button"></button></div>
       <details class="tech"><summary><span class="en">About these numbers and the two rankings</span><span class="zh">关于这些数字和两个排名</span></summary>
       <p class="small muted en">Download sizes are exact, read from the Ollama registry, in GB as <code>ollama list</code>
@@ -357,16 +371,16 @@
         "&ge;" marks models whose sliding-window layers we cannot read from the file, so the real limit is higher.</p>
       <p class="small muted zh">下载大小是精确值，读自 Ollama 官方仓库，单位和 <code>ollama list</code> 一样是 GB；其他内存数字的单位都是 GiB（1 GiB = 1.074 GB）。“GPU 上最长上下文”按默认的 f16 KV 缓存和本工具的内存公式计算。MLX 版本不做预测：实测它的内存在大约 8K token 以内符合公式，超过后就不符合了。少数我们亲自测过的 MLX 版本，这一栏显示在测过的最长输入下实测的内存（一台 16 GB 的 M4）；其他 MLX 版本显示“无数据”。“&ge;”表示模型文件没写清哪些层用滑动窗口，我们按全部层计算，所以实际能放的更多。</p>
       <p class="small muted en">About llmfit's ranking: llmfit counts all of a Mac's memory as usable by the GPU, which is
-        optimistic. So we ran it with only the GPU-usable memory of each Mac, and we use only its order: whether a model
+        optimistic. So we ran it with only the GPU-usable memory (74%) of each Mac and each graphics card, and we use only its order: whether a model
         fits is always decided by this tool's own formula.</p>
-      <p class="small muted zh">关于 llmfit 的排名：llmfit 把 Mac 的全部内存都当成 GPU 能用的，这太乐观了。所以我们只给它每台 Mac 的 GPU 可用内存，并且只用它的排序；模型装不装得下，始终由本工具自己的公式判断。</p>
+      <p class="small muted zh">关于 llmfit 的排名：llmfit 把 Mac 的全部内存都当成 GPU 能用的，这太乐观了。所以我们只给它每台 Mac、每张显卡的 GPU 可用内存（74%），并且只用它的排序；模型装不装得下，始终由本工具自己的公式判断。</p>
       <p class="small muted en">About our score: quality comes first. It is based on public benchmark results
         (<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>,
         <a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a>, and for older models the
         Open LLM Leaderboard and Chatbot Arena), merged and weighted with the quality formula of
         <a href="https://github.com/Andyyyy64/whichllm" target="_blank" rel="noopener">whichllm</a> (MIT),
         plus model size and a small penalty for compression. Speed only lowers the score when a model is estimated
-        below 8 tokens per second on this Mac; faster models get no bonus. Models with no benchmark result are listed
+        below 8 tokens per second on your computer; faster models get no bonus. Models with no benchmark result are listed
         but not scored ("No benchmark data"). Details: <a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent/tree/main/model_rank" target="_blank" rel="noopener">model_rank</a>.</p>
       <p class="small muted zh">关于我们的评分：以质量为主。质量来自公开榜单的成绩（<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>、<a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a>，较旧的模型用 Open LLM Leaderboard 和 Chatbot Arena），用 <a href="https://github.com/Andyyyy64/whichllm" target="_blank" rel="noopener">whichllm</a>（MIT 协议）的质量公式合并和加权，再加上模型大小，并对压缩扣一点分。速度只在这台 Mac 上估计低于每秒 8 个 token 时才扣分，跑得快不加分。没有榜单成绩的模型照样列出，但不打分（显示“无榜单数据”）。详细说明见 <a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent/tree/main/model_rank" target="_blank" rel="noopener">model_rank</a>（英文）。</p>
       </details>
@@ -379,7 +393,7 @@
   <!-- The model chosen on page 1 -->
   <section class="card model-head" id="model-card">
     <div class="hidden" id="model-head"></div>
-    <p class="muted hidden" id="model-none"><span class="en">Choose your Mac and a model on <a href="#find">page 1</a> first.</span><span class="zh">请先在<a href="#find">第 1 页</a>选择你的 Mac 和一个模型。</span></p>
+    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 1</a> first.</span><span class="zh">请先在<a href="#find">第 1 页</a>选择你的电脑和一个模型。</span></p>
     <select id="model" aria-label="Model" hidden><option value=""></option></select>
   </section>
 
@@ -450,7 +464,7 @@
     </div>
     <div class="legend">
       <span class="l-fit"><span class="en">Fits in GPU memory</span><span class="zh">GPU 内存放得下</span></span>
-      <span class="l-no"><span class="en">Does not fit on this Mac</span><span class="zh">这台 Mac 放不下</span></span>
+      <span class="l-no"><span class="en">Does not fit on your computer</span><span class="zh">你的电脑放不下</span></span>
       <span class="l-be"><span class="en">Longer than the model supports (memory shown for reference)</span><span class="zh">超过模型支持的长度（内存仅供参考）</span></span>
     </div>
     <div class="offload hidden" id="offload-warning">
@@ -519,20 +533,20 @@
   </div>
 
   <dialog class="help" id="mac-help" aria-labelledby="mac-help-title">
-    <div class="head"><h3 id="mac-help-title"><span class="en">How to find your Mac's chip and memory</span><span class="zh">怎么查你的 Mac 的芯片和内存</span></h3>
+    <div class="head"><h3 id="mac-help-title"></h3>
       <button type="button" class="secondary" id="mac-help-close"><span class="en">Close</span><span class="zh">关闭</span></button></div>
     <div class="body"><ol id="mac-help-steps"></ol></div>
   </dialog>
 
   <footer>
     <span class="en">Runs entirely in your browser. Memory figures are estimates for llama.cpp (GGUF) models (model + KV cache +
-    runtime, 10% of the KV budget kept spare), against about 74% of the Mac's memory (measured on an M4 with 16 GB
-    only). MLX memory is not predicted. Answer quality at long inputs is not measured.
+    runtime, 10% of the KV budget kept spare), against about 74% of the Mac's memory or the
+    graphics card's memory (measured on an M4 Mac with 16 GB only; no Windows PC tested). MLX memory is not predicted. Answer quality at long inputs is not measured.
     <a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent" target="_blank" rel="noopener">Source and data</a>.</span>
-    <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存的约 74% 计算（只在一台 16 GB 的 M4 上实测过）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent" target="_blank" rel="noopener">源代码和数据</a>。</span>
+    <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/A-Scientific-Approach-to-interactive-AI-Agent" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2026-12-16b"></script>
-<script src="app.js?v=2026-12-16c"></script>
+<script src="calc.js?v=2026-12-17"></script>
+<script src="app.js?v=2026-12-17"></script>
 </body>
 </html>

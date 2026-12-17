@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-5060-ti-16gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "hardware": {
+    "total_ram_gb": 11.84,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 448.0,
+    "ddr_bandwidth_gbps": 448.0
+  }
+}

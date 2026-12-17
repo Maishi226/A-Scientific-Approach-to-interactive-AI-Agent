@@ -15,6 +15,10 @@ the model ran 100% on the GPU. **Other Macs are untested**: for them the website
 and says so. The real value may be a little higher or lower, especially for 8 GB Macs and very large
 ones.
 
+**Windows: not tested.** On a Windows PC the limit is the graphics card's own memory, part of which is used by
+Windows, the screen and open apps. We have no Windows PC, so the website uses the same 74% for every card, as a
+cautious guess, and labels it "Not tested". Often more is free, so some models that are not listed may still fit.
+
 ## Ranking: ours and llmfit's
 
 The website orders models by **our score** and shows llmfit's score and rank beside it for comparison. Our score is made by [`model_rank/`](model_rank/)
@@ -23,7 +27,7 @@ by [whichllm](https://github.com/Andyyyy64/whichllm) (Artificial Analysis and Li
 LLM Leaderboard and Chatbot Arena for older models), with whichllm's quality formula (evidence weights,
 model size, the real quantization type of the Ollama download); speed only lowers the score below an
 estimated 8 tokens per second; models without benchmark evidence are listed but not scored. Over the
-58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.05;
+58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.07;
 `model_rank/output/comparison.md`). The rest of this section is about llmfit.
 
 
@@ -65,6 +69,15 @@ configurations (chip + memory size). Memory sizes and bandwidths come from Apple
 Newsroom, with the page and its wording for every figure; the only exception is M1's bandwidth, which
 Apple never published (AnandTech's figure, marked). Details in
 [`data/mac_hardware/README.md`](data/mac_hardware/README.md).
+
+## The Windows data: `data/windows_hardware/`
+
+NVIDIA GeForce RTX 30, 40 and 50 cards, desktop and laptop: 49 card entries, 53 combinations of card and memory,
+with the source of every figure. 23 of the bandwidths are NVIDIA's own; for the other 26 the page names the other
+source. llmfit's scores (`tools/rank_all_windows.py`) and ours (`model_rank/rank_windows.py`) are computed the same
+way as for Macs, for the 129 llama.cpp entries only: Ollama uses llama.cpp on these cards. Our speed estimate uses the
+efficiency measured on one Mac, so on graphics cards it is untested too. Details in
+[`data/windows_hardware/README.md`](data/windows_hardware/README.md).
 
 ## The model list: `data/models.json`
 
@@ -222,11 +235,12 @@ The website code does not change when the data changes. Edit the files in `data/
 | What changed | Run |
 |---|---|
 | A new Mac (`data/mac_hardware/mac_chips.json`) | `python3 data/mac_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`, then the two lines below |
-| New or changed models (`data/models.json`), or a new llmfit version | `python3 tools/rank_all_macs.py` once on Linux and once on a Mac (same llmfit version), then `python3 tools/rank_all_macs.py --merge`, then the line below |
-| New or changed models, or a newer whichllm benchmark index (our score) | in `model_rank/`: `python3 tools/fetch_quant.py` if models changed, then `python3 rank.py` and `python3 compare.py` (see [`model_rank/README.md`](model_rank/README.md)), then the line below |
+| A new graphics card (`data/windows_hardware/gpu_cards.json`) | `python3 data/windows_hardware/build_profiles.py --check data/mac_hardware/llmfit_schema.json`, then `python3 tools/rank_all_windows.py` on Linux and `python3 rank_windows.py` in `model_rank/`, then the last line |
+| New or changed models (`data/models.json`), or a new llmfit version | `python3 tools/rank_all_macs.py` once on Linux and once on a Mac (same llmfit version), then `python3 tools/rank_all_macs.py --merge`; on Linux also `python3 tools/rank_all_windows.py`; then the line below |
+| New or changed models, or a newer whichllm benchmark index (our score) | in `model_rank/`: `python3 tools/fetch_quant.py` if models changed, then `python3 rank.py`, `python3 compare.py` and `python3 rank_windows.py` (see [`model_rank/README.md`](model_rank/README.md)), then the line below |
 | Always, last | `python3 tools/build_site.py` (copies `data/` into `docs/data/`) |
 
 After a change to the formulas, run `python3 tools/check_calc.py`: it checks that the website's
 calculations (`docs/calc.js`) give exactly the same results as the Python formulas (`ctx_planner.py`)
-for every Mac configuration and model. Commit and push; GitHub Pages updates the website.
+for every Mac configuration, graphics card and model. Commit and push; GitHub Pages updates the website.
 

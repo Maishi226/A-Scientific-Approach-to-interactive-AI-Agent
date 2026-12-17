@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-5090-32gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 5090"
+  },
+  "hardware": {
+    "total_ram_gb": 23.68,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 1792.0,
+    "ddr_bandwidth_gbps": 1792.0
+  }
+}

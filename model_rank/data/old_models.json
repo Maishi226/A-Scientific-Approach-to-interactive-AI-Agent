@@ -1,0 +1,65 @@
+{
+ "about": "Old models that whichllm 0.6.10 does not discount. whichllm lowers scores that come only from a frozen leaderboard by 12% per model generation, down to x0.55 (models/benchmark_lineage.py). It knows the generations of some families only (data/lineage.py); every other family gets no discount at all. The models below are of such families, were released in 2023 or 2024 and are in none of whichllm's current-benchmark snapshots. We give them the x0.55 that Qwen2.5 (2024) gets.",
+ "decided": "2026-12-17 (Maishi)",
+ "factor": 0.55,
+ "not_listed_on_purpose": "LiquidAI LFM2 / LFM2.5: also an unknown family, but newer models, so no discount.",
+ "source_note": "source null: the year is general knowledge, not looked up.",
+ "models": {
+  "CohereLabs/c4ai-command-r-plus-08-2024": {
+   "released": "2024",
+   "source": "the name (08-2024)"
+  },
+  "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+   "released": "2024",
+   "source": null
+  },
+  "HuggingFaceTB/SmolLM2-135M-Instruct": {
+   "released": "2024",
+   "source": null
+  },
+  "LGAI-EXAONE/EXAONE-3.5-32B-Instruct": {
+   "released": "2024",
+   "source": "https://arxiv.org/abs/2412.04862"
+  },
+  "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct": {
+   "released": "2024",
+   "source": "https://arxiv.org/abs/2412.04862"
+  },
+  "microsoft/Orca-2-13b": {
+   "released": "2023",
+   "source": null
+  },
+  "microsoft/Orca-2-7b": {
+   "released": "2023",
+   "source": null
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "released": "2024",
+   "source": "the name (2407)"
+  },
+  "tiiuae/Falcon3-1B-Instruct": {
+   "released": "2024",
+   "source": "https://tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models"
+  },
+  "tiiuae/Falcon3-3B-Instruct": {
+   "released": "2024",
+   "source": "https://tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models"
+  },
+  "tiiuae/Falcon3-7B-Instruct": {
+   "released": "2024",
+   "source": "https://tii.ae/news/falcon-3-uaes-technology-innovation-institute-launches-worlds-most-powerful-small-ai-models"
+  },
+  "tiiuae/falcon-180B-chat": {
+   "released": "2023",
+   "source": null
+  },
+  "tiiuae/falcon-40b-instruct": {
+   "released": "2023",
+   "source": null
+  },
+  "tiiuae/falcon-7b-instruct": {
+   "released": "2023",
+   "source": null
+  }
+ }
+}

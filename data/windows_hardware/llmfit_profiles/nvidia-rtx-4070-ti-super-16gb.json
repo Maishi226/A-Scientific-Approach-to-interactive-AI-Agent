@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-4070-ti-super-16gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "hardware": {
+    "total_ram_gb": 11.84,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 672.0,
+    "ddr_bandwidth_gbps": 672.0
+  }
+}

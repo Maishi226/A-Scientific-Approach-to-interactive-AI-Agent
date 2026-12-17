@@ -54,6 +54,18 @@ class Output(unittest.TestCase):
             for r in rows:
                 self.assertLessEqual(r["score"], round(r["quality"], 1) + 0.05, r["model"])
 
+    def test_old_models_discounted(self):
+        old = json.loads((ROOT / "data" / "old_models.json").read_text())
+        names = {n.lower() for n in old["models"]}
+        hit = set()
+        for name, q in self.d["quality"].items():
+            if (q["matched"] or "").lower() in names:
+                hit.add(q["matched"].lower())
+                self.assertAlmostEqual(q["benchmark"], q["benchmark_before_discount"] * old["factor"], delta=0.06)
+            else:
+                self.assertNotIn("old_model_factor", q, name)
+        self.assertEqual(hit, names)                      # every listed model is really used
+
     def test_sorted_and_ranked(self):
         for rows in self.d["profiles"].values():
             self.assertEqual([r["rank"] for r in rows], list(range(1, len(rows) + 1)))

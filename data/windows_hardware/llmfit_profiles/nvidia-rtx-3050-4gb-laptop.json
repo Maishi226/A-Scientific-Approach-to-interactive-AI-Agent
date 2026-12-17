@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-3050-4gb-laptop",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "hardware": {
+    "total_ram_gb": 2.96,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 192.0,
+    "ddr_bandwidth_gbps": 192.0
+  }
+}

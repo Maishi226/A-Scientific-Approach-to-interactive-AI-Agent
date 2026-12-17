@@ -72,6 +72,7 @@ quality = (benchmark x evidence weight + size score) x (1 - quantization penalty
 |---|---|
 | benchmark | whichllm's merged general score: Artificial Analysis Intelligence Index and LiveBench averaged on AA's scale; the frozen Open LLM Leaderboard v2 and Chatbot Arena only for models nothing current covers. Looked up with whichllm's own matcher for the HuggingFace name and ctx_tool's GGUF source repos (best evidence wins). |
 | no evidence, known base (option B) | 13 entries without benchmark evidence inherit the score of the model the publisher says they were built from (`data/base_models.json`, with sources): e.g. deepseek-r1:8b -> Qwen3-8B, Qwen-VL models -> their Qwen text model, phi4-reasoning -> phi-4, exaone-deep -> EXAONE 3.5. whichllm's "base model" evidence: weight 0.55, discount x0.78. |
+| old models (added 2026-12-17) | whichllm lowers scores that come only from a frozen leaderboard by 12 % per generation, down to x0.55, but only for model families it knows. 14 entries of other families, released in 2023 or 2024 (Falcon, EXAONE 3.5, Orca 2, SmolLM2, Mistral Nemo, Command R+), get the same x0.55 from us: `data/old_models.json` |
 | evidence weight / discount | direct 0.62 / x1; variant 0.50, base model 0.55, same-line interpolation 0.40 / x0.78; self-reported 0.30 / x0.55; none 0 / x0.55 |
 | size score | 4.2 x log2(parameters in B) + 9, at most 35 (total parameters, also for MoE) |
 | quantization penalty | whichllm's table for the entry's real type from the Ollama registry (`data/ollama_quant.json`), e.g. Q4_K_M 5 %, Q4_0 6 %, Q8_0 1 %, NVFP4 5 %; inferred from size only when the type is unknown |
@@ -92,29 +93,29 @@ speed factor = 1 at 8 tok/s or more (no bonus), tok/s / 8 below (linear; changed
 sqrt(tok/s / 8), which was too mild: on an Apple M4 24 GB, qwen3.8:27b-q4_K_M at an estimated 4.8 tok/s kept
 77 % of its quality and ranked #1).
 
-## Results (2026-12-16) — `output/comparison.md`
+## Results (2026-12-17) — `output/comparison.md`
 
 - 142 Ollama entries (129 different models): benchmark evidence direct 105, base model 13,
   same-line interpolation 11, variant 1, none 12 (entries; not ranked).
-- Our ranking and llmfit's barely agree: Spearman rank correlation over 58 Macs mean 0.05
-  (min -0.64, max 0.33).
-- Apple M4 16 GB (74 ranked, 9 not ranked), llmfit's top 10 -> our rank: deepseek-r1:7b 1 -> 48,
-  llama3.2:1b 2 -> 63, deepseek-r1:8b 3 -> 37, qwen2:1.5b 4 -> 66, gemma4:12b 5 -> 1.
-  Our top 3: gemma4:12b (MLX and llama.cpp), falcon3:7b (see limitation 1).
+- Our ranking and llmfit's barely agree: Spearman rank correlation over 58 Macs mean 0.07
+  (min -0.60, max 0.35).
+- Apple M4 16 GB (74 ranked, 9 not ranked), llmfit's top 10 -> our rank: deepseek-r1:7b 1 -> 46,
+  llama3.2:1b 2 -> 61, deepseek-r1:8b 3 -> 34, qwen2:1.5b 4 -> 66, gemma4:12b 5 -> 1.
+  Our top 3: gemma4:12b (MLX and llama.cpp), qwen3.5:9b.
 - Qwen 3.5 0.8B is below Gemma 4 12B on every Mac where both fit (110 of 110 pairs).
 
 ## Known limitations (to work on together; nothing here is decided yet)
 
-### 1. Frozen leaderboard scores can lift older models
-- **What we see:** falcon3:7b has a benchmark of 54.6, higher than gemma4:12b (53.6). It is #3 on the
-  Apple M4 16 GB for us and #66 for llmfit, and #1 for us on the 8 GB M1, M2 and M3.
-- **Why:** Falcon3-7B is in neither Artificial Analysis nor LiveBench, so its score most likely comes from
-  the frozen Open LLM Leaderboard v2 (2024 questions). whichllm puts that board on its general scale with
-  its own rule (OLLB average / 52 x 100, capped at 78, then a recency factor for old lines), which is a
-  heuristic, not a calibration. A frozen-board 54.6 and a current-board 53.6 are not really comparable.
-- **Effect:** older models that only the frozen boards cover can rank too high.
-- **Possible fixes:** record which board each score came from (current vs frozen) and discount frozen
-  scores, or show a "frozen board" marker next to the score.
+### 1. Frozen leaderboard scores can lift older models (partly fixed 2026-12-17)
+- **What we saw:** falcon3:7b had a benchmark of 54.6, higher than gemma4:12b (53.6). It was #3 on the Apple M4
+  16 GB and #1 on the 8 GB M1, M2 and M3.
+- **Why:** models that only the frozen Open LLM Leaderboard v2 covers get a discount from whichllm by model
+  generation, but its list of generations (`data/lineage.py`) has no Falcon family, and unknown families get no
+  discount. Qwen2.5-7B, from the same year, went from about 55.6 to 30.6 (x0.55); Falcon3-7B stayed at 54.6.
+- **Fix:** the same x0.55 for 14 old entries of such families (`data/old_models.json`). falcon3:7b: benchmark 30.0,
+  #25 on the Apple M4 16 GB. #1 on the 8 GB Macs is now qwen3.5:4b.
+- **Still open:** x0.55 is whichllm's rule of thumb, not a calibration. The list was made by hand: a new old-family
+  model must be added by hand. We do not mark which scores come from a frozen leaderboard.
 
 ### 2. The speed estimate is rough (about +-30 %)
 - **What we see:** the efficiency back-calculated from 6 measurements varies a lot within a runner:
@@ -175,6 +176,8 @@ sqrt(tok/s / 8), which was too mild: on an Apple M4 24 GB, qwen3.8:27b-q4_K_M at
 | `data/whichllm_index_2026-12-15.json.gz` | frozen copy of whichllm's daily index (benchmark scores, model data); local only, not in git |
 | `data/speed_measurements_m4_16gb.csv` | the speed measurements used for calibration |
 | `data/moe_active_params.json` | active parameters for MoE models missing from whichllm's index |
+| `data/old_models.json` | old models whichllm does not discount, with the discount we give them |
+| `rank_windows.py`, `output/rankings_windows.json` | the same ranking for Windows graphics cards (the website shows it for Windows PCs) |
 | `data/base_models.json` | option B: base models (with sources) for models without benchmark evidence |
 | `data/ollama_quant.json`, `tools/fetch_quant.py` | real quantization type of each entry, read from the Ollama registry |
 | `tools/fetch_whichllm_index.py` | downloads whichllm's benchmark index (not in git) |

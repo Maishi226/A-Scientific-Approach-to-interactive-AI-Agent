@@ -2,21 +2,24 @@
 // Two languages: English and Chinese. Fixed texts are in index.html (class "en" / "zh"); texts made here use L().
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { models: [], macs: null, rankings: null, config: null, fit: null, flAll: false, need: null,
-                lang: "en" };
+// os: "mac" or "windows" (null until the user chooses). data holds both; hw / rankings / ours / models are the chosen one's.
+const state = { os: null, data: null, allModels: [], models: [], hw: null, rankings: null, ours: null, config: null,
+                fit: null, flAll: false, need: null, lang: "en" };
 
 // ---------- language ----------
 function L(en, zh) { return state.lang === "zh-CN" ? zh : en; }
+const isWin = () => state.os === "windows";
+const thisPC = () => isWin() ? L("this PC", "这台电脑") : L("this Mac", "这台 Mac");
 function setLang(lang) {
   state.lang = lang === "zh-CN" ? "zh-CN" : "en";
   document.documentElement.lang = state.lang;
   store("ctx_tool_lang", state.lang);
   for (const b of document.querySelectorAll(".langs button")) b.classList.toggle("active", b.dataset.lang === state.lang);
-  document.title = L("Local Model Config Helper · Find a local model for your Mac and set its context length",
-                     "本地模型配置助手 · 找到适合你 Mac 的本地模型并设置上下文长度");
+  document.title = L("Local Model Config Helper · Find a local model for your computer and set its context length",
+                     "本地模型配置助手 · 找到适合你电脑的本地模型并设置上下文长度");
   $("fl-filter").placeholder = L("Filter, e.g. qwen, coding, 8b", "筛选，例如 qwen、coding、8b");
   $("need").placeholder = L("input + output, e.g. 6000", "输入 + 输出，例如 6000");
-  if (state.macs) { setupMacPicker(true); renderAll(); }
+  if (state.data) { renderPicker(); renderAll(); }
 }
 function zhBins(s) {
   return s.replace(/(\d+)- or (\d+)-core/g, "$1 或 $2 核").replace(/(\d+)-core/g, "$1 核").replace(/, /g, "，");
@@ -41,76 +44,135 @@ async function getJSON(url, optional) {
 }
 
 function renderAll() {
-  renderMac();
+  renderHardware();
   renderFitList();
   fillModelSelect();
 }
 
-// ---------- 1. Your Mac ----------
-function chipLabel(c) { return `${c.chip} (${L(c.bins, zhBins(c.bins))})`; }
+// ---------- 1. Your computer ----------
+const OS_KEY = { mac: "ctx_tool_mac", windows: "ctx_tool_windows" };
+const FORMS = { desktop: ["Desktop PC", "台式电脑"], laptop: ["Laptop", "笔记本电脑"] };
+const chipOf = (cfg) => state.hw.chips.find((c) => c.id === cfg.chip_id);
+const shortGpu = (name) => name.replace("NVIDIA GeForce ", "");
 
-function setupMacPicker(keepSelection) {
-  const chip = keepSelection ? $("chip").value : null;
-  const mem = keepSelection ? $("memory").value : null;
-  $("chip").innerHTML = `<option value="">${L("Choose your chip...", "选择芯片…")}</option>` +
-    state.macs.chips.map((c) => `<option value="${esc(c.id)}">${esc(chipLabel(c))}</option>`).join("");
-  if (keepSelection) {
-    $("chip").value = chip || "";
-    fillMemoryOptions(mem);
-    return;
-  }
-  const last = recall("ctx_tool_mac");
-  const cfg = last && state.macs.configs.find((x) => x.profile === last);
-  if (cfg) { $("chip").value = cfg.chip_id; fillMemory(cfg.profile); }
-  else fillMemoryOptions(null);
+// What the first list offers. Mac: one entry per chip. Windows: one entry per card name; versions of a card with the
+// same name (other memory size or type) are chosen in the memory list.
+function chipOptions() {
+  if (!isWin()) return state.hw.chips.map((c) => ({ value: c.id, label: `${c.chip} (${L(c.bins, zhBins(c.bins))})` }));
+  const names = state.hw.chips.filter((c) => c.form === $("form").value).map((c) => c.chip);
+  return [...new Set(names)].map((n) => ({ value: n, label: shortGpu(n) }));
+}
+function configsOf(chip) {
+  return state.hw.configs.filter((x) => (isWin() ? x.chip : x.chip_id) === chip).sort((a, b) => a.memory_gb - b.memory_gb);
+}
+function memoryLabel(cfg, all) {
+  const same = all.filter((x) => x.memory_gb === cfg.memory_gb).length > 1;
+  return `${cfg.memory_gb} GB` + (same ? ` ${cfg.memory_type}` : "");
 }
 
-function fillMemoryOptions(selected) {
-  const configs = state.macs.configs.filter((x) => x.chip_id === $("chip").value);
-  $("memory").disabled = !configs.length;
-  $("memory").innerHTML = configs.length
-    ? configs.map((x) => `<option value="${esc(x.profile)}">${x.memory_gb} GB</option>`).join("")
-    : `<option value="">${L("Choose a chip first", "请先选择芯片")}</option>`;
-  if (selected) $("memory").value = selected;
-}
-
-function fillMemory(selected) {
-  fillMemoryOptions(selected);
-  chooseMac($("memory").value || null);
-}
-
-function chooseMac(profile) {
-  state.config = profile ? state.macs.configs.find((x) => x.profile === profile) : null;
+function setOS(os) {
+  state.os = os;
+  const d = state.data[os];
+  state.hw = d.hw; state.rankings = d.rankings; state.ours = d.ours;
+  // On Windows, Ollama runs llama.cpp by default: the MLX entries are for Macs only.
+  state.models = os === "windows" ? state.allModels.filter((m) => m.ctx.runner !== "mlx") : state.allModels;
+  store("ctx_tool_os", os);
+  const last = recall(OS_KEY[os]);
+  state.config = (last && state.hw.configs.find((x) => x.profile === last)) || null;
   state.flAll = false;
-  if (state.config) store("ctx_tool_mac", profile);
+  renderPicker();
   renderAll();
 }
 
-function renderMac() {
-  const cfg = state.config;
+// Draws the lists from state.config (also after a language change). keep: values chosen so far without a full choice.
+function renderPicker(keep) {
+  for (const b of document.querySelectorAll("#os-choice button")) {
+    b.classList.toggle("active", b.dataset.os === state.os);
+    b.setAttribute("aria-pressed", String(b.dataset.os === state.os));
+  }
+  $("hw-picker").classList.toggle("hidden", !state.os);
+  if (!state.os) return;
+  const cfg = state.config, win = isWin();
+  $("hw-picker").classList.toggle("win", win);
+  $("form-box").classList.toggle("hidden", !win);
+  $("win-support").classList.toggle("hidden", !win);
+  $("hw-help-question").textContent = win ? L("Not sure which graphics card your PC has?", "不确定你的电脑是什么显卡？")
+                                          : L("Not sure which chip and memory your Mac has?", "不确定你的 Mac 是什么芯片、多少内存？");
+  $("chip-label").textContent = win ? L("Graphics card", "显卡") : L("Chip", "芯片");
+  $("memory-label").textContent = win ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存");
+  const form = cfg ? cfg.form : (keep ? keep.form : $("form").value);
+  $("form").innerHTML = `<option value="">${L("Desktop or laptop...", "台式还是笔记本…")}</option>` +
+    Object.entries(FORMS).map(([k, [en, zh]]) => `<option value="${k}">${L(en, zh)}</option>`).join("");
+  $("form").value = form || "";
+  const chip = cfg ? (win ? cfg.chip : cfg.chip_id) : (keep ? keep.chip : "");
+  $("chip").disabled = win && !$("form").value;
+  $("chip").innerHTML = `<option value="">${!win ? L("Choose your chip...", "选择芯片…")
+      : $("form").value ? L("Choose your graphics card...", "选择显卡…") : L("Choose desktop or laptop first", "请先选台式或笔记本")}</option>` +
+    chipOptions().map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+  $("chip").value = chip || "";
+  const configs = $("chip").value ? configsOf($("chip").value) : [];
+  $("memory").disabled = !configs.length;
+  $("memory").innerHTML = configs.length
+    ? configs.map((x) => `<option value="${esc(x.profile)}">${esc(memoryLabel(x, configs))}</option>`).join("")
+    : `<option value="">${win ? L("Choose a graphics card first", "请先选择显卡") : L("Choose a chip first", "请先选择芯片")}</option>`;
+  if (cfg) $("memory").value = cfg.profile;
+}
+
+function chooseConfig(profile, keep) {
+  state.config = profile ? state.hw.configs.find((x) => x.profile === profile) : null;
+  state.flAll = false;
+  if (state.config) store(OS_KEY[state.os], profile);
+  renderPicker(keep);
+  renderAll();
+}
+
+function sourceName(url) {
+  const host = new URL(url).hostname.replace(/^www\.|^images\.|^en\./, "");
+  return { "nvidia.com": "NVIDIA", "tomshardware.com": "Tom's Hardware", "techpowerup.com": "TechPowerUp",
+           "wikipedia.org": "Wikipedia" }[host] || host;
+}
+
+function renderHardware() {
+  const cfg = state.config, win = isWin();
   $("mac-facts").classList.toggle("hidden", !cfg);
   $("usable-note").classList.toggle("hidden", !cfg);
   if (!cfg) return;
-  const chip = state.macs.chips.find((c) => c.id === cfg.chip_id);
-  const u = state.macs.gpu_usable;
+  const chip = chipOf(cfg);
+  const u = state.hw.gpu_usable;
   const pct = Math.round(u.fraction * 100);
   const fact = (k, v, s) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div>` +
                              (s ? `<div class="s">${s}</div>` : "") + `</div>`;
   const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  const speed = L("; sets how fast the model writes", "；决定模型生成的速度");
+  const notPublished = win
+    ? (/our own calculation/.test(chip.notes || "")
+        ? L(`Our own calculation from ${link(chip.bandwidth_source, "the memory speed")}`, `我们按${link(chip.bandwidth_source, "显存速度")}算的`)
+        : L(`Not found on NVIDIA's pages; figure from ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`,
+            `NVIDIA 页面上没找到；数字来自 ${link(chip.bandwidth_source, esc(sourceName(chip.bandwidth_source)))}`))
+    : L(`Not published by Apple; ${link(chip.bandwidth_source, "AnandTech's figure")}`,
+        `Apple 没有公布；${link(chip.bandwidth_source, "AnandTech 的数据")}`);
   $("mac-facts").innerHTML =
-    fact(L("Memory", "内存"), `${cfg.memory_gb} GB`, link(chip.memory_source, L("Apple Tech Specs", "Apple 技术规格"))) +
+    fact(win ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存"), `${cfg.memory_gb} GB`,
+         link(chip.memory_source, win ? L("NVIDIA specs", "NVIDIA 规格") : L("Apple Tech Specs", "Apple 技术规格"))) +
     fact(L("GPU can use (about)", "GPU 可用（约）"), gb(cfg.gpu_usable_gb),
          cfg.gpu_usable_measured
            ? `<span class="tag-ok">${L("Measured", "实测")}</span> ${L(`on this Mac type (${pct}%)`, `在这种 Mac 上（${pct}%）`)}`
-           : `<span class="tag-untested">${L("Not tested", "未测试")}</span> ${L(`${pct}% of memory, suggested`, `按内存的 ${pct}% 估计`)}`) +
-    fact(L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`,
-         chip.bandwidth_official
-           ? `${link(chip.bandwidth_source, "Apple")}${L("; sets how fast the model writes", "；决定模型生成的速度")}`
-           : L(`Not published by Apple; ${link(chip.bandwidth_source, "AnandTech's figure")}`,
-               `Apple 没有公布；${link(chip.bandwidth_source, "AnandTech 的数据")}`));
-  const m = u.measured;
+           : `<span class="tag-untested">${L("Not tested", "未测试")}</span> ${win
+               ? L(`${pct}% of the graphics memory, suggested`, `按显存的 ${pct}% 估计`)
+               : L(`${pct}% of memory, suggested`, `按内存的 ${pct}% 估计`)}`) +
+    fact(win ? L("Graphics memory bandwidth", "显存带宽") : L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`,
+         chip.bandwidth_official ? link(chip.bandwidth_source, win ? "NVIDIA" : "Apple") + speed : notPublished);
+  const m = u.measured || u.measured_elsewhere;
   const measured = gb(m.memory_gb * u.fraction);
-  $("usable-note").innerHTML = `<details><summary>${L(`Why can the GPU use only about ${pct}% of the memory?`,
+  $("usable-note").innerHTML = win
+    ? `<details><summary>${L(`Why count on only about ${pct}% of the graphics memory? (not tested)`,
+        `为什么只按显存的约 ${pct}% 计算？（未测试）`)}</summary><p>` + L(
+        `<strong>Windows, the screen and your open apps also use graphics memory.</strong> How much is free differs from
+         PC to PC. We have not tested any Windows PC. We use the ${pct}% we measured on one Mac (${esc(m.chip)} with
+         ${m.memory_gb} GB) as a cautious guess. Often more is free, so some models that are not listed may still fit.`,
+        `<strong>Windows、屏幕显示和打开的软件也要占用显存。</strong>每台电脑空闲多少都不一样。我们没有测试过任何 Windows 电脑，
+         这里借用了在一台 Mac（${m.memory_gb} GB 的 ${esc(m.chip)}）上测得的 ${pct}%，作为比较保守的估计。实际空闲的往往更多，所以有些没列出来的模型可能也放得下。`) + `</p></details>`
+    : `<details><summary>${L(`Why can the GPU use only about ${pct}% of the memory?`,
     `为什么 GPU 只能用约 ${pct}% 的内存？`)}</summary><p>` + L(
     `<strong>Your Mac's memory is not all usable by the GPU.</strong> macOS lets the GPU use only part of it. We
      measured one Mac: on an ${esc(m.chip)} with ${m.memory_gb} GB, the GPU could use ${measured} (${pct}%), the same
@@ -148,20 +210,23 @@ function renderFitList() {
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
   let status = L(
-    `${n} of the ${total} models in our list fit on this Mac's GPU (about ${gb(cfg.gpu_usable_gb)}): llama.cpp models
-     with at least ${minK} of context; for MLX builds only the model itself is checked, since MLX memory cannot be
-     predicted yet.`,
-    `我们列表里的 ${total} 个模型中，有 ${n} 个装得下这台 Mac 的 GPU（约 ${gb(cfg.gpu_usable_gb)}）：llama.cpp 模型要求至少放得下${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`);
+    `${n} of the ${total} models in our list fit on ${thisPC()}'s GPU (about ${gb(cfg.gpu_usable_gb)})` + (isWin()
+      ? `, with at least ${minK} of context. Fit, speed and ranking are calculated, not tested on a Windows PC.`
+      : `: llama.cpp models with at least ${minK} of context; for MLX builds only the model itself is checked, since
+         MLX memory cannot be predicted yet.`),
+    `我们列表里的 ${total} 个模型中，有 ${n} 个装得下${thisPC()}的 GPU（约 ${gb(cfg.gpu_usable_gb)}）` + (isWin()
+      ? `，要求至少放得下 ${minK} 的上下文。能不能放下、速度和排名都是算出来的，没有在 Windows 电脑上测试过。`
+      : `：llama.cpp 模型要求至少放得下 ${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`));
   if (!ranking && !ours) {
-    status += `<div class="notice">${L("<strong>No ranking for this Mac yet.</strong> Models are listed by size.",
-                                      "<strong>这台 Mac 还没有排名。</strong>模型按大小排列。")}</div>`;
+    status += `<div class="notice">${L(`<strong>No ranking for ${thisPC()} yet.</strong> Models are listed by size.`,
+                                      `<strong>${thisPC()}还没有排名。</strong>模型按大小排列。`)}</div>`;
   } else {
     status += sortOurs
       ? (ranking ? L(" Ordered by our score; llmfit's score and rank are shown beside it for comparison.",
                      " 按我们的评分排序；旁边列出 llmfit 的评分和名次，方便对比。")
                  : L(" Ordered by our score.", " 按我们的评分排序。"))
-      : L(" Ordered by llmfit's score (we have no score for this Mac yet).",
-          " 按 llmfit 的评分排序（这台 Mac 还没有我们的评分）。");
+      : L(` Ordered by llmfit's score (we have no score for ${thisPC()} yet).`,
+          ` 按 llmfit 的评分排序（${thisPC()}还没有我们的评分）。`);
   }
   $("fl-status").innerHTML = status;
 
@@ -183,7 +248,7 @@ function renderFitList() {
   more.textContent = state.flAll ? L("Show fewer", "收起") : L(`Show all ${rows.length}`, `显示全部 ${rows.length} 个`);
   if (!rows.length) {
     $("fl-table").innerHTML = `<tbody><tr><td class="muted">${q ? L("No model matches this filter.", "没有符合筛选条件的模型。") :
-      L("No model in our list fits this Mac.", "我们列表里没有装得下这台 Mac 的模型。")}</td></tr></tbody>`;
+      L(`No model in our list fits ${thisPC()}.`, `我们列表里没有装得下${thisPC()}的模型。`)}</td></tr></tbody>`;
     return;
   }
   const sortHead = (key, label, on) => `<th class="score${on ? " sorted" : ""}">${label}${on ? " &#9660;" : ""}</th>`;
@@ -245,7 +310,7 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
-// ---------- the model chosen on page 1 (only models that fit the chosen Mac) ----------
+// ---------- the model chosen on page 1 (only models that fit the chosen computer) ----------
 function fillModelSelect() {
   const select = $("model");
   const keep = select.value || recall("ctx_tool_model");
@@ -310,8 +375,8 @@ function recText(r) {
   switch (r.reason) {
     case "too_long": return L(`The task needs about ${kLabel(r.num_ctx)} tokens, but this model supports at most ${num(r.native)}. Shorten the input (split it, summarise it, or retrieve only the relevant parts).`,
                               `这个任务需要约 ${kLabel(r.num_ctx)} 个 token，但这个模型最多支持 ${num(r.native)} 个。请缩短输入（拆分、先总结，或只检索相关部分）。`);
-    case "too_big": return L(`The task needs about ${kLabel(r.num_ctx)} tokens, more than this Mac can hold for this model (at most ${num(r.max)} tokens). Shorten the input or use a smaller model.`,
-                             `这个任务需要约 ${kLabel(r.num_ctx)} 个 token，超过了这台 Mac 为这个模型能装下的上限（最多 ${num(r.max)} 个）。请缩短输入或换一个更小的模型。`);
+    case "too_big": return L(`The task needs about ${kLabel(r.num_ctx)} tokens, more than ${thisPC()} can hold for this model (at most ${num(r.max)} tokens). Shorten the input or use a smaller model.`,
+                             `这个任务需要约 ${kLabel(r.num_ctx)} 个 token，超过了${thisPC()}为这个模型能装下的上限（最多 ${num(r.max)} 个）。请缩短输入或换一个更小的模型。`);
     case "mlx": return L(`Ollama's MLX engine takes your whole ${num(r.need)}-token request (input + output). There is nothing to set.`,
                          `Ollama 的 MLX 引擎会完整处理你这次 ${num(r.need)} token 的请求（输入 + 输出），什么都不用设置。`);
     case "f16": return L(`Set the context length to ${num(r.num_ctx)}: enough for ${num(r.need)} tokens, and no bigger. This model reserves memory for the whole context length when it loads, so every extra token costs memory even if you never use it.`,
@@ -364,7 +429,7 @@ function headFacts(m, p) {
 
 function renderModelHead(p, mlx) {
   const cfg = state.config;
-  const chip = state.macs.chips.find((c) => c.id === cfg.chip_id);
+  const chip = chipOf(cfg);
   $("model-head").innerHTML =
     `<div class="label">${L("Your model", "你选的模型")}</div>` +
     `<div class="row2"><div><div class="name">${esc(p.model)}</div>` +
@@ -378,6 +443,17 @@ function renderModelHead(p, mlx) {
 // What happens without a context length. Newer Ollama versions choose the default from the GPU memory
 // (docs.ollama.com/context-length: < 24 GiB 4K, 24-48 GiB 32K, >= 48 GiB 256K); older ones always use 4,096.
 function defaultCtxNote(gpuGiB) {
+  if (isWin()) {
+    const v = state.config.memory_gb, big = v >= 24;
+    return { en: `If you don't set it, newer Ollama versions choose the default from the graphics memory: ` +
+                 (big ? `32K tokens from 24 GiB, 4,096 below that. Your card has ${v} GB, so ${v > 24 ? "probably 32K" : "it can be either"}.`
+                      : `4,096 tokens below 24 GiB, so on this PC probably 4,096.`) +
+                 ` We have not tested this on Windows. The command below sets it to what your task needs.`,
+             zh: `如果不设置，较新的 Ollama 会按显存选默认值：` +
+                 (big ? `24 GiB 及以上是 32K，以下是 4,096。你的显卡是 ${v} GB，${v > 24 ? "大概是 32K" : "两种都有可能"}。`
+                      : `24 GiB 以下是 4,096 个 token，所以这台电脑大概是 4,096。`) +
+                 `我们没有在 Windows 上测试过。下面的命令会把它设成你的任务需要的长度。` };
+  }
   const g = gb(gpuGiB);
   const same = " Either way, the command below sets it to what your task needs.";
   const sameZh = "无论哪种情况，下面的命令都会把它设成你的任务需要的长度。";
@@ -405,14 +481,14 @@ function renderPlan(need) {
   if (!show) { $("rec").innerHTML = ""; return; }
   store("ctx_tool_model", model.ollama_name);
   state.need = need == null ? null : need;
-  const p = Calc.plan(model, state.config.gpu_usable_gb, state.need);
+  const p = Calc.plan(model, state.config.gpu_usable_gb, state.need, state.os);
   const mlx = p.runner === "mlx";
   renderModelHead(p, mlx);
   $("setup-title").textContent = mlx ? L("Download and run it", "下载并运行") : L("Set the context length", "设置上下文长度");
   $("task-box").classList.toggle("hidden", mlx);
   const fact = (k, v, s, cls) => `<div class="fact ${cls || ""}"><div class="k">${k}</div><div class="v">${v}</div>` +
                                  (s ? `<div class="s">${s}</div>` : "") + `</div>`;
-  const pct = Math.round(state.macs.gpu_usable.fraction * 100);
+  const pct = Math.round(state.hw.gpu_usable.fraction * 100);
   $("plan-sub").innerHTML =
     fact(L("Model", "模型"), esc(p.model), esc(p.hf_name), "wide") +
     fact(L("Engine", "运行方式"), mlx ? "MLX" : "GGUF / llama.cpp") +
@@ -485,13 +561,47 @@ function moreNotes(list) {
     list.map((n) => `<li>${esc(n)}</li>`).join("") + `</ul></details></li>` : "";
 }
 
-// One command to paste into Terminal: checks Ollama, downloads the model and (llama.cpp models)
+// One command to paste into Terminal (Mac) or PowerShell (Windows): checks Ollama, downloads the model and (llama.cpp models)
 // makes a copy of it with num_ctx set. It never changes Ollama's own settings (KV cache type).
 function copyName(model, numCtx) {
   const tag = kLabel(numCtx).toLowerCase();
   return model.includes(":") ? `${model}-${tag}` : `${model}:${tag}`;
 }
+// PowerShell treats curly quotes as string quotes, so the messages here must not contain any.
+function setupCommandWindows(model, numCtx) {
+  const say = (en, zh) => `Write-Host "${L(en, zh)}"`;
+  const lines = [
+    "& {",
+    "  if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {",
+    "    " + say("Ollama is not installed. Download it from https://ollama.com/download, then run this again in a new PowerShell window.",
+                 "没有安装 Ollama。请先从 https://ollama.com/download 下载安装，然后打开新的 PowerShell 窗口再运行一次。"),
+    "    return",
+    "  }",
+    '  cmd /c "ollama list >nul 2>&1"',
+    "  if ($LASTEXITCODE -ne 0) {",
+    "    " + say("Ollama is not running. Open the Ollama app, then run this again.",
+                 "Ollama 没有在运行。请先打开 Ollama 应用，然后再运行一次。"),
+    "    return",
+    "  }",
+    `  ollama pull ${model}`,
+    "  if ($LASTEXITCODE -ne 0) { return }",
+  ];
+  if (numCtx == null) {
+    lines.push("  " + say(`Done. Start it with: ollama run ${model}`, `完成。用这条命令启动：ollama run ${model}`));
+  } else {
+    const name = copyName(model, numCtx);
+    lines.push(`  $file = Join-Path $env:TEMP "Modelfile-${name.replace(/[^A-Za-z0-9._-]/g, "-")}"`,
+               `  Set-Content -Path $file -Encoding ascii -Value "FROM ${model}", "PARAMETER num_ctx ${numCtx}"`,
+               `  ollama create ${name} -f $file`,
+               "  if ($LASTEXITCODE -ne 0) { return }",
+               "  " + say(`Done. Start it with: ollama run ${name}  (num_ctx ${numCtx})`,
+                          `完成。用这条命令启动：ollama run ${name}（num_ctx ${numCtx}）`));
+  }
+  lines.push("}");
+  return lines.join("\n") + "\n";
+}
 function setupCommand(model, numCtx) {
+  if (isWin()) return setupCommandWindows(model, numCtx);
   const say = (en, zh) => `echo "${L(en, zh)}"`;
   const lines = [
     "if ! command -v ollama >/dev/null 2>&1; then",
@@ -519,16 +629,19 @@ function setupCommand(model, numCtx) {
 }
 function commandBox(model, numCtx, kvType) {
   const cmd = setupCommand(model, numCtx);
+  const where = isWin() ? L("Open PowerShell (search for it in the Start menu), paste it and press Enter.", "打开 PowerShell（在开始菜单里搜索），粘贴后按回车。")
+                        : L("Paste it into Terminal and press Return.", "粘贴到“终端”里按回车。");
+  const untested = isWin() ? L(" We have not tried it on a Windows PC yet.", "我们还没有在 Windows 电脑上试过。") : "";
   const what = numCtx == null
-    ? L("Paste it into Terminal and press Return. It checks that Ollama is installed and running, then downloads the model.",
-        "粘贴到“终端”里按回车。它会检查 Ollama 是否已安装并在运行，然后下载模型。")
-    : L(`Paste it into Terminal and press Return. It checks that Ollama is installed and running, downloads the model, and makes a copy named ${copyName(model, numCtx)} with the context length set to ${num(numCtx)} (Ollama calls this setting num_ctx), so you do not have to set it again.`,
-        `粘贴到“终端”里按回车。它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${copyName(model, numCtx)}、上下文长度为 ${num(numCtx)} 的副本（Ollama 里这个设置叫 num_ctx），以后就不用再设置了。`);
+    ? L(where + " It checks that Ollama is installed and running, then downloads the model.",
+        where + "它会检查 Ollama 是否已安装并在运行，然后下载模型。")
+    : L(`${where} It checks that Ollama is installed and running, downloads the model, and makes a copy named ${copyName(model, numCtx)} with the context length set to ${num(numCtx)} (Ollama calls this setting num_ctx), so you do not have to set it again.`,
+        `${where}它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${copyName(model, numCtx)}、上下文长度为 ${num(numCtx)} 的副本（Ollama 里这个设置叫 num_ctx），以后就不用再设置了。`);
   const kvWarn = kvType && kvType !== "f16"
     ? `<div class="kv-warn">${L(`This setting also needs a ${esc(kvType)} KV cache. The command does not change it, because it is a setting of the whole of Ollama (all models). Set it with the manual steps below.`,
                                  `这个设置还需要 ${esc(kvType)} KV 缓存。命令不会改它，因为这是整个 Ollama 的设置（对所有模型都有效）。请按下面的手动步骤设置。`)}</div>` : "";
   return `<h4 class="cmd-title">${L("Set it up with one command", "一条命令完成设置")}</h4>${kvWarn}
-      <p class="small" style="margin:2px 0 6px">${what}</p>
+      <p class="small" style="margin:2px 0 6px">${what}${untested}</p>
       <div class="cmd"><pre>${esc(cmd)}</pre><button type="button" class="secondary" data-copy="${esc(cmd)}">${L("Copy", "复制")}</button></div>`;
 }
 
@@ -547,7 +660,7 @@ function renderRecommendation(r) {
       <details${r.kv_type !== "f16" ? " open" : ""}><summary>${L("Don't want to use the command? Set it by hand", "不想用命令？手动设置")}</summary><div class="steps">${steps}</div></details></div>`;
 }
 
-// ---------- "Not sure?" help: how to find the chip and memory ----------
+// ---------- "Not sure?" help: how to find the chip and memory, or the graphics card ----------
 // Screenshots: docs/img/mac-info-1.png, -2.png, ... (a missing picture is simply left out).
 const MAC_HELP = [
   [`Click the <strong>Apple logo</strong> in the top-left corner of the screen, then choose <strong>About This Mac</strong>.`,
@@ -555,19 +668,37 @@ const MAC_HELP = [
   [`The window shows <strong>Chip</strong> (for example "Apple M4") and <strong>Memory</strong> (for example "16 GB"). Choose the same two on this page.`,
    `窗口里会显示<strong>芯片</strong>（Chip，例如“Apple M4”）和<strong>内存</strong>（Memory，例如“16 GB”）。在本页选择一样的芯片和内存就可以了。`],
 ];
-function renderMacHelp() {
-  $("mac-help-steps").innerHTML = MAC_HELP.map(([en, zh], i) =>
-    `<li>${L(en, zh)}<img src="img/mac-info-${i + 1}.png" alt="" loading="lazy" onerror="this.remove()"></li>`).join("");
+const WINDOWS_HELP = [
+  [`Press <strong>Ctrl + Shift + Esc</strong> to open <strong>Task Manager</strong>, then choose <strong>Performance</strong> on the left.`,
+   `按 <strong>Ctrl + Shift + Esc</strong> 打开<strong>任务管理器</strong>，然后在左边选择<strong>性能</strong>。`],
+  [`Click <strong>GPU</strong>. If there are two (GPU 0 and GPU 1), choose the one that says <strong>NVIDIA</strong>. Its name is in the top-right corner, for example "NVIDIA GeForce RTX 4060 Laptop GPU". If the name ends with "Laptop GPU", choose <strong>Laptop</strong> on this page.`,
+   `点 <strong>GPU</strong>。如果有两个（GPU 0 和 GPU 1），选写着 <strong>NVIDIA</strong> 的那个。右上角就是显卡型号，例如“NVIDIA GeForce RTX 4060 Laptop GPU”。名字里有“Laptop GPU”的，在本页选<strong>笔记本电脑</strong>。`],
+  [`Below the graphs, <strong>Dedicated GPU memory</strong> shows two numbers, for example "1.2/8.0 GB". The second one is the graphics memory. Don't use "Shared GPU memory".`,
+   `图表下面的<strong>专用 GPU 内存</strong>有两个数字，例如“1.2/8.0 GB”，后面那个就是显存。不要看“共享 GPU 内存”。`],
+];
+function renderHelp() {
+  const win = isWin();
+  $("mac-help-title").textContent = win ? L("How to find your graphics card", "怎么查你的显卡")
+                                        : L("How to find your Mac's chip and memory", "怎么查你的 Mac 的芯片和内存");
+  $("mac-help-steps").innerHTML = (win ? WINDOWS_HELP : MAC_HELP).map(([en, zh], i) =>
+    `<li>${L(en, zh)}${win ? "" : `<img src="img/mac-info-${i + 1}.png" alt="" loading="lazy" onerror="this.remove()">`}</li>`).join("");
 }
-$("mac-help-open").addEventListener("click", (e) => { e.preventDefault(); renderMacHelp(); $("mac-help").showModal(); });
+$("mac-help-open").addEventListener("click", (e) => { e.preventDefault(); renderHelp(); $("mac-help").showModal(); });
 $("mac-help-close").addEventListener("click", () => $("mac-help").close());
 $("mac-help").addEventListener("click", (e) => { if (e.target === $("mac-help")) $("mac-help").close(); });
 
 // ---------- wiring ----------
 window.addEventListener("hashchange", showPage);
 for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => setLang(b.dataset.lang));
-$("chip").addEventListener("change", () => fillMemory());
-$("memory").addEventListener("change", () => chooseMac($("memory").value || null));
+for (const b of document.querySelectorAll("#os-choice button")) b.addEventListener("click", () => {
+  if (state.data && b.dataset.os !== state.os) setOS(b.dataset.os);
+});
+$("form").addEventListener("change", () => chooseConfig(null, { form: $("form").value, chip: "" }));
+$("chip").addEventListener("change", () => {
+  const chip = $("chip").value, configs = chip ? configsOf(chip) : [];
+  chooseConfig(configs.length ? configs[0].profile : null, { form: $("form").value, chip });
+});
+$("memory").addEventListener("change", () => chooseConfig($("memory").value || null));
 $("fl-filter").addEventListener("input", renderFitList);
 $("fl-more").addEventListener("click", () => { state.flAll = !state.flAll; renderFitList(); });
 $("rec").addEventListener("click", async (e) => {
@@ -595,14 +726,19 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
   setLang(saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh-CN" : "en"));
   showPage();
   try {
-    const [models, macs, rankings] = await Promise.all([
-      getJSON("data/models.json"), getJSON("data/macs.json"), getJSON("data/llmfit_rankings.json", true)]);
-    state.models = models.models;
-    state.macs = macs;
-    state.rankings = rankings;
-    state.ours = await getJSON("data/our_rankings.json", true);
-    setupMacPicker(false);
-    if (!state.config) renderAll();
+    const [models, macs, macLlmfit, macOurs, cards, winLlmfit, winOurs] = await Promise.all([
+      getJSON("data/models.json"),
+      getJSON("data/macs.json"), getJSON("data/llmfit_rankings.json", true), getJSON("data/our_rankings.json", true),
+      getJSON("data/windows.json"), getJSON("data/llmfit_rankings_windows.json", true),
+      getJSON("data/our_rankings_windows.json", true)]);
+    state.allModels = models.models;
+    state.data = { mac: { hw: macs, rankings: macLlmfit, ours: macOurs },
+                   windows: { hw: cards, rankings: winLlmfit, ours: winOurs } };
+    // Nothing is chosen on a first visit. A returning visitor gets the last choice back (before 2026-12-17 the
+    // website knew only Macs and stored no os).
+    const os = recall("ctx_tool_os") || (recall(OS_KEY.mac) ? "mac" : null);
+    if (OS_KEY[os]) setOS(os);
+    else { renderPicker(); renderAll(); }
   } catch (e) {
     showError("load-error", `${e.message}. ` + L("If you opened this file directly from disk, serve the folder instead " +
               "(python3 -m http.server -d docs) or open the GitHub Pages address.",

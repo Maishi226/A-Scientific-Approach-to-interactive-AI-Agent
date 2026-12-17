@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-4080-laptop-12gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 4080 Laptop GPU"
+  },
+  "hardware": {
+    "total_ram_gb": 8.88,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 432.0,
+    "ddr_bandwidth_gbps": 432.0
+  }
+}

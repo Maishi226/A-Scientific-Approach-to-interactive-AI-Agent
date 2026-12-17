@@ -3,7 +3,8 @@
     python3 tools/check_calc.py          # needs Node.js (node) on the PATH
 
 The reference is the Python side in ctx_planner.py (fit_list, plan), fed from data/models.json and
-each Mac configuration's GPU-usable memory. For every Mac configuration (58) it compares:
+each computer's GPU-usable memory. For every Mac configuration and every Windows graphics card (llama.cpp models
+only, as on the website) it compares:
   - which models fit, in which order, and the longest context on the GPU (exact)
   - for every model that fits: capacity per KV cache type, every memory table cell, and the num_ctx
     recommendation for several task sizes (integers and texts exact, GiB figures to 1e-9)
@@ -30,7 +31,8 @@ const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const out = {};
 for (const cfg of input.configs) {
   const scores = (input.rankings[cfg.profile] || {}).models || {};
-  const fl = Calc.fitList(input.models, cfg.gpu_usable_gb, scores);
+  const models = cfg.windows ? input.models.filter((m) => m.ctx.runner !== "mlx") : input.models;
+  const fl = Calc.fitList(models, cfg.gpu_usable_gb, scores);
   const plans = {};
   for (const f of fl.models) {
     const m = input.models.find((x) => x.ollama_name === f.ollama_name);
@@ -59,6 +61,10 @@ def main():
     configs = json.loads((ROOT / "data" / "mac_hardware" / "profiles_index.json").read_text(encoding="utf-8"))
     real = ROOT / "data" / "llmfit_rankings.json"
     rankings = json.loads(real.read_text())["profiles"] if real.exists() else fake_rankings(models, configs)
+    cards = json.loads((ROOT / "data" / "windows_hardware" / "profiles_index.json").read_text(encoding="utf-8"))
+    configs += [dict(c, windows=True) for c in cards]
+    win = ROOT / "data" / "llmfit_rankings_windows.json"
+    rankings = {**rankings, **(json.loads(win.read_text())["profiles"] if win.exists() else {})}
     payload = json.dumps({"models": models, "configs": configs, "rankings": rankings, "needs": NEEDS})
     with tempfile.TemporaryDirectory() as tmp:          # the helper script lives in the system's temp folder
         js_file = Path(tmp) / "check_calc.js"
@@ -73,7 +79,8 @@ def main():
     for cfg in configs:
         p, usable = cfg["profile"], cfg["gpu_usable_gb"]
         scores = (rankings.get(p) or {}).get("models") or {}
-        want = [list(x) for x in fit_list(models, usable, scores)]
+        listed = [m for m in models if m["ctx"].get("runner") != "mlx"] if cfg.get("windows") else models
+        want = [list(x) for x in fit_list(listed, usable, scores)]
         got = js[p]["fit"]
         if want != got:
             problems.append(f"{p}: fit list differs\n  python: {want[:5]}...\n  js:     {got[:5]}...")
@@ -109,7 +116,7 @@ def main():
                                                                      or not close(r["total_gb"], want_rec[3]))):
                         problems.append(f"{where}: recommendation {want_rec} vs {r}")
     source = "real llmfit rankings" if real.exists() else "made-up scores (no data/llmfit_rankings.json yet)"
-    print(f"checked {len(configs)} Mac configurations, {plans_checked} memory plans; ordering tested with {source}")
+    print(f"checked {len(configs) - len(cards)} Mac configurations and {len(cards)} graphics cards, {plans_checked} memory plans; ordering tested with {source}")
     if problems:
         print(f"{len(problems)} DIFFERENCES:")
         print("\n".join(problems[:30]))

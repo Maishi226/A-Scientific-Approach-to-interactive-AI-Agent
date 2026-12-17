@@ -23,6 +23,7 @@ WHICHLLM_INDEX_URL = "https://andyyyy64.github.io/whichllm/index/v1/index.json.g
 WHICHLLM_VERSION = "0.6.10"                                    # the version whose code and index we use
 SPEED_MEASUREMENTS = DATA / "speed_measurements_m4_16gb.csv"
 MOE_ACTIVE = DATA / "moe_active_params.json"
+OLD_MODELS = DATA / "old_models.json"           # old models whichllm does not discount
 BASE_MODELS = DATA / "base_models.json"
 OLLAMA_QUANT = DATA / "ollama_quant.json"
 

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-4070-gddr6-12gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 4070"
+  },
+  "hardware": {
+    "total_ram_gb": 8.88,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 480.0,
+    "ddr_bandwidth_gbps": 480.0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "nvidia-rtx-5070-laptop-8gb",
+  "match": {
+    "gpu_name_contains": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "hardware": {
+    "total_ram_gb": 5.92,
+    "unified_memory": true,
+    "gpu_memory_bandwidth_gbps": 384.0,
+    "ddr_bandwidth_gbps": 384.0
+  }
+}
