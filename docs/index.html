@@ -343,6 +343,10 @@
     </div>
     <div class="facts hidden" id="mac-facts"></div>
     <div class="tech hidden" id="usable-note"></div>
+    <details class="tech" id="mac-vs-windows"><summary><span class="en">Mac or Windows: what is the difference?</span><span class="zh">Mac 和 Windows 有什么差别？</span></summary>
+      <div class="en"><p><strong>Memory size decides how large a model fits. Memory bandwidth mostly decides how fast it writes.</strong></p><table><tr><th></th><th>Mac</th><th>Windows (NVIDIA card)</th></tr><tr><td>Memory the GPU can use</td><td><strong>Large</strong>: shared with the whole system, 8–512 GB in total</td><td><strong>Small</strong>: only the card's own memory (VRAM), 4–32 GB</td></tr><tr><td>Bandwidth</td><td><strong>Usually lower</strong>: 68–614 GB/s (Ultra chips: 800–1,200)</td><td><strong>Usually higher</strong>: 168–1,792 GB/s</td></tr><tr><td>So</td><td>Fits larger models, but usually writes more slowly</td><td>Usually writes faster, but cannot fit very large models</td></tr></table><p>Specifications of the Macs and cards in our data. Which one is faster is worked out from the bandwidth; we have not tested a Windows PC.</p></div>
+      <div class="zh"><p><strong>内存大小决定能装下多大的模型，内存带宽主要决定生成得多快。</strong></p><table><tr><th></th><th>Mac</th><th>Windows（NVIDIA 显卡）</th></tr><tr><td>GPU 能用的内存</td><td><strong>大</strong>：和整个系统共用，总共 8–512 GB</td><td><strong>小</strong>：只能用显卡自己的显存，4–32 GB</td></tr><tr><td>带宽</td><td><strong>通常较小</strong>：68–614 GB/s（Ultra 芯片是 800–1,200）</td><td><strong>通常较大</strong>：168–1,792 GB/s</td></tr><tr><td>所以</td><td>能装下更大的模型，但通常生成较慢</td><td>通常生成更快，但装不下很大的模型</td></tr></table><p>数字是我们数据里的 Mac 和显卡的规格。谁快谁慢是按带宽推算的，我们没有测试过 Windows 电脑。</p></div>
+    </details>
   </section>
 
   <!-- 2. Models that fit -->

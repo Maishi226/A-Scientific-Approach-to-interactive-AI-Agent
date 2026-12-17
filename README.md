@@ -65,6 +65,19 @@ enough for your task and no bigger.
    memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
    computer; for MLX models, our measurements. Technical explanations are folded and open on click.
 
+## Mac vs Windows: the difference
+
+**Memory size decides how large a model fits. Memory bandwidth mostly decides how fast it writes.**
+
+| | Mac (unified memory) | Windows PC (NVIDIA card) |
+|---|---|---|
+| Memory the GPU can use | **Large**: shared with the whole system, 8–512 GB in total | **Small**: only the card's own memory (VRAM), 4–32 GB |
+| Bandwidth | **Usually lower**: 68–614 GB/s (Ultra chips: 800–1,200) | **Usually higher**: 168–1,792 GB/s, and half of the cards have 448 or more |
+| So | Fits larger models, but usually writes more slowly | Usually writes faster, but cannot fit very large models |
+
+The figures are the specifications of the Macs and the RTX 30, 40 and 50 cards in our data. Which one is faster is
+worked out from the bandwidth; we have not tested a Windows PC.
+
 ## Main limitations
 
 - **About 74% of a Mac's memory is assumed usable by the GPU.** Measured on one Mac only (M4, 16 GB);
