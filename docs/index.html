@@ -174,6 +174,10 @@
   .tab:hover { background: rgba(255,255,255,.5); }
   .tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
   .tab .n, .tab.active .n { color: var(--muted); }
+  .start { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .start:hover { filter: brightness(1.08); }
+  #why-card ul { margin: 10px 0; padding-left: 22px; }
+  #why-card li { margin: 6px 0; }
   /* buttons */
   button, a.btn { border-radius: 980px; padding: 9px 20px; font-weight: 500; border: none;
                   background: var(--accent); color: #fff; transition: transform .1s, background .2s, box-shadow .2s;
@@ -306,24 +310,43 @@
   </header>
 
   <nav class="tabs" aria-label="Pages">
-    <a class="tab" id="tab-find" href="#find"><span class="n"><span class="en">Page 1</span><span class="zh">第 1 页</span></span><span class="en">Find a model</span><span class="zh">找模型</span></a>
-    <a class="tab" id="tab-tune" href="#tune"><span class="n"><span class="en">Page 2</span><span class="zh">第 2 页</span></span><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
+    <a class="tab" id="tab-why" href="#why"><span class="n"><span class="en">Page 1</span><span class="zh">第 1 页</span></span><span class="en">Why a local model?</span><span class="zh">为什么用本地模型</span></a>
+    <a class="tab" id="tab-find" href="#find"><span class="n"><span class="en">Page 2</span><span class="zh">第 2 页</span></span><span class="en">Find a model</span><span class="zh">找模型</span></a>
+    <a class="tab" id="tab-tune" href="#tune"><span class="n"><span class="en">Page 3</span><span class="zh">第 3 页</span></span><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
   </nav>
   <div class="error hidden" id="load-error"></div>
 
-  <div id="page-find">
+  <!-- Page 1: why a local model, privacy statement, contact -->
+  <div id="page-why" class="hidden">
+  <section class="card" id="why-card">
+    <h2><span class="en">Why a local model?</span><span class="zh">为什么用本地模型？</span></h2>
+    <p class="muted"><span class="en">To be added.</span><span class="zh">待补充。</span></p>
+  </section>
   <div class="callout">
     <strong class="en">How it works</strong><strong class="zh">怎么用</strong>
     <ol class="en">
-      <li><strong>Page 1:</strong> choose your computer, then select a model that fits.</li>
-      <li><strong>Page 2:</strong> pick your task and copy one command to set it up.</li>
+      <li><strong>Page 2:</strong> choose your computer, then select a model that fits.</li>
+      <li><strong>Page 3:</strong> pick your task and copy one command to set it up.</li>
     </ol>
     <ol class="zh">
-      <li><strong>第 1 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
-      <li><strong>第 2 页：</strong>选择你的任务，复制一条命令完成设置。</li>
+      <li><strong>第 2 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
+      <li><strong>第 3 页：</strong>选择你的任务，复制一条命令完成设置。</li>
     </ol>
   </div>
+  <p style="margin:18px 0 0"><a class="start" href="#find"><span class="en">Find a model for my computer &rarr;</span><span class="zh">开始找适合我电脑的模型 &rarr;</span></a></p>
+  <section class="card" id="privacy-card">
+    <h2><span class="en">Privacy statement</span><span class="zh">隐私声明</span></h2>
+    <!-- The supervisor's text goes here, in place of this line. -->
+    <p class="muted"><span class="en">To be added.</span><span class="zh">待补充。</span></p>
+  </section>
+  <section class="card" id="contact-card">
+    <h2><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+    <!-- The email address goes here, in place of this line: <p><a href="mailto:NAME@EXAMPLE">NAME@EXAMPLE</a></p> -->
+    <p class="muted"><span class="en">Email address to be added.</span><span class="zh">邮箱地址待补充。</span></p>
+  </section>
+  </div><!-- /page-why -->
 
+  <div id="page-find">
   <!-- 1. Your computer -->
   <section class="card" id="mac-card">
     <h2><span class="step">1</span><span class="en">Your computer</span><span class="zh">你的电脑</span></h2>
@@ -390,10 +413,10 @@
   </div>
 
   <div id="page-tune" class="hidden">
-  <!-- The model chosen on page 1 -->
+  <!-- The model chosen on page 2 -->
   <section class="card model-head" id="model-card">
     <div class="hidden" id="model-head"></div>
-    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 1</a> first.</span><span class="zh">请先在<a href="#find">第 1 页</a>选择你的电脑和一个模型。</span></p>
+    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 2</a> first.</span><span class="zh">请先在<a href="#find">第 2 页</a>选择你的电脑和一个模型。</span></p>
     <select id="model" aria-label="Model" hidden><option value=""></option></select>
   </section>
 
@@ -546,7 +569,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2026-12-18"></script>
-<script src="app.js?v=2026-12-18"></script>
+<script src="calc.js?v=2026-12-18b"></script>
+<script src="app.js?v=2026-12-18b"></script>
 </body>
 </html>

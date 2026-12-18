@@ -299,22 +299,22 @@ $("fl-table").addEventListener("click", (e) => {
   }
 });
 
-// ---------- two pages ----------
+// ---------- three pages ----------
 function showPage() {
-  const tune = location.hash === "#tune";
-  $("page-find").classList.toggle("hidden", tune);
-  $("page-tune").classList.toggle("hidden", !tune);
-  $("tab-find").classList.toggle("active", !tune);
-  $("tab-tune").classList.toggle("active", tune);
+  const page = { "#find": "find", "#tune": "tune" }[location.hash] || "why";      // no hash: the introduction
+  for (const p of ["why", "find", "tune"]) {
+    $(`page-${p}`).classList.toggle("hidden", p !== page);
+    $(`tab-${p}`).classList.toggle("active", p === page);
+  }
   window.scrollTo(0, 0);
 }
 
-// ---------- the model chosen on page 1 (only models that fit the chosen computer) ----------
+// ---------- the model chosen on page 2 (only models that fit the chosen computer) ----------
 function fillModelSelect() {
   const select = $("model");
   const keep = select.value || recall("ctx_tool_model");
   const fits = state.fit ? state.fit.models : [];
-  // Hidden: the model is chosen on page 1 ("Select"); this only keeps the choice.
+  // Hidden: the model is chosen on page 2 ("Select"); this only keeps the choice.
   select.innerHTML = `<option value=""></option>` +
     fits.map((m) => `<option value="${esc(m.ollama_name)}">${esc(m.ollama_name)}</option>`).join("");
   if (keep && fits.some((m) => m.ollama_name === keep)) select.value = keep;

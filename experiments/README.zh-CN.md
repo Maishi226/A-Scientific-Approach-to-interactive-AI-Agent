@@ -18,7 +18,7 @@
 | `mlx_memory/` | 2026-12-09 | MLX 模型每个输入 token 占多少内存？MLX 理不理会 num_ctx？ | gemma4:12b、qwen3.5:4b、qwen3.5:9b（MLX） | `data/models.json` 里的 `ctx.mlx_measured`；“MLX 忽略 num_ctx” |
 | `mlx_kv_cache_type/` | 2026-12-09 | `OLLAMA_KV_CACHE_TYPE`（q8_0 / q4_0）会不会改变 MLX 模型的内存？ | qwen3.5:9b（MLX） | “KV 缓存设置对 MLX 无效” |
 | `models_json_build/` | 2026-12-09 | 哪些 llmfit 模型在 Ollama 里有，它们的精确大小和 KV 结构是什么？ | 128 个模型 | 生成 `data/models.json` |
-| `week3_context_window/` | 2026-11-25/26 | 同样的输入，num_ctx 更大会不会改变等待时间、速度和内存？放在输入中间的事实还能不能找到？ | gemma4:12b、qwen3.5:4b、qwen3.5:9b、llama3.2:3b、deepseek-r1:14b、hf.co Gemma 4 12B GGUF | 第 2 页 deepseek-r1:14b 变慢的例子 |
+| `week3_context_window/` | 2026-11-25/26 | 同样的输入，num_ctx 更大会不会改变等待时间、速度和内存？放在输入中间的事实还能不能找到？ | gemma4:12b、qwen3.5:4b、qwen3.5:9b、llama3.2:3b、deepseek-r1:14b、hf.co Gemma 4 12B GGUF | 第 3 页 deepseek-r1:14b 变慢的例子 |
 | `week3_gpu_threads/` | 2026-11-25/26 | GPU 层数（num_gpu）和 CPU 线程数（num_thread）如何影响速度？ | llama3.2:1b/3b、qwen3.5:4b/9b、gemma4:12b、deepseek-r1:14b、hf.co Gemma 4 12B GGUF | 仅作背景 |
 | `week4_window_memory/` | 2026-11-28 | 内存如何随窗口大小变化，以及在固定 16K 窗口下如何随输入长度变化？ | 同上，另加 hf.co Qwen3.5 9B GGUF | llama.cpp 和 MLX 内存行为的背景 |
 | `week4_runner_defaults_gemma4-12b/` | 2026-12-03/04 | 同一个模型（Gemma 4 12B）在三种运行器里用默认设置：Ollama MLX、Ollama GGUF、llama-server | Gemma 4 12B | 背景：不同运行器的默认 num_ctx 不同 |
@@ -67,7 +67,7 @@ Ollama 运行模型时，要么用 llama.cpp（GGUF 版本），要么用 MLX（
 
 ### `week3_context_window/`
 - `Context-size.py` → `ctx_needle_results.csv`：把一个暗号放在填充文本中间，num_ctx 从 4K 到 64K，输入填到 50% 或 90%，每个设置一次。`ctx_needle_results_original.csv` 是更早的一次运行：其中 gemma4:12b 的前两行（num_ctx 4K）实际加载的上下文是 65,536（`ollama ps` 显示），而不是 4,096，并且多了 2 行 gemma4:12b。之后的 `ctx_needle_results.csv` 这几行的上下文是对的，另加了 hf.co Gemma 4 12B Q4_K_M 模型（7 行），表头前面多了一行。
-- `SameInput-DiffCnx.py` → `window_only_results.csv`：同样约 3,000 token 的输入，num_ctx 从 4K 到 64K，每个一次。第 2 页 deepseek-r1:14b 的例子来自这里（每行一次）。
+- `SameInput-DiffCnx.py` → `window_only_results.csv`：同样约 3,000 token 的输入，num_ctx 从 4K 到 64K，每个一次。第 3 页 deepseek-r1:14b 的例子来自这里（每行一次）。
 - 长度是从短到长依次跑的，所以发热和长度的影响没有分开。
 
 ### `week3_gpu_threads/`

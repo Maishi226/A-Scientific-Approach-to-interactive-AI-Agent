@@ -21,7 +21,7 @@ not as general results.
 | `mlx_memory/` | 2026-12-09 | How much memory does an MLX model use per input token? Does MLX respect num_ctx? | gemma4:12b, qwen3.5:4b, qwen3.5:9b (MLX) | `ctx.mlx_measured` in `data/models.json`; "MLX ignores num_ctx" |
 | `mlx_kv_cache_type/` | 2026-12-09 | Does `OLLAMA_KV_CACHE_TYPE` (q8_0 / q4_0) change the memory of an MLX model? | qwen3.5:9b (MLX) | "KV cache setting has no effect on MLX" |
 | `models_json_build/` | 2026-12-09 | Which llmfit models exist in Ollama, and what are their exact sizes and KV layouts? | 128 models | Building `data/models.json` |
-| `week3_context_window/` | 2026-11-25/26 | Does a larger num_ctx change the wait, speed and memory for the same input? Is a fact in the middle of the input still found? | gemma4:12b, qwen3.5:4b, qwen3.5:9b, llama3.2:3b, deepseek-r1:14b, hf.co Gemma 4 12B GGUF | The deepseek-r1:14b slowdown example on page 2 |
+| `week3_context_window/` | 2026-11-25/26 | Does a larger num_ctx change the wait, speed and memory for the same input? Is a fact in the middle of the input still found? | gemma4:12b, qwen3.5:4b, qwen3.5:9b, llama3.2:3b, deepseek-r1:14b, hf.co Gemma 4 12B GGUF | The deepseek-r1:14b slowdown example on page 3 |
 | `week3_gpu_threads/` | 2026-11-25/26 | How do GPU layers (num_gpu) and CPU threads (num_thread) change speed? | llama3.2:1b/3b, qwen3.5:4b/9b, gemma4:12b, deepseek-r1:14b, hf.co Gemma 4 12B GGUF | Background only |
 | `week4_window_memory/` | 2026-11-28 | How does memory change with the window size, and with the input length at a fixed 16K window? | the same models plus hf.co Qwen3.5 9B GGUF | Background for llama.cpp vs MLX memory behaviour |
 | `week4_runner_defaults_gemma4-12b/` | 2026-12-03/04 | Same model (Gemma 4 12B) in three runners with default settings: Ollama MLX, Ollama GGUF, llama-server | Gemma 4 12B | Background: default num_ctx differs by runner |
@@ -99,7 +99,7 @@ the length of the conversation decides the memory.
   `ctx_needle_results.csv` has correct contexts for these rows, adds the hf.co Gemma 4 12B Q4_K_M model
   (7 rows), and has an extra first line before the header.
 - `SameInput-DiffCnx.py` → `window_only_results.csv`: the same ~3,000-token input with num_ctx 4K to
-  64K, one run each. The deepseek-r1:14b example on page 2 comes from here (one run per row).
+  64K, one run each. The deepseek-r1:14b example on page 3 comes from here (one run per row).
 - Lengths were run from short to long, so heat build-up and length are not separated.
 
 ### `week3_gpu_threads/`

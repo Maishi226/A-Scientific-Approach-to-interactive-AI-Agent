@@ -177,8 +177,8 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
 - **Memory is predicted for llama.cpp (GGUF) models only.** For MLX models (measured on gemma4:12b,
   qwen3.5:4b, qwen3.5:9b) memory followed the formula up to about 8K tokens of input. Above 8K it no longer did: qwen3.5 grew 1.2 to 1.3 times faster than the formula, and gemma4:12b jumped in steps of 0.3125 GiB (320 MiB): repeats at the same length sometimes landed on different steps, e.g. 7.90 vs 8.22 GiB at about 9,760 tokens; between the steps it grew about as the formula says. We have not pinned
   down why, so no predicted memory is shown for MLX.
-  Page 1 lists an MLX build when the model itself fits and shows the memory we measured ourselves
-  (for these three models, from `ctx.mlx_measured`), or "No data". Page 2 shows that measured table.
+  Page 2 lists an MLX build when the model itself fits and shows the memory we measured ourselves
+  (for these three models, from `ctx.mlx_measured`), or "No data". Page 3 shows that measured table.
   The measurements come
   from one M4 with 16 GB and are memory right after the request, not the peak while the input is read;
   the table shows the highest run at each length.
@@ -196,15 +196,15 @@ Memory figures (GPU limit, model size, KV cache, totals, measured memory) are in
   chooses it from the GPU memory (under 24 GiB 4K, 24 to 48 GiB 32K, 48 GiB or more 256K;
   [Context length](https://docs.ollama.com/context-length)), while its [FAQ](https://docs.ollama.com/faq)
   still says 4,096. On a Mac with 36 GB or more a default that is too big, not too small, may be the risk;
-  page 2 says so for the chosen Mac. Not measured. Data:
+  page 3 says so for the chosen Mac. Not measured. Data:
   `experiments/week4_runner_defaults_gemma4-12b/`.
 - **With MLX models you don't need to worry about num_ctx.** Ollama's MLX engine does not use it
   (measured: a ~4,000-token input sent with num_ctx 2048 was read whole by all three models), and memory
   grows only with the text actually in the conversation. So Local Model Config Helper recommends no num_ctx for them.
   But long inputs still cost memory and time: gemma4:12b took about 7.5 minutes before answering a
-  ~32,750-token input, and its memory grew from 7.7 to 9.2 GiB (`experiments/calibration/`); page 2 says so.
+  ~32,750-token input, and its memory grew from 7.7 to 9.2 GiB (`experiments/calibration/`); page 3 says so.
 - For models with a sliding window whose files do not say which layers use it (Gemma 2/3, gpt-oss,
-  Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 1 marks
+  Phi, Command A), every layer is counted as full attention, which overestimates memory. Page 2 marks
   these with "≥".
 - Local Model Config Helper checks memory, **not answer quality**. A model can fit 128K tokens in memory and still
   answer poorly at that length (see the RULER warning in the [README](README.md)).

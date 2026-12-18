@@ -33,9 +33,12 @@ enough for your task and no bigger.
 - **On your computer:** `python3 -m http.server -d docs 8000`, then open `http://localhost:8000`.
   (Opening `docs/index.html` directly from disk does not work: the browser blocks loading the data files.)
 
-## The two pages
+## The three pages
 
-**Page 1 · Find a model**
+**Page 1 · Why a local model?** What a local model is good for and what to expect, how the website works, the privacy
+statement and a contact address.
+
+**Page 2 · Find a model**
 
 1. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
    Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM). Not sure? A pop-up shows how to find
@@ -47,9 +50,9 @@ enough for your task and no bigger.
    context, ordered by **our score** for this computer (benchmark quality first, speed
    only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
-   website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
+   website never downloads models itself. Click **Select** on a row to go to page 3 with that model.
 
-**Page 2 · Set the context length** (the chosen model is shown at the top)
+**Page 3 · Set the context length** (the chosen model is shown at the top)
 
 3. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
    request needs (input + output) and get a recommended context length (`num_ctx` in Ollama), plus
@@ -103,7 +106,7 @@ measurement: [`experiments/`](experiments/).
 
 | File | What it does |
 |---|---|
-| `docs/index.html`, `docs/app.js` | The website (two pages, English and Chinese) |
+| `docs/index.html`, `docs/app.js` | The website (three pages, English and Chinese) |
 | `docs/calc.js` | The website's calculations: which models fit, memory by context length, num_ctx |
 | `docs/data/` | Copies of the data for the website (made by `tools/build_site.py`; do not edit) |
 | `data/models.json` | Our curated model list |
@@ -118,7 +121,7 @@ measurement: [`experiments/`](experiments/).
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
 | `.github/workflows/check.yml` | Runs on every push: checks the Mac and graphics card profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
-| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 1 |
+| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 2 |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notices for material from llmfit and whichllm |

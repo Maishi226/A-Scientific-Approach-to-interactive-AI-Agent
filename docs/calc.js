@@ -89,7 +89,7 @@
     return { input_tokens: top.input_tokens, max_gb: top.max_gb, max_gib: top.max_gib, device: m.device };
   }
 
-  // ---------------- page 1: models that fit this computer ----------------
+  // ---------------- page 2: models that fit this computer ----------------
   // usableGb: the GPU-usable memory of the chosen Mac or graphics card (memory x 74%), in GiB.
   // scores: {Ollama name: {score, use_case}} to order the list by, or null (the website passes null and orders by
   // our own score itself; tools/check_calc.py passes llmfit's scores to test the ordering).
@@ -133,7 +133,7 @@
     return { models: fits, too_big: tooBig, scored: fits.filter((f) => f.score != null).length };
   }
 
-  // ---------------- page 2: memory by context length, and the num_ctx to set ----------------
+  // ---------------- page 3: memory by context length, and the num_ctx to set ----------------
   function applySteps(model, numCtx, kv, os) {
     const steps = [
       { title: "In an interactive session", code: `ollama run ${model}\n/set parameter num_ctx ${numCtx}` },

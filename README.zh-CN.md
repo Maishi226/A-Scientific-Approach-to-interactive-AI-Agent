@@ -17,14 +17,16 @@
 - **在线：** <https://maishi226.github.io/local-model-config-helper/>（GitHub Pages，来自 `main` 分支的 `docs/` 文件夹）。网页右上角可以切换中文和英文。
 - **在自己电脑上：** 运行 `python3 -m http.server -d docs 8000`，然后打开 `http://localhost:8000`。（直接双击打开 `docs/index.html` 不行：浏览器会阻止它读取数据文件。）
 
-## 两个页面
+## 三个页面
 
-**第 1 页 · 找模型**
+**第 1 页 · 为什么用本地模型**：本地模型的好处和要注意的地方、网站怎么用、隐私声明和联系方式。
+
+**第 2 页 · 找模型**
 
 1. **你的电脑**：先选 **Mac** 或 **Windows**（一开始都不选）。Mac 选芯片和内存大小；Windows 先选 NVIDIA 或 AMD，再选台式或笔记本、显卡型号和显存。不确定的话，点链接会弹出窗口教你怎么查（Mac 看“关于本机”，Windows 看任务管理器）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
-2. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 2 页。
+2. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 3 页。
 
-**第 2 页 · 设置上下文长度**（页面最上面显示你选的模型）
+**第 3 页 · 设置上下文长度**（页面最上面显示你选的模型）
 
 3. **设置**，命令放在最前面。llama.cpp 模型：选一个任务类型，或填一次请求需要多少 token（输入 + 输出），就会得到推荐的上下文长度（Ollama 里叫 `num_ctx`），以及**一条命令**：粘贴到“终端”（Mac）或 PowerShell（Windows）里运行，它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个设好这个 num_ctx 的副本（例如 `qwen3:8b-16k`）。这条命令不会改 Ollama 本身的设置：如果推荐需要 q8_0 或 q4_0 KV 缓存，网页会提示，并给出手动步骤。MLX 模型什么都不用设：不需要设置上下文长度（但长输入仍然占内存、花时间，页面会提醒），页面直接给出命令（只下载模型）（见 [方法说明](METHODOLOGY.zh-CN.md#局限)）。
 4. **更多信息**（想了解的人再看）：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及你的电脑放不放得下；MLX 模型则显示我们的实测数据。技术性的说明都折叠起来，点开才显示。
@@ -57,7 +59,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `docs/index.html`、`docs/app.js` | 网页（两个页面，中英文） |
+| `docs/index.html`、`docs/app.js` | 网页（三个页面，中英文） |
 | `docs/calc.js` | 网页的计算：哪些模型装得下、各上下文长度的内存、num_ctx |
 | `docs/data/` | 网页用的数据副本（由 `tools/build_site.py` 生成，不要手动改） |
 | `data/models.json` | 我们整理的模型列表 |
@@ -72,7 +74,7 @@
 | `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
 | `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 和显卡配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | [`experiments/`](experiments/README.zh-CN.md) | 实验的原始数据和脚本 |
-| [`model_rank/`](model_rank/README.zh-CN.md) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是第 1 页的“我们的评分”一列 |
+| [`model_rank/`](model_rank/README.zh-CN.md) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是第 2 页的“我们的评分”一列 |
 | `METHODOLOGY.md`、`METHODOLOGY.zh-CN.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设 |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 和 whichllm 相关内容的版权声明 |
 
