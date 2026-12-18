@@ -5,10 +5,11 @@
 Writes:
   docs/data/models.json           copy of data/models.json
   docs/data/macs.json             every Mac configuration (from data/mac_hardware/), with sources
-  docs/data/llmfit_rankings.json  copy of data/llmfit_rankings.json (made by tools/rank_all_macs.py), if present
   docs/data/our_rankings.json     our own ranking per Mac, from model_rank/output/rankings.json, if present
   docs/data/windows.json          every graphics card (NVIDIA and AMD, from data/windows_hardware/), in the same format as macs.json
-  docs/data/llmfit_rankings_windows.json, our_rankings_windows.json   the two rankings per card (only what the site shows)
+  docs/data/our_rankings_windows.json   our own ranking per card
+
+llmfit's scores (data/llmfit_rankings*.json) are not shown on the website since 2026-12-18; model_rank/compare.py uses them.
 
 Edit the files in data/, never the copies in docs/data/. Run this after every change to data/.
 """
@@ -59,14 +60,6 @@ def windows() -> dict:
     }
 
 
-def llmfit_windows() -> dict:
-    r = json.loads((DATA / "llmfit_rankings_windows.json").read_text(encoding="utf-8"))
-    return {k: r[k] for k in ("about", "not_tested", "llmfit_version", "created")} | {
-        "profiles": {p: {"ok": v["ok"], "models": {m: {"score": s["score"], "use_case": s["use_case"]}
-                                                   for m, s in v["models"].items()}}
-                     for p, v in r["profiles"].items()}}
-
-
 def our_rankings(name: str):
     """The part of a model_rank/output/ ranking the website shows: rank and score per computer."""
     path = ROOT / "model_rank" / "output" / name
@@ -94,20 +87,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATA / "models.json", OUT / "models.json")
     (OUT / "macs.json").write_text(json.dumps(macs(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    rankings = DATA / "llmfit_rankings.json"
-    if rankings.exists():
-        shutil.copyfile(rankings, OUT / "llmfit_rankings.json")
-        print("copied llmfit_rankings.json")
-    else:
-        print("no data/llmfit_rankings.json yet: run tools/rank_all_macs.py on a Mac with llmfit; "
-              "until then the website lists models by size")
     for name in ("rankings.json", "rankings_windows.json"):
         ours = our_rankings(name)
         if ours:
             compact(f"our_{name}", ours)
             print(f"wrote our_{name} (from model_rank/output/{name})")
     (OUT / "windows.json").write_text(json.dumps(windows(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    compact("llmfit_rankings_windows.json", llmfit_windows())
     print(f"wrote {OUT.relative_to(ROOT)}")
 
 

@@ -19,20 +19,23 @@ ones.
 Windows, the screen and open apps. We have no Windows PC, so the website uses the same 74% for every card, as a
 cautious guess, and labels it "Not tested". Often more is free, so some models that are not listed may still fit.
 
-## Ranking: ours and llmfit's
+## Ranking: our score
 
-The website orders models by **our score** and shows llmfit's score and rank beside it for comparison. Our score is made by [`model_rank/`](model_rank/)
+The website orders models by **our score**. Our score is made by [`model_rank/`](model_rank/)
 (its README has the full method and known limitations): quality from public benchmark results merged
 by [whichllm](https://github.com/Andyyyy64/whichllm) (Artificial Analysis and LiveBench; the frozen Open
 LLM Leaderboard and Chatbot Arena for older models), with whichllm's quality formula (evidence weights,
 model size, the real quantization type of the Ollama download); speed only lowers the score below an
 estimated 8 tokens per second; models without benchmark evidence are listed but not scored. Over the
 58 Mac configurations it barely agrees with llmfit's order (Spearman rank correlation about 0.07;
-`model_rank/output/comparison.md`). The rest of this section is about llmfit.
+`model_rank/output/comparison.md`).
 
+### Compared with llmfit (not shown on the website)
+
+Until 2026-12-18 the website also showed llmfit's score beside ours. We still keep it in `data/` to compare the two.
 
 [llmfit](https://github.com/AlexsJones/llmfit) gives each model a score (quality, estimated speed, fit
-and context length) and uses HuggingFace names, the same as our list. Local Model Config Helper uses only the order.
+and context length) and uses HuggingFace names, the same as our list. We use only its order.
 Whether a model fits is always decided by Local Model Config Helper's own formula, and models outside our list are never
 shown.
 
@@ -117,7 +120,7 @@ Where each field comes from:
 
 The page shows `hf_name`. Removed on 2026-12-10 because they could not be checked or were wrong:
 release date, license, MoE flag, `params_b` (e.g. llmfit gave Llama 3.1 a 2026 release date) and
-`use_case` (llmfit's own description; the page now shows llmfit's live text, marked "llmfit:").
+`use_case` (llmfit's own description; no longer shown).
 **What `verify_models.py` checks, and what it cannot.** It checks that each `hf_name`
 exists on HuggingFace (and has not moved), and that HuggingFace's and Ollama's parameter counts differ
 by less than 10%. It also checks that Ollama serves the build (MLX or
@@ -136,12 +139,12 @@ the check did find 6 wrong parameter counts (e.g. llama3.2:1b is 1.24B, not 1.5B
 has been**. `ctx.ruler_effective` is empty for every model.
 
 Known issue: where llmfit's `name` belongs to an older release than the one Ollama serves
-(command-r, phi3, phi3:14b), llmfit's score on page 1 is for that older release. Our own score looks results up by `hf_name`
+(command-r, phi3, phi3:14b), llmfit's score (comparison only) is for that older release. Our own score looks results up by `hf_name`
 and is not affected.
 
 ## How it works
 
-- **Who decides what.** The order comes from our own score (`model_rank/`); llmfit's score is shown beside it for comparison. Neither ranking decides fit. Whether a model fits is decided by
+- **Who decides what.** The order comes from our own score (`model_rank/`); it does not decide fit. Whether a model fits is decided by
   Local Model Config Helper's own formula, against the GPU-usable memory (about 74% of the Mac's memory).
 - **Model details** (size, layers, maximum context) come from `data/models.json`, read from the files
   Ollama serves. Models outside that list (e.g. `hf.co/...`) are not covered.

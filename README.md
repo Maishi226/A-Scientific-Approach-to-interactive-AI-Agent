@@ -44,10 +44,8 @@ enough for your task and no bigger.
    each with its source.
 2. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on its GPU with at least 4K tokens of
-   context, with two rankings side by side for this computer: **our score** (benchmark quality first, speed
-   only counts when a model is too slow; see [`model_rank/`](model_rank/)) and the score of
-   [llmfit](https://github.com/AlexsJones/llmfit). Models are ordered by our score; llmfit's score and rank
-   are shown for comparison. On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only). Each row shows the
+   context, ordered by **our score** for this computer (benchmark quality first, speed
+   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 2 with that model.
 
@@ -93,9 +91,8 @@ worked out from the bandwidth; we have not tested a Windows PC.
   formula.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
   each.
-- **Two rankings, neither decides fit.** llmfit (1.1.22, computed in advance for every Mac and graphics card) ranks small
-  models high and sizes models at a higher quantization than Ollama downloads. Our score
-  ([`model_rank/`](model_rank/)) uses public benchmark results merged by whichllm; models without a
+- **Our score is only a guide, and it does not decide fit.** It is computed in advance for every Mac and graphics card
+  ([`model_rank/`](model_rank/), uses public benchmark results merged by whichllm; models without a
   benchmark result are not scored, and it is not yet checked against our own tests.
 - **Memory, not answer quality**: a model can fit 128K tokens and still answer poorly at that length.
 
@@ -111,10 +108,10 @@ measurement: [`experiments/`](experiments/).
 | `docs/data/` | Copies of the data for the website (made by `tools/build_site.py`; do not edit) |
 | `data/models.json` | Our curated model list |
 | `data/mac_hardware/` | Every Apple silicon Mac configuration, with sources, and its llmfit profile |
-| `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
+| `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration, only for comparing with our ranking; not shown on the website (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
 | `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
 | `data/windows_hardware/` | NVIDIA RTX 30, 40, 50 and AMD RX 6000, 7000, 9000 cards (103 card and memory combinations), with sources, and their llmfit profiles |
-| `data/llmfit_rankings_windows.json`, `tools/rank_all_windows.py` | llmfit's scores for every graphics card, and the script that makes them |
+| `data/llmfit_rankings_windows.json`, `tools/rank_all_windows.py` | The same for every graphics card, and the script that makes them |
 | `tools/build_site.py` | Copies `data/` into `docs/data/` |
 | `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |
 | `ctx_planner.py` | Memory and KV cache formulas, and the website's logic in Python (reference for `docs/calc.js`) |
@@ -131,7 +128,7 @@ command-line tool) was removed on 2026-12-14; it is in the git history up to com
 
 ## Credits
 
-- [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for one of the two rankings and the model names.
+- [llmfit](https://github.com/AlexsJones/llmfit) (MIT) for the model names and the hardware profile format, and as a comparison for our ranking.
 - [whichllm](https://github.com/Andyyyy64/whichllm) (MIT) for the benchmark data and quality formula behind
   our own ranking; the benchmark results themselves come from
   [Artificial Analysis](https://artificialanalysis.ai/), [LiveBench](https://livebench.ai/), the Open LLM

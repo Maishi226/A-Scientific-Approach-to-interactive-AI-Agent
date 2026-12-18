@@ -91,7 +91,8 @@
 
   // ---------------- page 1: models that fit this computer ----------------
   // usableGb: the GPU-usable memory of the chosen Mac or graphics card (memory x 74%), in GiB.
-  // scores: {Ollama name: {score, use_case}} for this computer, or null when there is no ranking.
+  // scores: {Ollama name: {score, use_case}} to order the list by, or null (the website passes null and orders by
+  // our own score itself; tools/check_calc.py passes llmfit's scores to test the ordering).
   function fitList(models, usableGb, scores) {
     const bpe = BPE.f16;
     const fits = [];
@@ -126,7 +127,7 @@
         pull: `ollama pull ${m.ollama_name}`,
       });
     }
-    // llmfit's score first (highest first); models it did not score come last, biggest first.
+    // Highest score first; models without a score come last, biggest first.
     fits.sort((a, b) => ((a.score == null) - (b.score == null)) || ((b.score || 0) - (a.score || 0)) ||
                         ((b.download_gb || 0) - (a.download_gb || 0)));
     return { models: fits, too_big: tooBig, scored: fits.filter((f) => f.score != null).length };

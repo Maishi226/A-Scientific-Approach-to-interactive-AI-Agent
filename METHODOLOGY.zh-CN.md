@@ -10,11 +10,15 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 
 **Windows：没有测试过。** Windows 电脑的上限是显卡自己的显存，其中一部分会被 Windows、屏幕显示和打开的软件占用。我们没有 Windows 电脑，所以网站对每张显卡也用 74%，作为比较保守的估计，并标注“未测试”。实际空闲的往往更多，所以有些没列出来的模型可能也放得下。
 
-## 排名：我们的和 llmfit 的
+## 排名：我们的评分
 
-网站按**我们的评分**给模型排序，并在旁边列出 llmfit 的评分和名次作对比。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.07；`model_rank/output/comparison.md`）。本节下面讲的都是 llmfit。
+网站按**我们的评分**给模型排序。我们的评分由 [`model_rank/`](model_rank/README.zh-CN.md) 生成（完整方法和已知局限见它的 README）：质量来自 [whichllm](https://github.com/Andyyyy64/whichllm) 合并的公开榜单成绩（Artificial Analysis 和 LiveBench；较旧的模型用已停止更新的 Open LLM Leaderboard 和 Chatbot Arena），用 whichllm 的质量公式（证据权重、模型大小、Ollama 下载文件的真实量化格式）；速度只在估计低于每秒 8 个 token 时才扣分；没有榜单证据的模型照样列出，但不打分。在 58 种 Mac 配置上，它和 llmfit 的排序几乎不一致（Spearman 秩相关约 0.07；`model_rank/output/comparison.md`）。
 
-[llmfit](https://github.com/AlexsJones/llmfit) 给每个模型一个分数（质量、估计速度、适配度和上下文长度），并使用 HuggingFace 名称，和我们的列表一样。本地模型配置助手只用它的排序。模型装不装得下始终由本地模型配置助手自己的公式决定，我们列表以外的模型从不显示。
+### 和 llmfit 对比（网站上不显示）
+
+2026-12-18 之前，网站也在旁边显示 llmfit 的评分。现在只在 `data/` 里保留，用来和我们的排名对比。
+
+[llmfit](https://github.com/AlexsJones/llmfit) 给每个模型一个分数（质量、估计速度、适配度和上下文长度），并使用 HuggingFace 名称，和我们的列表一样。我们只用它的排序。模型装不装得下始终由本地模型配置助手自己的公式决定，我们列表以外的模型从不显示。
 
 **llmfit 对 Mac 内存的估计太乐观。** 它把全部内存都当成 GPU 能用的：在 16 GB 的 M4 上它按 16 GB 判断，而 GPU 实际能用 11.84 GiB（llmfit 自己对同一台 Mac 的报告里 `gpu_available_gb` 就是 11.84）。它的适配分在内存占用不超过 70% 时给满分，所以接近真实上限的模型在它看来很宽裕（10 GB 的模型占 16 GB 的 62%，却占 11.84 GiB 的 84%）。所以本地模型配置助手给 llmfit 的是每台 Mac 的 **GPU 可用**内存（74%），而不是全部内存，并且仍然从不采用 llmfit 自己对装不装得下的判断。
 
@@ -53,17 +57,17 @@ Mac 的内存不是全部都能给 GPU 用：macOS 只让 GPU 用其中一部分
 | `hf_name`、`provider`、`parameter_count` | HuggingFace，对应 Ollama 实际提供的那个发布版本（哪个版本：根据 Ollama 文件判断） | 2026-12-16 用 `experiments/models_json_build/verify_models.py` 核对过（见下文）。有 3 个模型在 HuggingFace 上没有参数量，用的是 Ollama 的（`parameter_count_source`） |
 | `name`、`family`、`gguf_sources` | llmfit 1.1.22 | 不是我们依赖的事实：`name` 只用来对上 llmfit 的排名，`family` 只帮助搜索，`gguf_sources` 目前没有使用 |
 
-页面显示的是 `hf_name`。2026-12-10 删掉了这些字段，因为没法核对或者有错：发布日期、许可证、MoE 标记、`params_b`（例如 llmfit 给 Llama 3.1 写的发布日期是 2026 年）和 `use_case`（llmfit 自己的描述；页面现在显示 llmfit 的原文，标为“llmfit:”）。
+页面显示的是 `hf_name`。2026-12-10 删掉了这些字段，因为没法核对或者有错：发布日期、许可证、MoE 标记、`params_b`（例如 llmfit 给 Llama 3.1 写的发布日期是 2026 年）和 `use_case`（llmfit 自己的描述；现在不再显示）。
 
 **`verify_models.py` 检查什么、检查不了什么。** 它检查每个 `hf_name` 在 HuggingFace 上存在（并且没有改名），以及 HuggingFace 和 Ollama 的参数量相差不到 10%。它还检查 Ollama 提供的版本（MLX 或 llama.cpp）和大小与 `data/models.json` 里写的一致。142 个条目全部通过（2026-12-16，此前更新了 `qwen3.8:27b` 的大小：Ollama 替换了它的 MLX 文件，18.2 -> 19.4 GB）。13 个 MLX 条目的参数量没法比较，因为它们的 Ollama 文件里没有写。它分不清同样大小的不同发布版本（Phi-3 4k 和 128k，Llama 3 和 3.1），10% 的容差甚至会让 command-r v01（35B）和 08-2024（32.3B）对上。21 个带独立视觉部分的条目跳过参数检查（Ollama 只算文本部分），3 个在 HuggingFace 上没有参数量的模型没法检查。改正过的 3 个发布版本（command-r 是 08-2024 版；phi3 和 phi3:14b 是 128k 版）是根据 Ollama 文件（参数量、131,072 token 的上下文）**手工设定的**，不是这个检查发现的。这个检查第一次运行时确实发现了 6 个错误的参数量（例如 llama3.2:1b 是 1.24B，不是 1.5B）。`context_length` 从模型文件读取；llmfit 的值有 26 个模型是错的。
 
 `ctx.checked` 本来要在条目被人工复核后设为 true；**到目前为止还没有任何条目复核过**。`ctx.ruler_effective` 所有模型都是空的。
 
-已知问题：如果 llmfit 的 `name` 对应的是比 Ollama 提供的版本更旧的发布（command-r、phi3、phi3:14b），第 1 页上 llmfit 的分数就是那个旧版本的。我们的评分用 `hf_name` 查成绩，不受这个问题影响。
+已知问题：如果 llmfit 的 `name` 对应的是比 Ollama 提供的版本更旧的发布（command-r、phi3、phi3:14b），llmfit 的分数（只用于对比）就是那个旧版本的。我们的评分用 `hf_name` 查成绩，不受这个问题影响。
 
 ## 工作原理
 
-- **谁决定什么。** 排序来自我们自己的评分（`model_rank/`），llmfit 的评分列在旁边作对比；两个排名都不决定装不装得下。模型装不装得下，由本地模型配置助手自己的公式按 GPU 可用内存（约为 Mac 内存的 74%）判断。
+- **谁决定什么。** 排序来自我们自己的评分（`model_rank/`），它不决定装不装得下。模型装不装得下，由本地模型配置助手自己的公式按 GPU 可用内存（约为 Mac 内存的 74%）判断。
 - **模型细节**（大小、层数、最大上下文）来自 `data/models.json`，读自 Ollama 提供的文件。不在这个列表里的模型（例如 `hf.co/...`）不在覆盖范围内。
 - **KV 缓存**按层计算，方法和 [contextwindowvramcalculator.com](https://contextwindowvramcalculator.com/methodology) 一样：全注意力层随每个 token 增长，滑动窗口层增长到窗口大小就停止，线性/循环层保持固定大小的状态。
   `KV(T) = 每个值的字节数 x (FULL x T + SWA x min(T, window))`

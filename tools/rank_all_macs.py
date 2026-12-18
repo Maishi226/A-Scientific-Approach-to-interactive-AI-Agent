@@ -19,7 +19,8 @@ profile in data/mac_hardware/llmfit_profiles/ (one per Apple silicon Mac configu
 
 and keeps only its own models, checking that llmfit really used the expected runtime for each.
 
-Only llmfit's `score` is used by the website, to order the models. Whether a model fits is decided by
+Only llmfit's `score` is kept, to compare with our own ranking (model_rank/compare.py); the website has not shown it
+since 2026-12-18. Whether a model fits is decided by
 Local Model Config Helper's own formula. (llmfit's measured / calibrated speeds change only its estimated_tps, not its
 score: llmfit-core/src/analysis.rs, checked at commit bfb9fc4.) With a profile, llmfit uses the profile's
 bandwidth for its speed estimate whatever the computer (resolve_gpu_bandwidth in llmfit-core/src/fit.rs).
@@ -149,7 +150,7 @@ def merge() -> None:
     result = {
         "about": "llmfit scores for the models in data/models.json, one ranking per Mac configuration, by "
                  "Ollama name. Each entry is scored with its own runtime (llama.cpp or MLX). Made by "
-                 "tools/rank_all_macs.py. The website uses only 'score', to order models.",
+                 "tools/rank_all_macs.py. Only 'score' is used, to compare with our own ranking.",
         "llmfit_version": versions.pop(),
         "created": max(p["created"] for p in parts.values()),
         "parts": {r: {"system": p["system"], "created": p["created"], "command": p["command"]}

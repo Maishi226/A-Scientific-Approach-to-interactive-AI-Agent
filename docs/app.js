@@ -2,8 +2,8 @@
 // Two languages: English and Chinese. Fixed texts are in index.html (class "en" / "zh"); texts made here use L().
 "use strict";
 const $ = (id) => document.getElementById(id);
-// os: "mac" or "windows" (null until the user chooses). data holds both; hw / rankings / ours / models are the chosen one's.
-const state = { os: null, data: null, allModels: [], models: [], hw: null, rankings: null, ours: null, config: null,
+// os: "mac" or "windows" (null until the user chooses). data holds both; hw / ours / models are the chosen one's.
+const state = { os: null, data: null, allModels: [], models: [], hw: null, ours: null, config: null,
                 fit: null, flAll: false, need: null, lang: "en" };
 
 // ---------- language ----------
@@ -17,7 +17,7 @@ function setLang(lang) {
   for (const b of document.querySelectorAll(".langs button")) b.classList.toggle("active", b.dataset.lang === state.lang);
   document.title = L("Local Model Config Helper · Find a local model for your computer and set its context length",
                      "本地模型配置助手 · 找到适合你电脑的本地模型并设置上下文长度");
-  $("fl-filter").placeholder = L("Filter, e.g. qwen, coding, 8b", "筛选，例如 qwen、coding、8b");
+  $("fl-filter").placeholder = L("Filter, e.g. qwen, coder, 8b", "筛选，例如 qwen、coder、8b");
   $("need").placeholder = L("input + output, e.g. 6000", "输入 + 输出，例如 6000");
   if (state.data) { renderPicker(); renderAll(); }
 }
@@ -74,7 +74,7 @@ function memoryLabel(cfg, all) {
 function setOS(os) {
   state.os = os;
   const d = state.data[os];
-  state.hw = d.hw; state.rankings = d.rankings; state.ours = d.ours;
+  state.hw = d.hw; state.ours = d.ours;
   // On Windows, Ollama runs llama.cpp by default: the MLX entries are for Macs only.
   state.models = os === "windows" ? state.allModels.filter((m) => m.ctx.runner !== "mlx") : state.allModels;
   store("ctx_tool_os", os);
@@ -202,11 +202,6 @@ function renderHardware() {
 // ---------- 2. Models that fit ----------
 const FL_SHOW = 8;
 
-function rankingFor(profile) {
-  const r = state.rankings && state.rankings.profiles && state.rankings.profiles[profile];
-  return r && r.ok ? r : null;
-}
-
 function oursFor(profile) {
   return (state.ours && state.ours.profiles && state.ours.profiles[profile]) || null;
 }
@@ -216,15 +211,10 @@ function renderFitList() {
   $("fl-body").classList.toggle("hidden", !cfg);
   $("fl-choose").classList.toggle("hidden", !!cfg);
   if (!cfg) { state.fit = null; return; }
-  const ranking = rankingFor(cfg.profile);
   const ours = oursFor(cfg.profile);
-  state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, ranking ? ranking.models : null);
+  state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, null);
   const d = state.fit;
-  // llmfit's order is Calc.fitList's order; ranks count only the models llmfit scored
-  const lfRank = {};
-  d.models.forEach((m, i) => { if (m.score != null) lfRank[m.ollama_name] = i + 1; });
   const ourOf = (m) => (ours && ours.ranked[m.ollama_name]) || null;          // [rank, score]
-  const sortOurs = !!ours;                                 // our score decides the order; llmfit's is shown beside it
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
   let status = L(
@@ -235,31 +225,26 @@ function renderFitList() {
     `我们列表里的 ${total} 个模型中，有 ${n} 个装得下${thisPC()}的 GPU（约 ${gb(cfg.gpu_usable_gb)}）` + (isWin()
       ? `，要求至少放得下 ${minK} 的上下文。能不能放下、速度和排名都是算出来的，没有在 Windows 电脑上测试过。`
       : `：llama.cpp 模型要求至少放得下 ${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`));
-  if (!ranking && !ours) {
+  if (!ours) {
     status += `<div class="notice">${L(`<strong>No ranking for ${thisPC()} yet.</strong> Models are listed by size.`,
                                       `<strong>${thisPC()}还没有排名。</strong>模型按大小排列。`)}</div>`;
   } else {
-    status += sortOurs
-      ? (ranking ? L(" Ordered by our score; llmfit's score and rank are shown beside it for comparison.",
-                     " 按我们的评分排序；旁边列出 llmfit 的评分和名次，方便对比。")
-                 : L(" Ordered by our score.", " 按我们的评分排序。"))
-      : L(` Ordered by llmfit's score (we have no score for ${thisPC()} yet).`,
-          ` 按 llmfit 的评分排序（${thisPC()}还没有我们的评分）。`);
+    status += L(" Ordered by our score.", "按我们的评分排序。");
   }
   $("fl-status").innerHTML = status;
 
   const q = $("fl-filter").value.trim().toLowerCase();
   let ordered = d.models;
-  if (sortOurs) {
+  if (ours) {
     ordered = d.models.map((m, i) => ({ m, i })).sort((a, b) => {
       const ra = ourOf(a.m), rb = ourOf(b.m);
       if (ra && rb) return ra[0] - rb[0];
       if (ra || rb) return ra ? -1 : 1;
-      return a.i - b.i;                                   // not ranked by us: llmfit's order after the rest
+      return a.i - b.i;                                   // no benchmark data: after the rest, biggest first
     }).map((x) => x.m);
   }
   const rows = ordered.filter((m) => !q ||
-    [m.hf_name, m.name, m.ollama_name, m.family, m.use_case, m.parameter_count].join(" ").toLowerCase().includes(q));
+    [m.hf_name, m.name, m.ollama_name, m.family, m.parameter_count].join(" ").toLowerCase().includes(q));
   const shown = (state.flAll || q) ? rows : rows.slice(0, FL_SHOW);
   const more = $("fl-more");
   more.classList.toggle("hidden", !!q || rows.length <= FL_SHOW);
@@ -269,10 +254,8 @@ function renderFitList() {
       L(`No model in our list fits ${thisPC()}.`, `我们列表里没有装得下${thisPC()}的模型。`)}</td></tr></tbody>`;
     return;
   }
-  const sortHead = (key, label, on) => `<th class="score${on ? " sorted" : ""}">${label}${on ? " &#9660;" : ""}</th>`;
   let html = `<thead><tr>` +
-             (ours ? sortHead("ours", L("Our score", "我们的评分"), sortOurs) : "") +
-             (ranking ? sortHead("llmfit", L("llmfit score", "llmfit 评分"), !sortOurs) : "") +
+             (ours ? `<th class="score sorted">${L("Our score", "我们的评分")} &#9660;</th>` : "") +
              `<th>${L("Model", "模型")}</th><th class="num">${L("Download", "下载大小")}</th>` +
              `<th class="num">${L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
              `<th>${L("Next", "下一步")}</th></tr></thead><tbody>`;
@@ -294,9 +277,7 @@ function renderFitList() {
       ? `${Math.round(o[1])}<div class="rank">#${o[0]}</div>`
       : (ours.unranked.includes(m.ollama_name)
         ? `<span class="small muted nobench">${L("No benchmark data", "无榜单数据")}</span>` : "&ndash;")) + `</td>`;
-    const lfCell = !ranking ? "" : `<td class="score">` + (m.score != null
-      ? `${Math.round(m.score)}<div class="rank">#${lfRank[m.ollama_name]}</div>` : "&ndash;") + `</td>`;
-    html += `<tr>` + ourCell + lfCell +
+    html += `<tr>` + ourCell +
       `<td><div class="mname">${esc(m.ollama_name)}${mlxTags}</div>` +
       `<div class="small muted">${esc(m.hf_name || m.name)}</div>` +
       (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") + `</td>` +
@@ -745,14 +726,13 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
   setLang(saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh-CN" : "en"));
   showPage();
   try {
-    const [models, macs, macLlmfit, macOurs, cards, winLlmfit, winOurs] = await Promise.all([
+    const [models, macs, macOurs, cards, winOurs] = await Promise.all([
       getJSON("data/models.json"),
-      getJSON("data/macs.json"), getJSON("data/llmfit_rankings.json", true), getJSON("data/our_rankings.json", true),
-      getJSON("data/windows.json"), getJSON("data/llmfit_rankings_windows.json", true),
-      getJSON("data/our_rankings_windows.json", true)]);
+      getJSON("data/macs.json"), getJSON("data/our_rankings.json", true),
+      getJSON("data/windows.json"), getJSON("data/our_rankings_windows.json", true)]);
     state.allModels = models.models;
-    state.data = { mac: { hw: macs, rankings: macLlmfit, ours: macOurs },
-                   windows: { hw: cards, rankings: winLlmfit, ours: winOurs } };
+    state.data = { mac: { hw: macs, ours: macOurs },
+                   windows: { hw: cards, ours: winOurs } };
     // Nothing is chosen on a first visit. A returning visitor gets the last choice back (before 2026-12-17 the
     // website knew only Macs and stored no os).
     const os = recall("ctx_tool_os") || (recall(OS_KEY.mac) ? "mac" : null);

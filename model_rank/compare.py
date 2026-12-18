@@ -1,4 +1,4 @@
-"""Compare our ranking with llmfit's (the one the website shows now).
+"""Compare our ranking with llmfit's (not shown on the website since 2026-12-18).
 
     python3 compare.py [--ctx-tool PATH]
 

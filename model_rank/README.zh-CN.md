@@ -2,7 +2,7 @@
 
 # model_rank
 
-我们自己给每台 Mac 做的本地模型排名。它放在本地模型配置助手的 `model_rank/` 文件夹里，网站第 1 页“装得下的模型”就按它排序；llmfit 的评分和名次列在旁边作对比。它读取上一级文件夹的数据文件，结果写到自己的 `output/` 里；`tools/build_site.py` 再把网站需要的部分复制到 `docs/data/our_rankings.json`。
+我们自己给每台 Mac 做的本地模型排名。它放在本地模型配置助手的 `model_rank/` 文件夹里，网站第 1 页“装得下的模型”就按它排序。和 llmfit 排名的对比见 `output/comparison.md`。它读取上一级文件夹的数据文件，结果写到自己的 `output/` 里；`tools/build_site.py` 再把网站需要的部分复制到 `docs/data/our_rankings.json`。
 
 ## 为什么不直接用 llmfit 或 whichllm？
 

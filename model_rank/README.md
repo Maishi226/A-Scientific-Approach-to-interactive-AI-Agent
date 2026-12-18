@@ -3,8 +3,8 @@ English | [中文](README.zh-CN.md)
 # model_rank
 
 Our own ranking of local models for each Mac. It lives in the `model_rank/` folder of Local Model Config
-Helper and orders the website's list of models that fit (page 1); llmfit's score and rank are shown beside
-it for comparison. It reads the parent folder's data files and writes its own output (`output/`);
+Helper and orders the website's list of models that fit (page 1). It is compared with llmfit's ranking in
+`output/comparison.md`. It reads the parent folder's data files and writes its own output (`output/`);
 `tools/build_site.py` copies the part the website needs to `docs/data/our_rankings.json`.
 
 ## Why not just use llmfit or whichllm?
