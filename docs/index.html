@@ -112,10 +112,10 @@
             padding: 12px 14px; cursor: pointer; font: inherit;
             display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
   .preset:hover, .preset:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
-  .preset .range { font-weight: 700; color: var(--accent); font-size: 14px; }
-  .preset .name { font-weight: 600; margin: 2px 0 4px; }
+  .preset .range { margin-top: auto; padding-top: 10px; font-size: 12px; color: var(--muted); }
+  .preset .name { font-weight: 700; font-size: 17px; line-height: 1.3; margin: 0 0 6px; }
   .preset .desc { font-size: 13px; color: var(--muted); }
-  .preset .use { display: inline-block; margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
+  .preset .use { display: inline-block; padding-top: 4px; font-size: 14px; color: var(--accent); font-weight: 600; }
   .preset.caution { border-color: #ecd9a8; }
   .preset.caution .use { color: var(--warn); }
   .tabs { display: flex; gap: 8px; margin: 18px 0 4px; flex-wrap: wrap; }
@@ -217,7 +217,8 @@
             box-shadow: 0 2px 10px rgba(0,0,0,.04); transition: transform .15s, box-shadow .15s; }
   .preset:hover, .preset:focus-visible { transform: translateY(-2px); background: #fff; border-color: rgba(0,113,227,.3);
             box-shadow: 0 8px 24px rgba(0,113,227,.12); }
-  .preset .range, .preset .use { color: var(--accent); }
+  .preset .use { color: var(--accent); }
+  .preset.chosen { border: 2px solid var(--accent); background: #fff; }
   .error { border-radius: 12px; }
   .pager { margin-top: 22px; }
   .rank-explain { margin-bottom: 12px; }
@@ -273,9 +274,18 @@
   .langs button.active { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
   main { position: relative; }
   .cmd-title { margin: 14px 0 2px; font-size: 15px; }
-  .cmd { position: relative; }
-  .cmd pre { margin: 0; padding-right: 80px; white-space: pre; }
-  .cmd button { position: absolute; top: 8px; right: 8px; padding: 4px 12px; font-size: 13px; }
+  .setup-steps { list-style: none; counter-reset: st; margin: 10px 0 14px; padding: 0; }
+  .setup-steps > li { counter-increment: st; position: relative; margin: 0 0 10px; padding: 14px 16px 14px 56px; background: rgba(255,255,255,.75); border-radius: 14px; }
+  .setup-steps > li::before { content: counter(st); position: absolute; left: 16px; top: 13px; width: 26px; height: 26px; line-height: 26px; text-align: center;
+                              border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+  .setup-steps .st { font-weight: 700; font-size: 16px; line-height: 1.5; }
+  .setup-steps p { margin: 4px 0 8px; } .setup-steps p:last-child { margin-bottom: 0; }
+  .setup-steps kbd { font: inherit; font-size: 13px; padding: 1px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: #fff; white-space: nowrap; }
+  .copy-main { margin: 8px 0 6px; padding: 12px 28px; font-size: 16px; font-weight: 600; border-radius: 12px; min-width: 190px; }
+  .btn-link { display: inline-block; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent); background: #fff; font-weight: 600; text-decoration: none; }
+  .run-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+  .run-line code { padding: 8px 12px; border-radius: 10px; background: rgba(29,29,31,.92); color: #f3f2ec; overflow-wrap: anywhere; }
+  .run-line button { padding: 5px 14px; font-size: 13px; }
   .kv-warn { margin: 4px 0 6px; padding: 8px 12px; border-radius: 10px; background: var(--warn-soft); border: 1px solid #ecd9a8; font-size: 14px; font-weight: 600; }
   .model-head .label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
   .model-head .name { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0; word-break: break-word; }
@@ -432,32 +442,32 @@
     <p class="sub small zh"><strong>上下文长度 = 输入 + 输出。</strong>它要装下一次请求的全部内容：模型读的（你的消息、之前的对话、粘贴进去的文档或代码），加上模型写的（你预计最长的回答）。最好的设置是刚好够用，不要更大。选一个最接近你的任务。</p>
     <div class="presets" id="presets">
       <button type="button" class="preset" data-need="4096">
-        <div class="range">2K – 4K tokens</div>
         <div class="name"><span class="en">Everyday chat / simple Q&amp;A</span><span class="zh">日常聊天 / 简单问答</span></div>
         <div class="desc"><span class="en">Casual conversation, translating short texts, single-turn instructions.
           A 2,048 to 4,096 window is plenty.</span><span class="zh">闲聊、翻译短文本、单轮指令。2,048 到 4,096 完全够用。</span></div>
-        <span class="use"><span class="en">Use 4,096 &rarr;</span><span class="zh">用 4,096 &rarr;</span></span>
+        <div class="range">2K – 4K tokens</div>
+        <span class="use"><span class="en">Choose this &rarr;</span><span class="zh">选这个 &rarr;</span></span>
       </button>
       <button type="button" class="preset" data-need="16384">
-        <div class="range">8K – 16K tokens</div>
         <div class="name"><span class="en">Coding help / single-file refactoring</span><span class="zh">写代码 / 单文件重构</span></div>
         <div class="desc"><span class="en">Writing or debugging one code file, or working with a medium-length document.
           Set the window to 8,192 or 16,384.</span><span class="zh">编写或调试一个代码文件，或处理中等长度的文档。设成 8,192 或 16,384。</span></div>
-        <span class="use"><span class="en">Use 16,384 &rarr;</span><span class="zh">用 16,384 &rarr;</span></span>
+        <div class="range">8K – 16K tokens</div>
+        <span class="use"><span class="en">Choose this &rarr;</span><span class="zh">选这个 &rarr;</span></span>
       </button>
       <button type="button" class="preset" data-need="32768">
-        <div class="range">32K – 64K tokens</div>
         <div class="name"><span class="en">Long-document summaries / local RAG</span><span class="zh">长文档总结 / 本地 RAG</span></div>
         <div class="desc"><span class="en">Feeding in a whole paper or financial report at once, or answering questions over
           several retrieved passages. 32K is a safe starting point.</span><span class="zh">一次放进整篇论文或财报，或根据检索到的多段内容回答问题。从 32K 开始比较稳妥。</span></div>
-        <span class="use"><span class="en">Use 32,768 &rarr;</span><span class="zh">用 32,768 &rarr;</span></span>
+        <div class="range">32K – 64K tokens</div>
+        <span class="use"><span class="en">Choose this &rarr;</span><span class="zh">选这个 &rarr;</span></span>
       </button>
       <button type="button" class="preset caution" data-need="131072">
-        <div class="range"><span class="en">128K tokens and up</span><span class="zh">128K tokens 及以上</span></div>
         <div class="name"><span class="en">Large codebases / long-form fiction</span><span class="zh">大型代码库 / 长篇小说</span></div>
         <div class="desc"><span class="en">Only for understanding code across many files or keeping a very long text coherent.
           Read the warning in "More details" below first: most models answer worse long before 128K.</span><span class="zh">只在需要理解跨很多文件的代码、或让超长文本前后连贯时才用。请先看下面“更多信息”里的提醒：大多数模型远没到 128K 就已经答得变差了。</span></div>
-        <span class="use"><span class="en">Use 131,072 &rarr;</span><span class="zh">用 131,072 &rarr;</span></span>
+        <div class="range"><span class="en">128K tokens and up</span><span class="zh">128K tokens 及以上</span></div>
+        <span class="use"><span class="en">Choose this &rarr;</span><span class="zh">选这个 &rarr;</span></span>
       </button>
     </div>
     <p class="small muted en" style="margin:0 0 8px">Or enter your own number: input + output tokens together. Rough guide: 1,000 tokens is about
@@ -569,7 +579,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2026-12-18b"></script>
-<script src="app.js?v=2026-12-18b"></script>
+<script src="calc.js?v=2026-12-18c"></script>
+<script src="app.js?v=2026-12-18c"></script>
 </body>
 </html>

@@ -477,6 +477,7 @@ function renderPlan(need) {
   $("model-none").classList.toggle("hidden", show);
   $("setup-card").classList.toggle("hidden", !show);
   $("plan-card").classList.toggle("hidden", !show);
+  for (const b of document.querySelectorAll(".preset")) b.classList.toggle("chosen", show && Number(b.dataset.need) === need);
   if (!show) { $("rec").innerHTML = ""; return; }
   store("ctx_tool_model", model.ollama_name);
   state.need = need == null ? null : need;
@@ -626,22 +627,56 @@ function setupCommand(model, numCtx) {
   lines.push("fi");
   return lines.join("\n");
 }
+// The four steps from "nothing installed" to a chat, for the chosen system. The command itself is folded.
 function commandBox(model, numCtx, kvType) {
+  const win = isWin();
   const cmd = setupCommand(model, numCtx);
-  const where = isWin() ? L("Open PowerShell (search for it in the Start menu), paste it and press Enter.", "打开 PowerShell（在开始菜单里搜索），粘贴后按回车。")
-                        : L("Paste it into Terminal and press Return.", "粘贴到“终端”里按回车。");
-  const untested = isWin() ? L(" We have not tried it on a Windows PC yet.", "我们还没有在 Windows 电脑上试过。") : "";
+  const name = numCtx == null ? model : copyName(model, numCtx);
+  const run = `ollama run ${name}`;
+  const size = (selectedModel() || {}).download_gb;
+  const gbText = size == null ? "" : `${Number(size).toFixed(1)} GB`;
+  const key = (k) => `<kbd>${k}</kbd>`;
   const what = numCtx == null
-    ? L(where + " It checks that Ollama is installed and running, then downloads the model.",
-        where + "它会检查 Ollama 是否已安装并在运行，然后下载模型。")
-    : L(`${where} It checks that Ollama is installed and running, downloads the model, and makes a copy named ${copyName(model, numCtx)} with the context length set to ${num(numCtx)} (Ollama calls this setting num_ctx), so you do not have to set it again.`,
-        `${where}它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${copyName(model, numCtx)}、上下文长度为 ${num(numCtx)} 的副本（Ollama 里这个设置叫 num_ctx），以后就不用再设置了。`);
+    ? L("It checks that Ollama is installed and running, then downloads the model.",
+        "它会检查 Ollama 是否已安装并在运行，然后下载模型。")
+    : L(`It checks that Ollama is installed and running, downloads the model, and makes a copy named ${name} with the context length set to ${num(numCtx)} (Ollama calls this setting num_ctx), so you do not have to set it again.`,
+        `它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${name}、上下文长度为 ${num(numCtx)} 的副本（Ollama 里这个设置叫 num_ctx），以后就不用再设置了。`);
   const kvWarn = kvType && kvType !== "f16"
     ? `<div class="kv-warn">${L(`This setting also needs a ${esc(kvType)} KV cache. The command does not change it, because it is a setting of the whole of Ollama (all models). Set it with the manual steps below.`,
                                  `这个设置还需要 ${esc(kvType)} KV 缓存。命令不会改它，因为这是整个 Ollama 的设置（对所有模型都有效）。请按下面的手动步骤设置。`)}</div>` : "";
-  return `<h4 class="cmd-title">${L("Set it up with one command", "一条命令完成设置")}</h4>${kvWarn}
-      <p class="small" style="margin:2px 0 6px">${what}${untested}</p>
-      <div class="cmd"><pre>${esc(cmd)}</pre><button type="button" class="secondary" data-copy="${esc(cmd)}">${L("Copy", "复制")}</button></div>`;
+  const open = win
+    ? { title: L("Open PowerShell", "打开 PowerShell"),
+        text: L(`Click the <strong>Start</strong> menu, type <strong>PowerShell</strong> and press ${key("Enter")}. If you have only just installed Ollama, open a new PowerShell window.`,
+                `点<strong>开始</strong>菜单，输入 <strong>PowerShell</strong>，按 ${key("Enter")}。如果刚刚才装好 Ollama，请打开一个新的 PowerShell 窗口。`) }
+    : { title: L("Open Terminal", "打开“终端”"),
+        text: L(`Press ${key("&#8984; Command")} + ${key("Space")}, type <strong>Terminal</strong> and press ${key("Return")}.`,
+                `按 ${key("&#8984; Command")} + ${key("空格")}，输入<strong>终端</strong>（或 Terminal），按 ${key("回车")}。`) };
+  const paste = win
+    ? L(`Click in the PowerShell window, press ${key("Ctrl")} + ${key("V")}, then ${key("Enter")}. If Windows warns about pasting several lines, choose to paste anyway.`,
+        `点一下 PowerShell 窗口，按 ${key("Ctrl")} + ${key("V")}，再按 ${key("Enter")}。如果 Windows 提醒你正在粘贴多行内容，选择仍然粘贴。`)
+    : L(`Click in the Terminal window, press ${key("&#8984; Command")} + ${key("V")}, then ${key("Return")}.`,
+        `点一下“终端”窗口，按 ${key("&#8984; Command")} + ${key("V")}，再按 ${key("回车")}。`);
+  const wait = L(`It downloads the model${gbText ? ` (${gbText})` : ""}, which can take a while. Wait until it says <strong>Done</strong>.`,
+                 `它会下载模型${gbText ? `（${gbText}）` : ""}，可能要等一会儿。看到<strong>完成</strong>两个字就好了。`);
+  const untested = win ? `<p class="small muted">${L("We have not tried this command on a Windows PC yet.", "我们还没有在 Windows 电脑上试过这条命令。")}</p>` : "";
+  const step = (title, body) => `<li><div class="st">${title}</div>${body}</li>`;
+  return `<h4 class="cmd-title">${L(`Set it up on your ${win ? "Windows PC" : "Mac"}: 4 steps`, `在你的 ${win ? "Windows 电脑" : "Mac"} 上设置：4 步`)}</h4>${kvWarn}
+    <ol class="setup-steps">` +
+    step(L("Install Ollama", "安装 Ollama"),
+      `<p>${L("Ollama is the app that runs the model. Install it and open it once. Already have it? Just make sure it is open.",
+              "Ollama 是用来运行模型的软件。安装后打开一次。已经装过的话，确认它开着就行。")}</p>
+       <a class="btn-link" href="https://ollama.com/download" target="_blank" rel="noopener">${L("Download Ollama", "下载 Ollama")} &#8599;</a>`) +
+    step(open.title, `<p>${open.text}</p>`) +
+    step(L("Copy this command and paste it there", "复制这条命令，粘贴进去"),
+      `<button type="button" class="copy-main" data-copy="${esc(cmd)}">${L("Copy the command", "复制命令")}</button>
+       <p>${paste} ${wait}</p>${untested}
+       <details class="cmd-more"><summary>${L("See the command and what it does", "看看这条命令和它做了什么")}</summary>
+         <p class="small">${what}</p><pre>${esc(cmd)}</pre></details>`) +
+    step(L("Start chatting", "开始聊天"),
+      `<p>${L("In the same window, run this, then type your question:", "在同一个窗口里运行下面这条，然后直接输入你的问题：")}</p>
+       <div class="run-line"><code>${esc(run)}</code><button type="button" class="secondary" data-copy="${esc(run)}">${L("Copy", "复制")}</button></div>
+       <p class="small muted">${L("Type /bye to leave. Next time you only need steps 2 and 4.", "输入 /bye 退出。下次只要做第 2 步和第 4 步。")}</p>`) +
+    `</ol>`;
 }
 
 function renderRecommendation(r) {
@@ -704,9 +739,15 @@ $("fl-more").addEventListener("click", () => { state.flAll = !state.flAll; rende
 $("rec").addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-copy]");
   if (!btn) return;
-  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = L("Copied", "已复制"); }
-  catch (err) { btn.textContent = L("Select and copy", "请手动复制"); }
-  setTimeout(() => { btn.textContent = L("Copy", "复制"); }, 1500);
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = L("Copied", "已复制") + " \u2713"; }
+  catch (err) {                                            // not allowed to copy: show the command, so it can be selected
+    btn.textContent = L("Select and copy", "请手动复制");
+    const more = btn.parentElement.querySelector("details.cmd-more");
+    if (more) more.open = true;
+  }
+  clearTimeout(btn.copyTimer);
+  btn.copyTimer = setTimeout(() => { btn.textContent = label; }, 2000);
 });
 $("recommend").addEventListener("click", () => {
   const need = parseInt($("need").value, 10);
